@@ -1,0 +1,291 @@
+/* Hội Chợ Mùi Xuân merch page. Layout and hover states here; the pinned stage, the sliding strip and the playground live in motion/merch.mjs. */
+.mx-page{--mx-red:#c92f2a;--mx-red-dark:#a92420;--mx-yellow:#f6c935;--mx-green:#11804c;--mx-green-dark:#0c6a3e;--mx-cream:#fff6e2;--mx-tile-pink:#f6dde3;--mx-tile-yellow:#f8ebc4;--mx-tile-blue:#d9e9f2;--mx-tile-green:#d8ebdd;--mx-tile:#f3efe8;--mx-ink:var(--poet-heading);--mx-ease:cubic-bezier(.22,1,.36,1);--mx-lift:cubic-bezier(.3,1.3,.5,1);--mx-gap:clamp(6rem,11vw,11rem);--mx-nav:5rem;--mx-fade:linear-gradient(90deg,transparent,#000 var(--site-gutter),#000 calc(100% - var(--site-gutter)),transparent);--mx-scrim:rgba(120,22,18,.45);--mx-shade:rgba(201,47,42,.96);--mx-deep:var(--mx-red);--mx-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.9 0 0 0 -.95'/%3E%3C/filter%3E%3Cfilter id='l'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 .9 -1.9 0 0 0 .78'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23d)' opacity='.38'/%3E%3Crect width='100%' height='100%' filter='url(%23l)' opacity='.28'/%3E%3C/svg%3E") 0 0/11.25rem;background:var(--poet-white);color:var(--mx-ink);overflow-x:clip} /* taste-skill-ignore: --mx-fade is an alpha mask on the scroll edges, not a colour fill */
+/* Vietnamese stacks marks above and below the line (ợ over â): headings keep room between lines. */
+.mx-page h2{font-size:clamp(2.5rem,5.4vw,5.25rem);line-height:1.08;letter-spacing:-.035em}
+.mx-page h3{font-size:clamp(1.125rem,1.3vw,1.3125rem);line-height:1.25;letter-spacing:-.01em}
+.mx-page p{font-size:clamp(1.0625rem,1.2vw,1.1875rem);line-height:1.6}
+.mx-page section,.mx-page header{position:relative}
+.mx-page a:focus-visible{outline:0.125rem solid var(--mx-ink);outline-offset:0.25rem}
+.mx-page img{display:block}
+.mx-price{margin:0.25rem 0 0!important;font-size:clamp(2.75rem,5vw,5rem)!important;font-weight:var(--font-weight-bold);line-height:1.05!important;letter-spacing:-.04em;color:var(--mx-red)}
+.mx-verse{margin-top:1rem!important;font-weight:var(--font-weight-bold)}
+.mx-date{font-weight:var(--font-weight-bold)}
+.mx-cut{width:100%;height:auto}
+.mx-big{text-transform:uppercase}
+
+/* Stage, unpinned: hero, the lô tô copy beside its photo, the inside list, then the envelopes. */
+/* The red ground carries a fine grain (--mx-grain) so it reads as print, not flat fill. */
+.mx-stage{--w:min(26rem,44vh);background:var(--mx-grain),var(--mx-red);color:var(--mx-cream)}
+.mx-stage h2,.mx-stage h3{color:var(--mx-cream)}
+.mx-stage .mx-price{color:var(--mx-yellow)}
+.mx-stage-pin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"hero hero" "a photo" "b photo" "c c" "env env" "d d";column-gap:clamp(2rem,4vw,4rem);padding-bottom:var(--mx-gap)}
+.mx-scene,.mx-world{display:contents}
+.mx-box{display:none}
+.mx-box-photo{grid-area:photo;align-self:center;margin:var(--mx-gap) var(--site-gutter) 0 0!important}
+.mx-copy{padding:0 var(--site-gutter)}
+.mx-copy--a{grid-area:a;padding-top:var(--mx-gap)}
+.mx-copy--b{grid-area:b;padding-top:2.5rem}
+.mx-copy--c{grid-area:c;padding-top:var(--mx-gap)}
+.mx-copy--d{grid-area:d;padding-top:var(--mx-gap)}
+.mx-display{display:none}
+.mx-copy-text{max-width:38ch;margin-top:1rem!important}
+.mx-inside{display:grid;gap:0.75rem;margin:1rem 0 0;padding:0;list-style:none}
+.mx-inside li{display:grid}
+.mx-inside strong{font-size:1.0625rem}
+.mx-inside span{font-size:0.9375rem;line-height:1.45;opacity:.85}
+
+/* Hero: the shoot photo across the whole first screen, the name over it. */
+.mx-hero{grid-area:hero;display:grid;grid-template-rows:1fr auto auto;row-gap:clamp(1rem,2.4vh,2rem);background:var(--mx-grain),var(--mx-deep);min-height:calc(100svh - var(--mx-nav));padding:clamp(1.5rem,3vw,3rem) var(--site-gutter) clamp(1.5rem,3vw,2.5rem);overflow:hidden;color:var(--mx-cream);isolation:isolate}
+.mx-hero-bg{position:absolute;inset:0;z-index:-1}
+.mx-hero-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+/* Warms the photo toward the page red so the two meet without a seam. */
+.mx-hero-bg::after{content:"";position:absolute;inset:0;background:var(--mx-red);mix-blend-mode:soft-light;opacity:.6}
+/* A red layer between the photo and the type: light at the top under the nav, deep at the foot where the name sits below the faces. */
+.mx-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--mx-grain),linear-gradient(180deg,var(--mx-scrim),transparent 18%,transparent 42%,var(--mx-shade) 78%)} /* taste-skill-ignore: neutral shade over the photo so the title reads */
+.mx-hero h1{grid-row:2;display:grid;justify-items:start;font-size:clamp(3.5rem,min(11vw,17vh),11rem);line-height:1;letter-spacing:-.035em;color:var(--mx-cream)}
+.mx-t{display:block}
+.mx-t--s{margin:.04em 0 .02em 1.35em;font-size:.52em;line-height:1.2;color:var(--mx-yellow)}
+.mx-hero-foot{grid-row:3;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"copy prices" "copy date";gap:1rem clamp(1.5rem,3vw,3rem);align-items:end}
+.mx-hero-foot>div{grid-area:copy}.mx-prices{grid-area:prices}.mx-hero .mx-date{grid-area:date}
+.mx-lead{max-width:22ch;font-size:clamp(1.375rem,2vw,2rem)!important;line-height:1.25!important;font-weight:var(--font-weight-bold);letter-spacing:-.02em}
+.mx-sub{max-width:36ch;margin-top:0.5rem!important;font-size:1rem!important}
+.mx-prices{display:flex;gap:0.5rem;margin:0;padding:0;list-style:none}
+.mx-prices a{display:grid;padding:0.75rem 1rem;border-radius:62.4375rem;background:var(--mx-yellow);color:var(--mx-ink);text-decoration:none;transition:translate .35s var(--mx-lift),background-color .2s}
+.mx-prices span{font-size:0.8125rem;font-weight:var(--font-weight-bold);line-height:1.2}
+.mx-prices strong{font-size:clamp(1.25rem,1.7vw,1.625rem);line-height:1.1;letter-spacing:-.02em}
+.mx-prices a:hover,.mx-prices a:focus-visible{translate:0 -0.25rem;background:var(--mx-cream)}
+.mx-prices li:last-child a{padding:0.875rem 1.375rem;background:var(--mx-cream);color:var(--mx-red);rotate:-4deg;box-shadow:0 0 0 0.25rem var(--mx-yellow),0 0.75rem 1.5rem rgba(90,12,10,.35)}
+.mx-prices li:last-child strong{font-size:clamp(1.625rem,2.4vw,2.375rem)}
+.mx-prices li:last-child a:hover,.mx-prices li:last-child a:focus-visible{background:var(--mx-yellow);color:var(--mx-ink)}
+.mx-hero .mx-date{justify-self:end;text-align:right;color:var(--mx-cream)}
+/* Hero entrance: each line and foot element slides up into place. Gated on .m-js so no-motion devices see the final state. */
+@keyframes mx-in{from{opacity:0;transform:translateY(1.5rem)}to{opacity:1;transform:translateY(0)}}
+.m-js .mx-hero .mx-t{animation:mx-in .65s var(--mx-ease) both}
+.m-js .mx-hero .mx-t:nth-child(1){animation-delay:.05s}
+.m-js .mx-hero .mx-t:nth-child(2){animation-delay:.14s}
+.m-js .mx-hero .mx-t:nth-child(3){animation-delay:.22s}
+.m-js .mx-hero .mx-t:nth-child(4){animation-delay:.3s}
+.m-js .mx-hero .mx-lead{animation:mx-in .65s var(--mx-ease) .35s both}
+.m-js .mx-hero .mx-sub{animation:mx-in .65s var(--mx-ease) .44s both}
+.m-js .mx-prices li{animation:mx-in .6s var(--mx-lift) both}
+.m-js .mx-prices li:nth-child(1){animation-delay:.38s}
+.m-js .mx-prices li:nth-child(2){animation-delay:.44s}
+.m-js .mx-prices li:nth-child(3){animation-delay:.5s}
+.m-js .mx-hero .mx-date{animation:mx-in .6s var(--mx-ease) .48s both}
+
+/* Envelopes: each lifts and its note slides straight up out of it. */
+.mx-envelopes{grid-area:env;display:flex;gap:clamp(0.5rem,1.4vw,1.25rem);margin:0;padding:clamp(9rem,13vw,13rem) var(--site-gutter) 0;list-style:none}
+.mx-env{flex:1 1 0;min-width:0}
+.mx-env a{position:relative;display:block;color:inherit;text-decoration:none;transform-style:flat}
+.mx-env-art{position:relative;z-index:1;width:100%;height:auto;transition:translate .45s var(--mx-lift)}
+.mx-env-note{position:absolute;z-index:0;left:15%;top:20%;width:70%;height:auto;transition:translate .55s var(--mx-lift) .05s}
+.mx-env a:hover .mx-env-art,.mx-env a:focus-visible .mx-env-art{translate:0 -0.75rem}
+.mx-env a:hover .mx-env-note,.mx-env a:focus-visible .mx-env-note{translate:0 -92%}
+.mx-env a:focus-visible{outline-color:var(--mx-yellow)}
+@media(hover:none){.mx-env-note{translate:0 -40%}}
+
+/* Stage, pinned (motion/merch.mjs): every layer stacks in one sticky frame and the scroll plays them. */
+.mx-stage.is-staged{box-sizing:border-box}
+.is-staged .mx-stage-pin{position:sticky;top:var(--mx-nav);display:block;height:calc(100svh - var(--mx-nav));padding:0;overflow:hidden}
+.is-staged .mx-hero{position:absolute;inset:0;z-index:1;min-height:0;overflow:visible;will-change:transform}
+/* Faded copy stays in the accessibility tree; only its opacity follows the scroll. */
+.is-staged .mx-copy{position:absolute;z-index:1;padding:0;opacity:0;pointer-events:none;will-change:transform,opacity}
+.is-staged .mx-scene{display:block;position:absolute;inset:0;z-index:2;perspective:100rem;pointer-events:none}
+.is-staged .mx-world{display:block;position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.is-staged .mx-box-photo{display:none}
+/* Copy A: the box's own cover line set huge behind the turning box, the set's name and text at the foot. */
+.is-staged .mx-copy--a{inset:0;display:grid;grid-template-rows:1fr auto;padding:clamp(1.5rem,4vh,3rem) var(--site-gutter)}
+.is-staged .mx-display{position:absolute;inset:0;display:block;margin:0;font-size:clamp(3rem,9vw,10.5rem)!important;font-weight:var(--font-weight-bold);line-height:1.15!important;letter-spacing:-.045em;text-transform:uppercase;color:var(--mx-yellow);pointer-events:none}
+.is-staged .mx-display>span{position:absolute;left:0;right:0;display:flex;justify-content:center;gap:calc(var(--w) * 1.6)}
+.is-staged .mx-display>span:first-child{bottom:calc(50% + var(--w) * .38)}
+.is-staged .mx-display>span:last-child{top:50%;translate:0 -50%}
+.is-staged .mx-copy--a .mx-copy-foot{grid-row:2}
+.is-staged .mx-copy--a h2{font-size:clamp(1.375rem,2vw,2rem);text-transform:uppercase}
+.is-staged .mx-copy--a .mx-price{position:absolute;right:var(--site-gutter);bottom:clamp(1.5rem,4vh,3rem);margin:0!important;color:var(--mx-cream)}
+.is-staged .mx-copy--d{inset:auto var(--site-gutter) clamp(1.5rem,4vh,3rem);display:flex;justify-content:space-between;align-items:flex-end;gap:2rem}
+.is-staged .mx-copy--d h2{font-size:clamp(1.75rem,2.8vw,2.75rem);text-transform:uppercase}
+.is-staged .mx-copy--d .mx-price{margin:0!important;color:var(--mx-yellow)}
+.is-staged .mx-copy--d .mx-copy-text{max-width:38ch;margin-top:0.5rem!important;font-size:clamp(0.9375rem,1vw,1.0625rem)!important;line-height:1.5!important}
+.is-staged .mx-copy--a .mx-copy-text{max-width:46ch;margin-top:0.5rem!important;font-size:clamp(0.9375rem,1vw,1.0625rem)!important;line-height:1.5!important}
+/* Copy B and C: a column on the left, the box or the envelopes on the right. */
+.is-staged .mx-copy--b,.is-staged .mx-copy--c{left:var(--site-gutter);top:50%;width:min(28rem,36vw);translate:0 -50%}
+.is-staged .mx-copy--b h3{font-size:clamp(2.25rem,4.4vw,4.5rem);line-height:1.1;letter-spacing:-.04em;text-transform:uppercase;color:var(--mx-yellow)}
+.is-staged .mx-copy--c h2{font-size:clamp(2.5rem,4.6vw,4.75rem);text-transform:uppercase}
+/* The box. --w is its side, --h its height; faces are planes placed around its centre. */
+.mx-box{--h:calc(var(--w) * .2);position:absolute;transform-style:preserve-3d;will-change:transform}
+.is-staged .mx-box{display:block}
+.mx-tray{position:absolute;transform-style:preserve-3d;will-change:transform}
+.mx-face{--fw:var(--w);--fh:var(--w);position:absolute;left:calc(var(--fw) / -2);top:calc(var(--fh) / -2);width:var(--fw);height:var(--fh);background:center/cover no-repeat;backface-visibility:visible}
+/* Sleeve: red top, bottom, front and back at the box's outer size; both ends stay open. */
+.mx-f-top{transform:rotateX(90deg) translateZ(calc(var(--h) / 2))}
+.mx-f-bottom{transform:rotateX(-90deg) translateZ(calc(var(--h) / 2))}
+.mx-f-side{--fh:var(--h);background:var(--mx-red)}
+.mx-f-side.mx-f-front{transform:translateZ(calc(var(--w) / 2))}
+.mx-f-side.mx-f-back{transform:rotateY(180deg) translateZ(calc(var(--w) / 2));background:var(--mx-red-dark)}
+/* Tray: a green box a hair smaller than the sleeve, so it slides out without touching it. */
+.mx-f-tray-bottom{--fw:calc(var(--w) - 0.25rem);--fh:calc(var(--w) - 0.25rem);transform:rotateX(-90deg) translateZ(calc(var(--h) / 2 - 0.125rem));background:var(--mx-green-dark)}
+.mx-f-floor{--fw:calc(var(--w) - 0.25rem);--fh:calc(var(--w) - 0.25rem);transform:rotateX(90deg) translateZ(calc(var(--h) / -2 + 0.25rem))}
+.mx-f-wall{--fh:calc(var(--h) - 0.25rem);--fw:calc(var(--w) - 0.25rem);background:var(--mx-green)}
+.mx-f-wall.mx-f-front{transform:translateZ(calc(var(--w) / 2 - 0.125rem))}
+.mx-f-wall.mx-f-back{transform:rotateY(180deg) translateZ(calc(var(--w) / 2 - 0.125rem))}
+.mx-f-wall.mx-f-left{transform:rotateY(-90deg) translateZ(calc(var(--w) / 2 - 0.125rem));background:var(--mx-green-dark)}
+.mx-f-wall.mx-f-right{transform:rotateY(90deg) translateZ(calc(var(--w) / 2 - 0.125rem));background:var(--mx-green-dark)}
+/* Envelopes rise out of the open box, then fan into a row you can hover. */
+.is-staged .mx-envelopes{display:block;position:absolute;left:0;top:0;padding:0;transform-style:preserve-3d}
+.is-staged .mx-env{--ew:clamp(3.75rem,min(8.6vw,15vh),9.5rem);position:absolute;left:calc(var(--ew) / -2);top:calc(var(--ew) * -1.14);width:var(--ew);opacity:0;will-change:transform,opacity}
+.is-staged .mx-env a{pointer-events:none}
+.is-staged.is-live .mx-env a{pointer-events:auto}
+.is-staged.is-gone .mx-env a{pointer-events:none}
+/* The lô tô set bursting out after the envelopes: four tickets and the bag. They float and lean away from the pointer; drag the bag and counters fall out. */
+.mx-loot,.mx-spill{display:none}
+.is-staged .mx-loot{display:block;position:absolute;left:0;top:0;margin:0;padding:0;list-style:none;transform-style:preserve-3d}
+.mx-loot-item{--lw:clamp(3.75rem,min(7vw,13vh),7rem);position:absolute;left:calc(var(--lw) / -2);top:calc(var(--lw) * -.66);width:var(--lw);opacity:0;will-change:transform,opacity}
+.mx-loot-item img{width:100%;height:auto;pointer-events:none}
+.mx-ticket img{box-shadow:0 0.75rem 1.5rem rgba(90,12,10,.28)}
+.mx-bag{--lw:clamp(6.5rem,min(13vw,24vh),12.5rem);top:calc(var(--lw) * -.25);filter:drop-shadow(0 0.75rem 1rem rgba(90,12,10,.3))}
+.is-staged.is-live .mx-bag{pointer-events:auto;cursor:grab;touch-action:none;animation:mx-glow 1.8s ease-in-out infinite}
+.is-staged.is-live .mx-bag:hover,.is-staged.is-live .mx-bag.is-held{animation:none;filter:drop-shadow(0 0 0.375rem #ffe27a) drop-shadow(0 0 1.75rem rgba(255,214,90,.95))}
+.is-staged.is-live .mx-bag.is-held{cursor:grabbing}
+@keyframes mx-glow{0%,100%{filter:drop-shadow(0 0.75rem 1rem rgba(90,12,10,.3)) drop-shadow(0 0 0.25rem rgba(255,214,90,.45))}50%{filter:drop-shadow(0 0 0.375rem #ffe27a) drop-shadow(0 0 1.5rem rgba(255,214,90,.9))}}
+.is-staged .mx-spill{display:block;position:absolute;inset:0;z-index:3;pointer-events:none}
+.mx-spill img{--d:clamp(2.25rem,3.4vw,3.25rem);position:absolute;left:0;top:0;width:var(--d);height:var(--d);border-radius:16%;opacity:0;will-change:transform}
+
+/* Sideways chapters (scents, shoot, collection). A plain horizontal scroller by default; motion/merch.mjs pins each one (.is-pinned) and the page scroll slides it. */
+.mx-h{--fh:min(clamp(16rem,calc(100svh - var(--mx-nav) - 10rem),40rem),115vw);padding-top:var(--mx-gap);background:var(--poet-white)}
+.mx-hpin{position:relative;padding-bottom:3rem}
+.mx-htrack{display:flex;align-items:flex-end;gap:clamp(1rem,1.6vw,1.5rem);margin:0;padding:1rem var(--site-gutter) 1.5rem;list-style:none;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--site-gutter);scrollbar-width:thin;scrollbar-color:var(--mx-ink) transparent;-webkit-mask-image:var(--mx-fade);mask-image:var(--mx-fade)}
+.mx-htrack:focus-visible{outline:0.125rem solid var(--mx-ink);outline-offset:-0.125rem}
+.mx-frame{flex:none;scroll-snap-align:start}
+.mx-hbar{display:none}
+.mx-h.is-pinned{box-sizing:border-box;padding-top:0;padding-bottom:var(--mx-gap)}
+.mx-h.is-pinned::before{content:"";display:block;height:calc(var(--mx-gap) / 2)}
+.is-pinned .mx-hpin{position:sticky;top:var(--mx-nav);display:flex;flex-direction:column;justify-content:center;height:calc(100svh - var(--mx-nav));padding:0;overflow:hidden;-webkit-mask-image:var(--mx-fade);mask-image:var(--mx-fade)}
+.is-pinned .mx-htrack{width:max-content;overflow:visible;-webkit-mask-image:none;mask-image:none;will-change:transform}
+.is-pinned .mx-hbar{display:block;position:absolute;left:var(--site-gutter);right:var(--site-gutter);bottom:clamp(1rem,4vh,2.5rem);height:0.1875rem;background:rgba(246,201,53,.22);overflow:hidden}
+.mx-hbar span{display:block;height:100%;background:var(--mx-yellow);opacity:.75;transform-origin:left;transform:scaleX(0)}
+.is-pinned .mx-frame{transition:opacity .5s var(--mx-ease),translate .7s var(--mx-ease)}
+.is-pinned .mx-frame:not(.is-in){opacity:0;translate:0 1.5rem}
+
+/* Chapter 3: the scents. */
+.mx-story-intro{align-self:center;display:flex;flex-direction:column;justify-content:center;width:min(30rem,82vw);padding-right:clamp(1rem,3vw,3rem)}
+.mx-story-intro p{margin-top:1.5rem!important}
+.mx-scent{width:calc(var(--fh) * .7)}
+.mx-scent-media{display:block;aspect-ratio:4/5;overflow:hidden;background:var(--mx-tile)}
+.mx-scent:nth-of-type(4n+1) .mx-scent-media{background:var(--mx-tile-pink)}
+.mx-scent:nth-of-type(4n+2) .mx-scent-media{background:var(--mx-tile-yellow)}
+.mx-scent:nth-of-type(4n+3) .mx-scent-media{background:var(--mx-tile-green)}
+.mx-scent:nth-of-type(4n) .mx-scent-media{background:var(--mx-tile-blue)}
+.mx-scent-art{width:100%;height:100%;padding:14%;object-fit:contain;box-sizing:border-box;transition:scale .6s var(--mx-ease)}
+.mx-scent:hover .mx-scent-art{scale:1.06}
+.mx-scent h3{margin-top:0.875rem!important}
+.mx-scent p{margin-top:0.125rem!important;font-size:0.9375rem!important;line-height:1.4!important;color:var(--poet-muted)}
+
+/* The five envelope phrases: one per line, large, in the envelope's own colour, the envelope tipped beside it. */
+.mx-slogans{padding:var(--mx-gap) var(--site-gutter) 0}
+.mx-slogans ul{display:grid;gap:clamp(1rem,2.4vw,2rem);margin:0;padding:0;list-style:none}
+.mx-slogan{display:flex;align-items:center;gap:clamp(1rem,2.4vw,2.5rem)}
+.mx-slogan:nth-child(even){flex-direction:row-reverse;text-align:right}
+.mx-slogan img{flex:none;width:clamp(3rem,6vw,6rem);height:auto;rotate:-8deg;transition:rotate .5s var(--mx-lift),translate .5s var(--mx-lift)}
+.mx-slogan:nth-child(even) img{rotate:8deg}
+.mx-slogan:hover img{rotate:0deg;translate:0 -0.5rem}
+.mx-slogan p{font-size:clamp(2.5rem,8.4vw,9rem)!important;font-weight:var(--font-weight-bold);line-height:1.15!important;letter-spacing:-.045em;text-transform:uppercase}
+.mx-slogan p{color:var(--c)}
+.mx-slogan--red{--c:#c42b2c;--k:#9e1f20}
+.mx-slogan--green{--c:#2e9061;--k:#1f6e48}
+.mx-slogan--yellow{--c:#f2d758;--k:#c9a227}
+.mx-slogan--pink{--c:#eca9bb;--k:#cf7f95}
+.mx-slogan--blue{--c:#5ea2ce;--k:#3e7fab}
+.mx-word{display:inline-block;white-space:nowrap}
+.mx-ch{transition:color .35s var(--mx-ease),-webkit-text-stroke-color .3s var(--mx-ease) .3s}
+.m-merch .mx-slogan .mx-ch{color:transparent;-webkit-text-stroke:0.125rem var(--k)}
+.m-merch .mx-slogan .mx-ch.is-on{color:var(--c);-webkit-text-stroke-color:transparent}
+
+/* Chapter 4: the shoot. Large photos and posters in one sideways row, uncropped. */
+.mx-shoot{--fh:min(calc(100svh - var(--mx-nav) - 6rem),48rem)}
+.mx-shot{height:var(--fh);overflow:hidden}
+.mx-shot img{width:auto;height:100%;transition:scale .8s var(--mx-ease)}
+.mx-shot:hover img{scale:1.03}
+
+/* Chapter 5: the collection in one sideways row. Tiles on soft tints, captions underneath; every tile opens the pre-order post. */
+.mx-collection-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0.5rem 2rem;padding:0 var(--site-gutter) clamp(0.5rem,2vh,1.5rem)}
+.mx-collection-head .mx-date{margin:0!important;color:var(--mx-green)}
+.mx-collection{--th:min(calc(100svh - var(--mx-nav) - 20rem),30rem)}
+.mx-collection .mx-htrack{align-items:flex-start} /* squares line up on top; captions of different length hang below */
+.mx-item a{display:flex;flex-direction:column;height:100%;color:var(--mx-ink);text-decoration:none}
+.mx-item-media{display:block;width:var(--th);height:var(--th);overflow:hidden}
+.mx-item-media img{display:block;width:100%;height:100%;transition:scale .7s var(--mx-ease)}
+.mx-item a:hover .mx-item-media img,.mx-item a:focus-visible .mx-item-media img{scale:1.05}
+.mx-item-cap{width:0;min-width:100%;display:flex;align-items:baseline;gap:0.25rem 1rem;padding-top:0.875rem}
+.mx-item-name{flex:1;display:grid;font-weight:var(--font-weight-bold);font-size:clamp(1.0625rem,1.2vw,1.1875rem);line-height:1.3}
+.mx-item-sub{font-weight:400;font-size:0.9375rem;color:var(--poet-muted)}
+.mx-item-price{font-size:clamp(1.375rem,1.8vw,1.75rem);line-height:1;letter-spacing:-.02em;color:var(--mx-red)}
+.mx-item-note{font-size:0.9375rem;color:var(--poet-muted)}
+.mx-item-go{font-size:1.125rem;transition:translate .35s var(--mx-ease)}
+.mx-item a:hover .mx-item-go,.mx-item a:focus-visible .mx-item-go{translate:0.1875rem -0.1875rem}
+.mx-item a:hover .mx-item-name,.mx-item a:focus-visible .mx-item-name{text-decoration:underline;text-decoration-thickness:0.125rem;text-underline-offset:0.25rem}
+
+/* Close: the last line over a playground. With motion the pieces fall, and you can grab and throw them. */
+.mx-close{display:grid;min-height:calc(100svh - var(--mx-nav));padding:clamp(3rem,7vw,6rem) var(--site-gutter) clamp(2rem,4vw,3rem);background:var(--mx-green);color:var(--mx-cream);overflow:hidden}
+.mx-close-copy{position:relative;text-align:center}
+.mx-close-line{max-width:18ch!important;margin:0 auto!important;font-size:clamp(2.5rem,6.6vw,7rem)!important;font-weight:var(--font-weight-bold);line-height:1.3!important;letter-spacing:-.045em;text-transform:uppercase;color:var(--mx-yellow);text-wrap:balance}
+/* Above the falling pieces so it can always be clicked. */
+.mx-cta{position:relative;z-index:2;display:inline-flex;align-items:center;gap:0.625rem;margin-top:2rem;padding:1rem 1.75rem;border-radius:62.4375rem;background:var(--mx-yellow);color:var(--mx-ink);font-size:clamp(1.0625rem,1.3vw,1.25rem);font-weight:var(--font-weight-bold);text-decoration:none;box-shadow:0 0.75rem 1.5rem rgba(6,50,28,.3);transition:translate .35s var(--mx-lift),background-color .2s}
+.mx-cta:hover,.mx-cta:focus-visible{translate:0 -0.25rem;background:var(--mx-cream)}
+.mx-cta:focus-visible{outline:0.1875rem solid var(--mx-cream);outline-offset:0.25rem}
+.mx-close-kicker{margin:0 auto 1rem!important;font-size:clamp(1rem,1.4vw,1.25rem)!important;font-weight:var(--font-weight-bold);letter-spacing:.08em;text-transform:uppercase}
+.mx-close-text{max-width:40ch!important;margin:1.5rem auto 0!important;font-size:clamp(1.0625rem,1.5vw,1.375rem)!important;line-height:1.5!important}
+.mx-play{display:flex;flex-wrap:wrap;justify-content:center;gap:0.75rem;margin:3rem 0 0;padding:0;list-style:none}
+.mx-body{--d:clamp(5rem,9.5vw,9.5rem);display:grid;place-items:center;width:var(--d);height:var(--d);border-radius:16%;user-select:none;-webkit-user-select:none}
+.mx-body img{width:74%;height:74%;object-fit:contain;pointer-events:none}
+/* Lô tô counters: the printed tile itself, smaller than the scent discs. */
+.mx-body--co{--d:clamp(3.5rem,6vw,5.75rem);border-radius:16%}
+.mx-body--co img{width:100%;height:100%}
+.mx-tone--red{background:var(--mx-red);color:var(--mx-cream)}
+.mx-tone--yellow{background:var(--mx-yellow);color:var(--mx-ink)}
+.mx-tone--green{background:var(--mx-tile-green);color:var(--mx-green-dark)}
+.mx-tone--blue{background:var(--mx-tile-blue);color:var(--mx-ink)}
+.mx-tone--pink{background:var(--mx-tile-pink);color:var(--mx-red)}
+.mx-close.is-physics .mx-play{position:absolute;inset:0;z-index:1;display:block;margin:0;pointer-events:none}
+.mx-close.is-physics .mx-body{position:absolute;left:0;top:0;pointer-events:auto;cursor:grab;touch-action:none;will-change:transform}
+.mx-close.is-physics .mx-body.is-held{cursor:grabbing;z-index:2}
+
+/* Short wide screens: the whole photo sits to the right at full height, the name on the red to its left. */
+@media(min-aspect-ratio:19/10){
+ .mx-hero-bg img{object-fit:contain;object-position:100% 50%}
+ .mx-hero{--iw:calc((100svh - var(--mx-nav)) * 1.66)}
+ .mx-hero::after{background:var(--mx-grain),linear-gradient(90deg,var(--mx-deep) calc(100% - var(--iw)),transparent calc(100% - var(--iw) + 10rem)),linear-gradient(180deg,transparent 60%,var(--mx-shade))} /* taste-skill-ignore: fades the photo's left edge into the hero's red ground */
+ .mx-hero h1{grid-row:1;align-self:center;max-width:calc(100% - var(--iw) + 4rem);font-size:clamp(3.5rem,min(9vw,17vh),10rem)}
+}
+/* Portrait screens: the photo keeps its full width so no face is cut; the name sits where it fades out. */
+@media(orientation:portrait){
+ .mx-hero-bg{bottom:auto}
+ .mx-hero-bg img{height:auto;aspect-ratio:900/760}
+ .mx-hero::after{background:var(--mx-grain),linear-gradient(180deg,var(--mx-scrim),transparent 18%,transparent calc(100vw * .5),var(--mx-deep) calc(100vw * .845))} /* taste-skill-ignore: fades the photo into the hero's red ground */
+ .mx-hero{grid-template-rows:0 auto 1fr;padding-top:calc(100vw * .7)}
+}
+@media(max-width:56.25rem){
+ .mx-stage-pin{grid-template-columns:1fr;grid-template-areas:"hero" "a" "photo" "b" "c" "env" "d"}
+ .mx-box-photo{margin:2rem var(--site-gutter) 0!important}
+ .mx-hero-foot,.is-staged .mx-hero-foot{grid-template-columns:1fr;grid-template-areas:"copy" "prices" "date";gap:1rem}
+ .mx-stage{--w:min(60vw,32vh)}
+ .is-staged .mx-display>span:first-child{bottom:calc(50% + var(--w) * .5)}
+ .is-staged .mx-display>span:last-child{top:calc(50% + var(--w) * .5);translate:none;gap:.25em}
+ .is-staged .mx-copy--d{inset:clamp(1rem,3vh,2rem) var(--site-gutter) auto;flex-direction:column;align-items:flex-start;gap:0}
+ .is-staged .mx-copy--d .mx-copy-text{display:none}
+ .mx-hero .mx-date{justify-self:start;text-align:left}
+ /* Pinned on a narrow screen: copy sits above, the box and envelopes below it. */
+ .is-staged .mx-copy--b,.is-staged .mx-copy--c{top:clamp(1rem,3vh,2rem);right:var(--site-gutter);width:auto;translate:none}
+ .is-staged .mx-copy--b .mx-inside span,.is-staged .mx-copy--a .mx-copy-text{display:none}
+ .is-staged .mx-copy--c .mx-verse{display:none}
+}
+@media(max-width:35rem){
+ .mx-envelopes{flex-wrap:wrap;row-gap:clamp(8rem,30vw,11rem);padding-top:clamp(7rem,28vw,10rem)}
+ .mx-env{flex:0 0 calc((100% - 2 * clamp(0.5rem,1.4vw,1.25rem)) / 3)}
+ .is-staged .mx-env{--ew:min(15.5vw,4.5rem)}
+ .mx-item-cap{flex-wrap:wrap}
+ .mx-item-go{display:none}
+ .mx-body{--d:clamp(4.5rem,21vw,6rem)}
+ .mx-body--co{--d:clamp(3rem,13vw,3.75rem)}
+ .mx-slogan img{width:clamp(2.5rem,11vw,3.5rem)}
+ .mx-collection{--th:min(calc(100svh - var(--mx-nav) - 16rem),72vw)}
+}

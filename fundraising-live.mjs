@@ -4,7 +4,7 @@
 // offline fallback; ?fundraisingPreview overrides win locally. Both sources must
 // answer: otherwise the counts read "—" (never the fixture, never a half-live mix)
 // and the percent keeps its baked value.
-const SHEET_CSV='https://docs.google.com/spreadsheets/d/1k-oYOOFK3krtO41jEGkyks04ZdyUIyW6lgqOVbOnYUg/export?format=csv&gid=2115322398';
+const SHEET_CSV='https://docs.google.com/spreadsheets/d/1k-oYOOFK3krtO41jEGkyks04ZdyUIyW6lgqOVbOnYUg/export?format=csv&gid=1356394842';
 
 function csvRows(text) {
   const rows=[];let row=[],cell='',quoted=false;
@@ -20,9 +20,9 @@ function csvRows(text) {
   return rows;
 }
 
-/** "Tiến độ" percent from the sheet CSV, or null without a valid row. */
+/** "TỔNG QUYÊN GÓP ĐÃ NHẬN" percent from the sheet CSV (column G), or null without a valid row. */
 export function sheetPercent(csv) {
-  const cell=csvRows(String(csv)).find(r=>r[0]?.trim()==='Tiến độ')?.[1]?.match(/^\s*([\d.,]+)\s*%/);
+  const cell=csvRows(String(csv)).find(r=>r[0]?.trim()==='TỔNG QUYÊN GÓP ĐÃ NHẬN')?.[6]?.match(/^\s*([\d.,]+)\s*%/);
   if(!cell)return null;
   const raw=cell[1],percent=Number(raw.includes(',')&&!raw.includes('.')?raw.replace(',','.'):raw.replace(/,/g,''));
   return Number.isFinite(percent)?percent:null;

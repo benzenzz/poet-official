@@ -1080,9 +1080,9 @@ html.reveal-motion .mission-section.will-enter.is-in .mission-card{opacity:1;tra
 @media(max-width:359px){.site-nav .site-brand-letters{font-size:30px}.site-nav .site-wordmark{gap:5px}.site-nav .site-wordmark .site-brand-symbol{height:28px}}
 
 /* Home card only: fixed full-width gradient, reserved numeric widths, no live frames. */
-:is(.campaign-band--prototype,.campaign-side) [data-fund-animate] .fund-status{background:var(--milestone-ink);color:#fff;opacity:1}
+:is(.campaign-band--prototype,.campaign-side) [data-fund-animate] .fund-status{background:var(--milestone-color);color:var(--poet-heading);opacity:1}
 :is(.campaign-band--prototype,.campaign-side) [data-fund-animate]{--fund-cta-bg:#bf554a;--fund-cta-ink:#fff}
-:is(.campaign-band--prototype,.campaign-side) [data-fund-animate][data-milestone=yellow]{--fund-cta-bg:#ebcc4f;--fund-cta-ink:var(--poet-heading)}
+:is(.campaign-band--prototype,.campaign-side) [data-fund-animate][data-milestone=yellow]{--fund-cta-bg:var(--yellow-bright);--fund-cta-ink:var(--poet-heading)}
 :is(.campaign-band--prototype,.campaign-side) [data-fund-animate][data-milestone=green]{--fund-cta-bg:#27815f}
 :is(.campaign-band--prototype,.campaign-side) [data-fund-animate][data-milestone=blue]{--fund-cta-bg:#317da8}
 :is(.campaign-band--prototype,.campaign-side) [data-fund-animate] .fund-actions [data-donate]{background:var(--fund-cta-bg);border-color:var(--fund-cta-bg);color:var(--fund-cta-ink)!important}
@@ -2242,3 +2242,16 @@ button.v-card{width:100%;padding:0;border:0;font:inherit;cursor:pointer}
 @media(max-width:760px){.fund-for-fun__selected{grid-template-columns:minmax(0,1fr);gap:5px}.fund-for-fun__selected>p:last-child{text-align:left}.fund-for-fun__tier{min-height:112px;padding:13px 13px 30px}.fund-for-fun__tier[aria-checked=true]::after{right:10px;top:auto;bottom:8px;margin:0;font-size:10px}.fund-for-fun__phases{grid-template-columns:minmax(0,1fr);gap:26px}.fund-for-fun__benefit{gap:8px}}
 @media(max-width:480px){.fund-for-fun__tiers{gap:7px;margin:20px 0 24px}.fund-for-fun__tier{min-height:100px;padding:10px 8px;border-radius:8px}.fund-for-fun__tier-name{font-size:14px}.fund-for-fun__tier-vn{font-size:12px}.fund-for-fun__tier-amount{font-size:12px}.fund-for-fun__tier[aria-checked=true]::after{font-size:10px}}
 @media(hover:none){.fund-for-fun__delivery{position:static;width:auto;max-width:100%;margin-top:2px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:var(--poet-muted);visibility:visible;opacity:1;transform:none;pointer-events:auto}}@media(prefers-reduced-motion:reduce){.fund-for-fun__tier{transition:none}.fund-for-fun__tier:hover{transform:none}}\n
+/* Merch Collection cards (Home ways + partner page): product photo leads, card opens the collection page. */
+.pw-card--merch{background:var(--coral-tint);border-color:transparent;padding-top:clamp(14px,1.6vw,20px)}
+.pw-merch,.way-merch{position:relative;margin:0}
+.pw-merch img,.way-merch img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
+.pw-merch .pw-status,.way-merch .pw-status{position:absolute;top:4px;right:0;background:var(--poet-white)}
+.pw-card--merch h3{margin-top:6px}
+.pw-card--merch p{color:#3f4b52}
+.way--merch{display:flex;flex-direction:column;background:var(--coral-tint);border-radius:28px;padding:clamp(20px,2.4vw,32px)}
+.way--merch h3{margin-top:8px}
+.way-merch-cta{align-self:flex-start;margin-top:auto;background:#c92f2a;border-color:#c92f2a}
+.way-merch-cta:hover{background:#a92420;border-color:#a92420}
+.way--merch p{margin-bottom:24px!important}
+.way--merch{--dot:#c92f2a}

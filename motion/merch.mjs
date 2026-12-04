@@ -1,0 +1,321 @@
+// Hội Chợ Mùi Xuân motion:
+// - the stage: the hero lifts, the combo's box turns once behind its cover line, its tray slides out, the five
+//   envelopes rise out of it and later leave, the tickets and the bag burst out and float; drag the bag and counters fall out;
+// - the scent strip, the shoot and the collection slide sideways as the page scrolls;
+// - the closing playground: the pieces fall, collide, get shoved by a passing mouse, and can be grabbed and thrown;
+// - a mouse wheel eases the page toward where it was sent (a short lag and glide); keyboard, touch and scrollbar stay native.
+const clamp=v=>Math.min(1,Math.max(0,v));
+const seg=(p,a,b)=>clamp((p-a)/(b-a));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const out3=t=>1-(1-t)**3;
+const inOut=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
+const back=t=>1+2.2*(t-1)**3+1.2*(t-1)**2; // overshoots a little, for things popping out
+
+export function initMerch({full}){
+  const page=document.querySelector('.mx-page');
+  if(!page||!full)return;
+  page.classList.add('m-merch');
+  const nav=document.querySelector('.site-nav');
+  let navH=0;
+  const parts=[stage(page),...[...page.querySelectorAll('[data-strip]')].map(strip),slogans(page)].filter(Boolean);
+  const size=()=>{navH=nav?.offsetHeight||0;page.style.setProperty('--mx-nav',`${navH}px`);for(const p of parts)p.size();};
+  let queued=false;
+  const tick=()=>{queued=false;for(const p of parts)p.render(navH);};
+  const queue=()=>{if(!queued){queued=true;requestAnimationFrame(tick);}};
+  addEventListener('scroll',queue,{passive:true});
+  addEventListener('resize',()=>{size();queue();});
+  document.fonts.ready.then(()=>{size();queue();});
+  size();tick();
+  playground(page);
+  smoothWheel();
+}
+
+// ---- Wheel easing ----------------------------------------------------------------------------
+// Each wheel step moves a target; the page glides a tenth of the way there every frame. Only for a fine
+// pointer and without reduced motion; any other scroll (keys, scrollbar, links, touch) cancels the glide.
+function smoothWheel(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!matchMedia('(pointer: fine)').matches)return;
+  const root=document.documentElement;
+  let target=0,cur=0,raf=0;
+  const step=()=>{cur+=(target-cur)*.1;
+    if(Math.abs(target-cur)<.5){cur=target;raf=0;}else raf=requestAnimationFrame(step);
+    scrollTo({top:cur,behavior:'instant'});};
+  const scroller=el=>{for(;el&&el!==root&&el!==document.body;el=el.parentElement){const o=getComputedStyle(el).overflowY;if((o==='auto'||o==='scroll')&&el.scrollHeight>el.clientHeight)return true;}return false;};
+  addEventListener('wheel',e=>{
+    if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||scroller(e.target))return;
+    e.preventDefault();
+    if(!raf)cur=target=scrollY;
+    target=Math.min(Math.max(target+e.deltaY*(e.deltaMode===1?40:e.deltaMode===2?innerHeight:1),0),root.scrollHeight-innerHeight);
+    if(!raf)raf=requestAnimationFrame(step);
+  },{passive:false});
+  addEventListener('scroll',()=>{if(raf&&Math.abs(scrollY-cur)>3){cancelAnimationFrame(raf);raf=0;}},{passive:true});
+}
+
+// ---- Stage ---------------------------------------------------------------------------------
+// Box poses along the scroll: p, x and y as fractions of the frame, scale, rotations in degrees.
+// From the first pose to the third the box turns one full time (ry -30 → 330). It then opens to the
+// right of the lì xì and lô tô copy, and at the end slides to the middle with the lô tô set around it.
+const POSES={
+  wide:[[0,0,1,.8,-72,-30,-14],[.08,0,.06,1,-34,40,-6],[.23,0,0,1.02,-18,330,4],[.32,.18,.2,.55,-50,360,0],[.72,.18,.2,.55,-50,360,0],[.8,0,.04,.6,-50,360,0],[1,0,.04,.6,-50,360,0]],
+  narrow:[[0,0,1.1,.8,-72,-30,-14],[.08,0,-.01,.9,-34,40,-6],[.23,0,-.02,.9,-18,330,4],[.32,0,.24,.55,-50,360,0],[.72,0,.24,.55,-50,360,0],[.8,0,.1,.6,-50,360,0],[1,0,.1,.6,-50,360,0]]
+};
+// Where the tickets (then the bag) land, as fractions of the frame from the box's centre, and their tilt.
+// On a narrow screen they sit below the envelope row, then lift with the box once the envelopes have left.
+const LOOT={
+  wide:[[-.28,-.22,-12],[.28,-.24,12],[-.31,.06,8],[.31,.08,-8],[.18,.27,0]],
+  narrow:[[-.33,.08,-12],[.35,.06,10],[-.32,.4,8],[.34,.4,-8],[.14,.41,0]]
+};
+const LIVE=.82;
+function pose(list,p){
+  let i=1;while(i<list.length-1&&p>list[i][0])i++;
+  const a=list[i-1],b=list[i],t=inOut(seg(p,a[0],b[0]));
+  return a.map((v,k)=>lerp(v,b[k],t));
+}
+function stage(page){
+  const el=page.querySelector('[data-stage]');
+  if(!el)return null;
+  el.classList.add('is-staged');
+  const pin=el.querySelector('.mx-stage-pin'),hero=el.querySelector('.mx-hero'),box=el.querySelector('.mx-box'),tray=el.querySelector('.mx-tray');
+  const copies=['a','b','c','d'].map(k=>el.querySelector(`[data-layer="${k}"]`));
+  const envs=[...el.querySelectorAll('.mx-env')];
+  const loot=[...el.querySelectorAll('.mx-loot-item')].map(n=>({n,ox:0,oy:0}));
+  const bag=loot[loot.length-1],spill=spiller(el.querySelector('[data-spill]'));
+  const LEN=10; // the stage plays over ten screens of scroll
+  let dist=1,W=0,H=0,bw=0,ew=0,narrow=false,p=0,orig=[0,0],cx=0,live=false,looping=false,ptr=null;
+  // Prices in the hero jump to the moment their product is on stage.
+  const at={'#combo':.17,'#li-xi':.52,'#lo-to':.94};
+  const navOf=()=>parseFloat(getComputedStyle(page).getPropertyValue('--mx-nav'))||0;
+  const topAt=q=>el.getBoundingClientRect().top+scrollY-navOf()+dist*q;
+  page.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');const q=a&&at[a.getAttribute('href')];
+    if(q==null)return;e.preventDefault();scrollTo({top:topAt(q),behavior:'smooth'});});
+  // Tabbing to an envelope brings the stage to the moment the envelopes are in their row.
+  el.addEventListener('focusin',e=>{if(!e.target.closest('.mx-env'))return;const y=topAt(.54);if(Math.abs(scrollY-y)>dist*.04)scrollTo({top:y,behavior:'auto'});});
+  // A copy layer fades and rises in over [a,b] and out over [c,d].
+  const fade=(node,a,b,c,d)=>{const o=Math.min(seg(p,a,b),1-seg(p,c,d));const y=p<b?(1-out3(seg(p,a,b)))*40:-out3(seg(p,c,d))*40;
+    node.style.opacity=o.toFixed(3);node.style.transform=`translate3d(0,${y.toFixed(1)}px,0)`;};
+  // The tickets and the bag: out of the tray with a pop, then floating; near the pointer the tickets lean away.
+  // The bag stays put and glows (CSS) so it reads as the thing to grab.
+  const drawLoot=now=>{
+    const list=narrow?LOOT.narrow:LOOT.wide,z=bw*.3;
+    loot.forEach((it,i)=>{
+      const sp=lerp(.82,1,seg(p,.72,.8)),bxF=cx+list[i][0]*W*sp,byF=(list[i][1]-(narrow?.14*inOut(seg(p,.72,.8)):0))*H,fr=list[i][2],t=seg(p,.56+i*.025,.64+i*.025),k=back(t);
+      let x=lerp(orig[0],bxF,k),y=lerp(orig[1],byF,k),r=fr*k;
+      if(live){
+        const bob=now/1000*1.3+i*1.7;x+=Math.cos(bob*.7)*4;y+=Math.sin(bob)*7;r+=Math.sin(bob*.8)*2;
+        if(it.held){it.ox=ptr.x-it.gx-bxF;it.oy=ptr.y-it.gy-byF;}
+        else{let tx=0,ty=0;
+          if(ptr&&it!==bag){const dx=bxF-ptr.x,dy=byF-ptr.y,d=Math.hypot(dx,dy)||1,R=Math.max(W,H)*.16,f=Math.max(0,1-d/R);tx=dx/d*f*f*R*.45;ty=dy/d*f*f*R*.45;}
+          it.ox=lerp(it.ox,tx,.12);it.oy=lerp(it.oy,ty,.12);}
+      }else{it.ox=lerp(it.ox,0,.2);it.oy=lerp(it.oy,0,.2);}
+      x+=it.ox;y+=it.oy;it.x=x;it.y=y;
+      it.n.style.opacity=seg(p,.56+i*.025,.58+i*.025).toFixed(3);
+      it.n.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) rotate(${r.toFixed(2)}deg) scale(${lerp(.25,1,Math.min(k,1.06)).toFixed(3)})`;
+    });
+  };
+  const loop=now=>{
+    const on=live&&el.getBoundingClientRect().bottom>0;
+    drawLoot(now);spill.step(now,W,H,on);
+    if(on||spill.busy())requestAnimationFrame(loop);else looping=false;
+  };
+  const wake=()=>{if(!looping){looping=true;requestAnimationFrame(loop);}};
+  const toWorld=e=>{const r=pin.getBoundingClientRect();return {x:e.clientX-r.left-W/2,y:e.clientY-r.top-H/2};};
+  pin.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||bag.held)ptr=toWorld(e);});
+  pin.addEventListener('pointerleave',()=>{if(!bag.held)ptr=null;});
+  // Drag the bag: counters fall out of it as it moves; a tap shakes a few out.
+  let moved=0,last=null;
+  bag.n.addEventListener('pointerdown',e=>{if(!live)return;e.preventDefault();bag.n.setPointerCapture(e.pointerId);ptr=toWorld(e);
+    bag.gx=ptr.x-bag.x+bag.ox;bag.gy=ptr.y-bag.y+bag.oy;bag.held=true;bag.n.classList.add('is-held');moved=0;last={...ptr,t:e.timeStamp};wake();});
+  bag.n.addEventListener('pointermove',e=>{if(!bag.held)return;const q=toWorld(e),d=Math.hypot(q.x-last.x,q.y-last.y),dt=Math.max(e.timeStamp-last.t,8)/1000;
+    moved+=d;if(moved>34){moved=0;spill.drop(W/2+bag.x,H/2+bag.y,(q.x-last.x)/dt*.35,(q.y-last.y)/dt*.35-260);}last={...q,t:e.timeStamp};});
+  const release=()=>{if(!bag.held)return;bag.held=false;bag.n.classList.remove('is-held');
+    if(moved<6&&!spill.count())for(let i=0;i<4;i++)spill.drop(W/2+bag.x,H/2+bag.y,(Math.random()-.5)*500,-500-Math.random()*300);};
+  bag.n.addEventListener('pointerup',release);bag.n.addEventListener('pointercancel',release);
+  return {
+    size(){W=pin.clientWidth;H=pin.clientHeight;narrow=W<900;dist=H*LEN;el.style.height=`${H+dist}px`;
+      bw=box.querySelector('.mx-f-top').offsetWidth;ew=envs[0].offsetWidth;spill.size();},
+    render(navH){
+      p=clamp((navH-el.getBoundingClientRect().top)/dist);
+      hero.style.transform=`translate3d(0,${(-out3(seg(p,0,.1))*H).toFixed(1)}px,0)`;
+      fade(copies[0],.07,.11,.21,.25); // the combo: the cover line around the turning box
+      fade(copies[2],.4,.46,.56,.6);   // lì xì, while the envelopes rise
+      fade(copies[1],.6,.65,.72,.76);  // inside the box, while the tickets and the bag come out
+      fade(copies[3],.8,.86,2,3);      // the lô tô set alone in the middle, once the envelopes have left
+      const [,x,y,s,rx,ry,rz]=pose(narrow?POSES.narrow:POSES.wide,p);
+      // The tray slides out along the box's own x; the box shifts back by half so the pair stays centred.
+      const slide=out3(seg(p,.31,.38))*bw*.82,tx=slide*s;
+      const bx=x*W-tx/2,by=y*H;
+      // scale3d, not scale: a 2D scale leaves depth full size and stretches the box front to back.
+      box.style.transform=`translate3d(${bx.toFixed(1)}px,${by.toFixed(1)}px,0) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg) scale3d(${s.toFixed(3)},${s.toFixed(3)},${s.toFixed(3)})`;
+      tray.style.transform=`translate3d(${slide.toFixed(1)}px,0,0)`;
+      // Envelopes: hidden in the tray, rise out of it in turn, fan into a row just above the box, then lift away
+      // as the lô tô pieces come out, leaving the lô tô set on its own.
+      const ox=bx+tx,eh=ew*2.28,sc=narrow?.8:.78,gap=ew*.12,rowX=narrow?0:ox-tx/2,rowY=narrow?-H*.12:by-bw*s*.3-eh*sc*.5-H*.06;
+      orig=[ox,by];cx=x*W;
+      const spread=inOut(seg(p,.45,.53)),gone=inOut(seg(p,.7,.8));
+      envs.forEach((n,i)=>{
+        const k=i-2,rise=out3(seg(p,.37+i*.02,.46+i*.02));
+        const sx=ox+k*bw*s*.14,sy=by+eh*.3,rx2=ox+k*bw*s*.17,ry2=by-bw*s*.28-eh*.25;
+        const px=lerp(lerp(sx,rx2,rise),rowX+k*(ew*sc+gap),spread),py=lerp(lerp(sy,ry2,rise),rowY,spread)-gone*H*(.7+Math.abs(k)*.06);
+        const es=lerp(.55,sc,spread),rot=lerp(k*7*rise,k*2.5,spread),pz=spread*bw*.5; // brought forward so the box stays behind the row
+        n.style.opacity=(seg(p,.37+i*.02,.4+i*.02)*(1-gone)).toFixed(3);
+        n.style.transform=`translate3d(${px.toFixed(1)}px,${py.toFixed(1)}px,${pz.toFixed(1)}px) rotate(${rot.toFixed(2)}deg) scale(${es.toFixed(3)})`;
+      });
+      live=p>LIVE;
+      el.classList.toggle('is-live',p>.5); // envelopes and bag take the pointer from here
+      el.classList.toggle('is-gone',p>.72);  // the envelopes have left
+      if(!live&&bag.held){bag.held=false;bag.n.classList.remove('is-held');}
+      if(p<.5)spill.clear();
+      drawLoot(performance.now());
+      if(live||spill.busy())wake();
+    }
+  };
+}
+
+// Counters that fall out of the bag: a pool of images under the same physics as the closing playground.
+function spiller(layer){
+  const pool=[...layer.children].map(el=>({el,sq:true,r:0,x:0,y:0,vx:0,vy:0,a:0,va:0,held:false,on:false,at:0}));
+  let W=0,H=0,last=0,acc=0;
+  const active=()=>pool.filter(b=>b.on);
+  return {
+    size(){const r=(pool[0]?.el.offsetWidth||40)/2;for(const b of pool)b.r=r;},
+    count:()=>active().length,
+    busy:()=>pool.some(b=>b.on&&(Math.abs(b.vy)>1||Math.abs(b.vx)>1)),
+    clear(){for(const b of pool)if(b.on){b.on=false;b.el.style.opacity=0;}},
+    drop(x,y,vx,vy){
+      const b=pool.find(q=>!q.on)||pool.reduce((a,q)=>q.at<a.at?q:a); // reuse the oldest when all are out
+      Object.assign(b,{on:true,at:performance.now(),x,y,vx:Math.max(-900,Math.min(900,vx)),vy:Math.max(-1100,Math.min(200,vy)),a:(Math.random()-.5)*50,va:(Math.random()-.5)*240});
+      b.el.style.opacity=1;
+    },
+    step(now,w,h){
+      W=w;H=h;const dt=Math.min((now-(last||now))/1000,.05);last=now;acc+=dt;
+      const list=active();
+      while(acc>=STEP){if(list.length)simulate(list,W,H,STEP);acc-=STEP;}
+      for(const b of list)b.el.style.transform=`translate3d(${(b.x-b.r).toFixed(1)}px,${(b.y-b.r).toFixed(1)}px,0) rotate(${b.a.toFixed(1)}deg)`;
+    }
+  };
+}
+
+// ---- Slogans --------------------------------------------------------------------------------
+// Each phrase starts as an outline; as its line rises through the lower half of the screen its letters fill in order.
+function slogans(page){
+  const lines=[...page.querySelectorAll('.mx-slogan')].map(li=>({li,ch:[...li.querySelectorAll('.mx-ch')],on:-1}));
+  if(!lines.length)return null;
+  return {size(){},render(){
+    for(const l of lines){const t=l.li.getBoundingClientRect().top,q=clamp((innerHeight*.9-t)/(innerHeight*.45)),n=Math.round(q*l.ch.length);
+      if(n===l.on)continue;l.on=n;l.ch.forEach((c,i)=>c.classList.toggle('is-on',i<n));}
+  }};
+}
+
+// ---- Strips --------------------------------------------------------------------------------
+// The section is as tall as the sideways distance, its inner pin sticks under the nav and the
+// native scroll position drives the slide. Without this the strip is a plain scroller.
+function strip(sec){
+  const pin=sec.querySelector('.mx-hpin'),track=sec.querySelector('.mx-htrack'),bar=sec.querySelector('[data-bar]');
+  const frames=[...track.children];
+  const lead=()=>parseFloat(getComputedStyle(sec,'::before').height)||0;
+  let dist=0;
+  sec.classList.add('is-pinned');
+  track.removeAttribute('tabindex');
+  // Tabbing to a tile scrolls the page to where the strip shows it.
+  sec.addEventListener('focusin',e=>{const f=e.target.closest('.mx-frame');if(!f||!dist)return;
+    const q=clamp((f.offsetLeft+f.offsetWidth/2-pin.clientWidth/2)/dist),nav=parseFloat(getComputedStyle(sec).getPropertyValue('--mx-nav'))||0;
+    scrollTo({top:sec.getBoundingClientRect().top+scrollY+lead()-nav+q*dist,behavior:'auto'});});
+  const api={
+    size(){dist=Math.max(0,track.scrollWidth-pin.clientWidth);
+      sec.style.height=`${lead()+pin.offsetHeight+dist+(parseFloat(getComputedStyle(sec).paddingBottom)||0)}px`;},
+    render(navH){
+      const top=sec.getBoundingClientRect().top+lead()-navH;
+      const p=dist?clamp(-top/dist):0;
+      track.style.transform=`translate3d(${(-p*dist).toFixed(1)}px,0,0)`;
+      if(bar)bar.style.transform=`scaleX(${p.toFixed(4)})`;
+      if(sec.getBoundingClientRect().top>innerHeight*.75)return;
+      const edge=innerWidth*.92;
+      for(const f of frames)if(!f.classList.contains('is-in')&&f.getBoundingClientRect().left<edge)f.classList.add('is-in');
+    }
+  };
+  new ResizeObserver(()=>{api.size();}).observe(track);
+  return api;
+}
+
+// ---- Playground ----------------------------------------------------------------------------
+// Pieces under gravity, all treated as circles (drawn as upright rounded squares). A held piece follows the pointer with infinite mass, so it shoves
+// the others; let go and it keeps its speed. Fixed 120 Hz steps; it only runs while in view.
+const G=2600,BOUNCE=.38,STEP=1/120,MAXV=3200;
+export function simulate(bodies,W,H,dt,rects=[]){
+  for(const b of bodies){
+    if(b.held){b.x=b.tx;b.y=b.ty;continue;} // its speed comes from the pointer
+    b.vy+=G*dt;b.vx*=.999;b.x+=b.vx*dt;b.y+=b.vy*dt;b.a+=b.va*dt;b.va*=.995;
+    if(b.y>H-b.r){b.y=H-b.r;if(b.vy>0)b.vy*=-BOUNCE;if(Math.abs(b.vy)<30)b.vy=0;b.vx*=.97;b.va=b.vx/b.r*57.3;
+      if(b.sq){b.va*=.2;b.a+=(Math.round(b.a/360)*360-b.a)*.08;}} // a square counter settles upright so its number reads, instead of rolling
+    if(b.x<b.r){b.x=b.r;b.vx=Math.abs(b.vx)*BOUNCE;}
+    if(b.x>W-b.r){b.x=W-b.r;b.vx=-Math.abs(b.vx)*BOUNCE;}
+  }
+  for(let it=0;it<3;it++)for(let i=0;i<bodies.length;i++)for(let j=i+1;j<bodies.length;j++){
+    const p=bodies[i],q=bodies[j],dx=q.x-p.x,dy=q.y-p.y,min=p.r+q.r,d2=dx*dx+dy*dy;
+    if(d2>=min*min||d2===0)continue;
+    const d=Math.sqrt(d2),nx=dx/d,ny=dy/d,wp=p.held?0:1,wq=q.held?0:1,w=wp+wq;
+    if(!w)continue;
+    const over=min-d;p.x-=nx*over*wp/w;p.y-=ny*over*wp/w;q.x+=nx*over*wq/w;q.y+=ny*over*wq/w;
+    const rv=(q.vx-p.vx)*nx+(q.vy-p.vy)*ny;
+    if(rv<0){const J=-(1+BOUNCE)*rv/w;p.vx-=J*nx*wp;p.vy-=J*ny*wp;q.vx+=J*nx*wq;q.vy+=J*ny*wq;
+      const tv=(q.vx-p.vx)*-ny+(q.vy-p.vy)*nx;p.va-=tv*.15*wp;q.va+=tv*.15*wq;}
+  }
+  for(const b of bodies){const v=Math.hypot(b.vx,b.vy);if(v>MAXV){b.vx*=MAXV/v;b.vy*=MAXV/v;}
+    if(!b.held){b.x=Math.min(Math.max(b.x,b.r),W-b.r);b.y=Math.min(b.y,H-b.r);}} // collisions may push a piece into a wall
+  // Fixed rectangles (the CTA button): push a piece out along the nearest edge and bounce it off.
+  for(const b of bodies)if(!b.held)for(const k of rects){
+    const cx=Math.min(Math.max(b.x,k.x),k.x+k.w),cy=Math.min(Math.max(b.y,k.y),k.y+k.h);
+    let nx=b.x-cx,ny=b.y-cy,d=Math.hypot(nx,ny);
+    if(d>=b.r)continue;
+    if(d){nx/=d;ny/=d;b.x=cx+nx*b.r;b.y=cy+ny*b.r;}
+    else{const l=b.x-k.x,r=k.x+k.w-b.x,t=b.y-k.y,u=k.y+k.h-b.y,m=Math.min(l,r,t,u); // centre inside: leave by the closest side
+      [nx,ny]=m===t?[0,-1]:m===u?[0,1]:m===l?[-1,0]:[1,0];
+      if(nx)b.x=nx<0?k.x-b.r:k.x+k.w+b.r;else b.y=ny<0?k.y-b.r:k.y+k.h+b.r;}
+    const vn=b.vx*nx+b.vy*ny;if(vn<0){b.vx-=(1+BOUNCE)*vn*nx;b.vy-=(1+BOUNCE)*vn*ny;}
+  }
+}
+function playground(page){
+  const sec=page.querySelector('.mx-close'),list=sec?.querySelector('[data-play]');
+  if(!list)return;
+  sec.classList.add('is-physics');
+  const cta=sec.querySelector('.mx-cta'),rects=[];
+  const bodies=[...list.children].map(el=>({el,sq:el.classList.contains('mx-body--co'),r:0,x:0,y:0,vx:0,vy:0,a:0,va:0,held:false,tx:0,ty:0}));
+  let W=0,H=0,running=false,started=false,last=0,acc=0;
+  // The mouse itself is an invisible held piece: passing over the pile shoves it, no click needed.
+  const hand={hand:true,held:false,r:0,x:0,y:0,tx:0,ty:0,vx:0,vy:0,a:0,va:0};
+  let hx=0,hy=0,ht=0;
+  const listAt=e=>{const r=list.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];};
+  sec.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const [x,y]=listAt(e),dt=Math.max(e.timeStamp-ht,8)/1000;
+    if(hand.held){hand.vx=(x-hx)/dt;hand.vy=(y-hy)/dt;}hand.held=true;hand.tx=x;hand.ty=y;hx=x;hy=y;ht=e.timeStamp;});
+  sec.addEventListener('pointerleave',()=>{hand.held=false;});
+  // shortcut: the square lô tô counters collide as circles of half their side, so corners can overlap in the air; swap in box collision if it shows.
+  const measure=()=>{W=list.clientWidth;H=list.clientHeight;hand.r=Math.max(18,W*.015);
+    if(cta){const l=list.getBoundingClientRect(),c=cta.getBoundingClientRect();rects[0]={x:c.left-l.left,y:c.top-l.top,w:c.width,h:c.height};}
+    for(const b of bodies){b.r=b.el.offsetWidth/2;b.x=Math.min(Math.max(b.x,b.r),W-b.r);b.y=Math.min(b.y,H-b.r);}};
+  // Drawn upright, never spun: they are lô tô counters, their faces should read.
+  const draw=()=>{for(const b of bodies)b.el.style.transform=`translate3d(${(b.x-b.r).toFixed(1)}px,${(b.y-b.r).toFixed(1)}px,0)`;};
+  // When the button nearly spans the width (phones), pieces start under it, or they would pile on top of it over the words.
+  const drop=()=>{const k=rects[0],y0=k&&k.w>W*.5?k.y+k.h:0;
+    bodies.forEach((b,i)=>{b.x=b.r+Math.random()*(W-2*b.r);b.y=y0?y0+b.r+Math.random()*(H-y0-2*b.r):-b.r-i*b.r*.9-Math.random()*H*.4;b.vx=(Math.random()-.5)*200;});};
+  const frame=now=>{if(!running)return;
+    acc+=Math.min((now-last)/1000,.05);last=now;
+    const live=hand.held&&!bodies.some(b=>b.held)?[...bodies,hand]:bodies; // a drag in progress takes over from the hover
+    while(acc>=STEP){simulate(live,W,H,STEP,rects);acc-=STEP;}
+    hand.vx*=.7;hand.vy*=.7; // a still mouse stops pushing
+    draw();requestAnimationFrame(frame);};
+  measure();draw();
+  new IntersectionObserver(([e])=>{
+    if(e.isIntersecting&&!running){if(!started){started=true;measure();drop();}running=true;last=performance.now();requestAnimationFrame(frame);}
+    else if(!e.isIntersecting)running=false;
+  },{threshold:.15}).observe(sec);
+  addEventListener('resize',measure);
+  for(const b of bodies){
+    let ox=0,oy=0,lx=0,ly=0,lt=0;
+    const at=e=>{const r=list.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];};
+    b.el.addEventListener('pointerdown',e=>{e.preventDefault();b.el.setPointerCapture(e.pointerId);const [x,y]=at(e);ox=x-b.x;oy=y-b.y;b.tx=b.x;b.ty=b.y;b.vx=b.vy=0;lx=x;ly=y;lt=e.timeStamp;b.held=true;b.el.classList.add('is-held');});
+    b.el.addEventListener('pointermove',e=>{if(!b.held)return;const [x,y]=at(e),dt=Math.max(e.timeStamp-lt,8)/1000;
+      b.vx=lerp(b.vx,(x-lx)/dt,.5);b.vy=lerp(b.vy,(y-ly)/dt,.5);lx=x;ly=y;lt=e.timeStamp;b.tx=Math.min(Math.max(x-ox,b.r),W-b.r);b.ty=Math.min(y-oy,H-b.r);});
+    const release=()=>{if(!b.held)return;b.held=false;b.el.classList.remove('is-held');};
+    b.el.addEventListener('pointerup',release);b.el.addEventListener('pointercancel',release);
+  }
+}
