@@ -12,4 +12,4 @@ const full=root.classList.contains('m-js');
 root.classList.add('m-ready',full?'m-full':'m-reduced');
 initStories({full});
 if(full){initNumbers();initReveals();}
-if(document.querySelector('.mx-page'))import('./merch.mjs?v=anim-27').then(m=>m.initMerch({full}));
+if(document.querySelector('.mx-page'))import('./merch.mjs?v=anim-28').then(m=>m.initMerch({full}));

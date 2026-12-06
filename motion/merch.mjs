@@ -13,7 +13,9 @@ const back=t=>1+2.2*(t-1)**3+1.2*(t-1)**2; // overshoots a little, for things po
 
 export function initMerch({full}){
   const page=document.querySelector('.mx-page');
-  if(!page||!full)return;
+  if(!page)return;
+  lightbox(page);
+  if(!full)return;
   page.classList.add('m-merch');
   const nav=document.querySelector('.site-nav');
   let navH=0;
@@ -28,6 +30,22 @@ export function initMerch({full}){
   size();tick();
   playground(page);
   smoothWheel();
+}
+
+// ---- Collection lightbox ---------------------------------------------------------------------
+// Detail tiles carry data-full; a click opens that photo in a native modal dialog (Esc, the × or the backdrop close it).
+function lightbox(page){
+  const dlg=page.querySelector('.mx-lightbox');
+  if(!dlg?.showModal)return;
+  const pic=dlg.querySelector('img'),cap=dlg.querySelector('p');
+  page.addEventListener('click',e=>{
+    const b=e.target.closest('[data-full]');
+    if(!b)return;
+    const t=b.querySelector('img');
+    pic.src=b.dataset.full;pic.alt=t?.alt||'';cap.textContent=b.dataset.caption||'';
+    dlg.showModal();
+  });
+  dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('.mx-lightbox-close'))dlg.close();});
 }
 
 // ---- Wheel easing ----------------------------------------------------------------------------
@@ -62,8 +80,11 @@ const POSES={
 // Where the tickets (then the bag) land, as fractions of the frame from the box's centre, and their tilt.
 // On a narrow screen they sit below the envelope row, then lift with the box once the envelopes have left.
 const LOOT={
-  wide:[[-.28,-.22,-12],[.28,-.24,12],[-.31,.06,8],[.31,.08,-8],[.18,.27,0]],
-  narrow:[[-.33,.08,-12],[.35,.06,10],[-.32,.4,8],[.34,.4,-8],[.14,.41,0]]
+  wide:[[-.13,-.27,-12],[.27,-.33,12],[-.205,.2,8],[.295,.17,-8],[.18,.27,0]],
+  narrow:[[-.28,.06,-12],[.30,.06,10],[-.28,.4,8],[.30,.4,-8],[.14,.41,0]],
+  // While the envelopes stand in their row ("Bên trong hộp"), the blue ticket sits further out so they don't hide it;
+  // it glides back to its wide spot as they leave. {item index: [x, y]}
+  inside:{0:[-.235,-.29]}
 };
 const LIVE=.82;
 function pose(list,p){
@@ -96,9 +117,10 @@ function stage(page){
   // The tickets and the bag: out of the tray with a pop, then floating; near the pointer the tickets lean away.
   // The bag stays put and glows (CSS) so it reads as the thing to grab.
   const drawLoot=now=>{
-    const list=narrow?LOOT.narrow:LOOT.wide,z=bw*.3;
+    const list=narrow?LOOT.narrow:LOOT.wide,z=bw*.3,m=inOut(seg(p,.72,.8));
     loot.forEach((it,i)=>{
-      const sp=lerp(.82,1,seg(p,.72,.8)),bxF=cx+list[i][0]*W*sp,byF=(list[i][1]-(narrow?.14*inOut(seg(p,.72,.8)):0))*H,fr=list[i][2],t=seg(p,.56+i*.025,.64+i*.025),k=back(t);
+      const ins=!narrow&&LOOT.inside[i],lx=ins?lerp(ins[0],list[i][0],m):list[i][0],ly=ins?lerp(ins[1],list[i][1],m):list[i][1];
+      const sp=lerp(.82,.84,seg(p,.72,.8)),bxF=cx+lx*W*sp,byF=(ly-(narrow?.14*m:0))*H,fr=list[i][2],t=seg(p,.56+i*.025,.64+i*.025),k=back(t);
       let x=lerp(orig[0],bxF,k),y=lerp(orig[1],byF,k),r=fr*k;
       if(live){
         const bob=now/1000*1.3+i*1.7;x+=Math.cos(bob*.7)*4;y+=Math.sin(bob)*7;r+=Math.sin(bob*.8)*2;
@@ -130,6 +152,12 @@ function stage(page){
   const release=()=>{if(!bag.held)return;bag.held=false;bag.n.classList.remove('is-held');
     if(moved<6&&!spill.count())for(let i=0;i<4;i++)spill.drop(W/2+bag.x,H/2+bag.y,(Math.random()-.5)*500,-500-Math.random()*300);};
   bag.n.addEventListener('pointerup',release);bag.n.addEventListener('pointercancel',release);
+  // Hover: gently spill 2–3 counters whenever the bag is visible (p≥0.65), drag not required.
+  bag.n.addEventListener('pointerenter',()=>{
+    if(p<.65)return;
+    for(let i=0;i<3;i++)spill.drop(W/2+bag.x,H/2+bag.y,(Math.random()-.5)*350,-280-Math.random()*200);
+    wake();
+  });
   return {
     size(){W=pin.clientWidth;H=pin.clientHeight;narrow=W<900;dist=H*LEN;el.style.height=`${H+dist}px`;
       bw=box.querySelector('.mx-f-top').offsetWidth;ew=envs[0].offsetWidth;spill.size();},
@@ -162,6 +190,7 @@ function stage(page){
       });
       live=p>LIVE;
       el.classList.toggle('is-live',p>.5); // envelopes and bag take the pointer from here
+      el.classList.toggle('is-bag-live',live); // bag glows only when drag actually works
       el.classList.toggle('is-gone',p>.72);  // the envelopes have left
       if(!live&&bag.held){bag.held=false;bag.n.classList.remove('is-held');}
       if(p<.5)spill.clear();

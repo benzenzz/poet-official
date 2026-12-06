@@ -35,7 +35,7 @@ export const merch = {
     inside: [
       ['16 vé dò số', 'Tám cặp vé, mỗi cặp gắn với một mùi hương trong tám mùi đầu tiên.'],
       ['1 bộ số', 'Mùi hương thứ chín, lấy cảm hứng từ mâm ngũ quả.'],
-      ['Hạt đặt số', 'Phát triển từ thế giới hình ảnh của chín mùi hương.']
+      ['Lời ngỏ và hướng dẫn chơi', 'Lời cảm ơn từ POET và cách chơi lô tô Mùi Xuân.']
     ]
   },
   liXi: {
