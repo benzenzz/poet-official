@@ -2243,7 +2243,7 @@ button.v-card{width:100%;padding:0;border:0;font:inherit;cursor:pointer}
 @media(max-width:480px){.fund-for-fun__tiers{gap:7px;margin:20px 0 24px}.fund-for-fun__tier{min-height:100px;padding:10px 8px;border-radius:8px}.fund-for-fun__tier-name{font-size:14px}.fund-for-fun__tier-vn{font-size:12px}.fund-for-fun__tier-amount{font-size:12px}.fund-for-fun__tier[aria-checked=true]::after{font-size:10px}}
 @media(hover:none){.fund-for-fun__delivery{position:static;width:auto;max-width:100%;margin-top:2px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:var(--poet-muted);visibility:visible;opacity:1;transform:none;pointer-events:auto}}@media(prefers-reduced-motion:reduce){.fund-for-fun__tier{transition:none}.fund-for-fun__tier:hover{transform:none}}\n
 /* Merch Collection cards (Home ways + partner page): product photo leads, card opens the collection page. */
-.pw-card--merch{background:var(--coral-tint);border-color:transparent;padding-top:clamp(14px,1.6vw,20px)}
+.pw-card--merch{--ic:#c92f2a;--tile:var(--coral-tint);background:var(--coral-tint);border-color:transparent;padding-top:clamp(14px,1.6vw,20px)}
 .pw-merch,.way-merch{position:relative;margin:0}
 .pw-merch img,.way-merch img{display:block;width:100%;height:auto;mix-blend-mode:darken}
 .pw-merch .pw-status,.way-merch .pw-status{position:absolute;top:4px;right:0;background:var(--poet-white)}
