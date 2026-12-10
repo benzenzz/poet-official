@@ -137,6 +137,8 @@ export async function handleCreateDonation(request, env) {
     payosRes?.data &&
     (await verifyDataSignature(payosRes.data, payosRes.signature, env.PAYOS_CHECKSUM_KEY));
   if (!okCode || !sigOk) {
+    // Visible in `wrangler tail`; PayOS desc says why (bad key, inactive channel...).
+    console.error('payos create rejected', { code: payosRes?.code, desc: payosRes?.desc, sigOk: Boolean(sigOk) });
     await deleteDonation(env, orderCode);
     return error('PayOS từ chối yêu cầu thanh toán.', 502);
   }
