@@ -35,9 +35,9 @@ export function initActivityCarousel(wrap){
   function positionDetailLink(){
     const frame=wrap.getBoundingClientRect(),slots=detailLinks.map(link=>link.getBoundingClientRect());
     if(!frame.width||!slots[0].width)return;
-    // Reserve the lowest existing slot so longer captions never touch the CTA.
-    detailLink.style.top=`${Math.max(...slots.map(slot=>slot.top))-frame.top}px`;
-    detailLink.style.left=`${(frame.width-slots[0].width)/2}px`;
+    // Sit in the active slide's own slot: the poster slide keeps its copy to one side.
+    detailLink.style.top=`${slots[index].top-frame.top}px`;
+    detailLink.style.left=`${slots[index].left-frame.left}px`;
     detailLink.hidden=false;
   }
   function updateDetailLink(){
@@ -91,7 +91,7 @@ export function initActivityCarousel(wrap){
     slides.forEach((slide,i)=>{slide.classList.toggle('is-active',i===index);slide.inert=i!==index;slide.setAttribute('aria-hidden',String(i!==index));});
     slides[old].classList.add('is-leaving');
     dots.forEach((dot,i)=>dot.setAttribute('aria-current',String(i===index)));
-    updateDetailLink();
+    updateDetailLink();positionDetailLink();
     if(!visible){settleTransition();schedule();return;}
     const active={animations:[]};transition=active;
     const start=document.timeline.currentTime;

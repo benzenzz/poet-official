@@ -5,6 +5,7 @@
 // and "CONCEPT HỘI CHỢ _MÙI_ XUÂN (2).md" (combo and closing lines).
 export const merch = {
   title: 'Hội Chợ Mùi Xuân',
+  leadIntro: 'Trước khi vào Hội, hãy hít một hơi thật sâu.',
   lead: 'Tết đôi khi bắt đầu từ một mùi hương.',
   sub: 'Bộ sưu tập gây quỹ của POET: Set Lì Xì Hội và Bộ Lô Tô Mùi Xuân.',
   preorder: 'Pre-order từ 29.11.2026',
@@ -25,13 +26,14 @@ export const merch = {
     {name: 'Mưa xuân ghé ngõ', scent: 'Mưa bụi và lộc non', art: 'el-hoa-mai'},
     {name: 'Ngũ quả ngọt lành', scent: 'Mâm ngũ quả đầu năm', art: 'el-fruit-tray'}
   ],
+  // Heads the envelope slogans; wording from the concept doc's "01. SET HỘI".
+  slogansTitle: '5 lì xì, 5 lời chúc',
+  slogansIntro: 'Mỗi bao lì xì là một trò chơi tuổi thơ, gửi một lời chúc đầu năm. Lì xì không chỉ là món quà trao may mắn, mà còn là lời nhắn để người nhận bước vào năm mới vui vẻ, cởi mở và tự tin hơn.',
   // The box's own cover line (MOCKUP/SET LÔ TÔ MÙI XUÂN/hộp all.png), set large while the 3D box spins.
   boxLine: 'Gọi Tết xưa về',
-  insideTitle: 'Bên trong hộp',
   loTo: {
-    name: 'Bộ Lô Tô Mùi Xuân',
+    name: 'Bộ Lô Tô Mùi Xuân',
     price: '149k',
-    text: 'Mùi Xuân đưa những hương vị thân thuộc ấy vào một trò chơi lô tô ngày Tết. Tám cặp vé dò số đại diện cho tám lát cắt mùa xuân; bộ số trở thành mùi hương thứ chín, gắn với hình ảnh mâm ngũ quả và ý nghĩa sung túc, đủ đầy.',
     inside: [
       ['16 vé dò số', 'Tám cặp vé, mỗi cặp gắn với một mùi hương trong tám mùi đầu tiên.'],
       ['1 bộ số', 'Mùi hương thứ chín, lấy cảm hứng từ mâm ngũ quả.'],
@@ -41,19 +43,22 @@ export const merch = {
   liXi: {
     name: 'Set Lì Xì Hội',
     price: '39k',
-    verse: ['Mùi lộc đỏ thắm trên tay,', 'Bao lì xì mới, đong đầy niềm vui.'],
+    inside: [
+      ['5 bao lì xì', 'Xúc xắc xúc xẻ, Cà kê dê ngỗng, Oh i want, Dung dăng dung dẻ, Bịt mắt bắt Yeah.'],
+      ['5 tờ note', 'Mỗi bao kèm một tờ, cùng hình với bao.']
+    ],
     // The phrase printed on each envelope (Ig posters); the slogan band below the scent strip sets them large.
     envelopes: [
       {name: 'Xúc xắc xúc xẻ', color: 'red'},
       {name: 'Cà kê dê ngỗng', color: 'green'},
-      {name: 'Oh! Want', color: 'yellow'},
+      {name: 'Oh i want', color: 'yellow'},
       {name: 'Dung dăng dung dẻ', color: 'pink'},
       {name: 'Bịt mắt bắt Yeah', color: 'blue'}
     ]
   },
   // The whole set opens the stage: name and price from the Ig/4 poster, the line from the concept doc's
   // "03. COMBO" (set names as on the page), the saving from the collection note.
-  combo: {name: 'Combo Lô Tô + Lì Xì', price: '179k', note: 'Nếu Set Hội là lời mời cùng nhau vui chơi, Set Mùi Xuân là lời mời dừng lại để cảm nhận, thì Hội Chợ Mùi Xuân là nơi cả hai gặp nhau. Mua lẻ 188k, lấy combo bớt 9k.'},
+  combo: {words: ['Combo', 'Lô Tô', 'Lì Xì'], name: 'Combo Lô Tô + Lì Xì', price: '179k', note: 'Nếu Set Hội là lời mời cùng nhau vui chơi, Set Mùi Xuân là lời mời dừng lại để cảm nhận, thì Hội Chợ Mùi Xuân là nơi cả hai gặp nhau. Mua lẻ 188k, lấy combo bớt 9k.'},
   collection: {
     title: 'Bộ sưu tập',
     // Product mockups only, shown as they are in MOCKUP/, from the whole combo down to the details. [image, name, price or note, alt]
@@ -61,15 +66,18 @@ export const merch = {
       ['combo-lineup', 'Combo Lô Tô + Lì Xì', '179k', 'Trọn bộ combo: hộp lô tô, túi vải, vé dò số và năm bao lì xì.'],
       ['box-front', 'Bộ Lô Tô Mùi Xuân', '149k', 'Hộp lô tô đỏ “Gọi Tết xưa về” cạnh hộp mở có túi vải và sổ nhỏ.'],
       ['lixi-five-flat', 'Set Lì Xì Hội', '39k', 'Năm bao lì xì Hội: đỏ, vàng, xanh lá, hồng và xanh dương.'],
+      ['lixi-with-note', 'Bao lì xì và tờ note', 'Trong set lì xì', 'Bao lì xì Xúc xắc xúc xẻ, mặt sau có thơ chúc Tết, cạnh tờ note Xuân Đinh Mùi 2027.'],
       ['lo-to-tickets', 'Vé dò số', 'Trong bộ lô tô', 'Bốn tờ vé dò số Mùi Xuân nhiều màu, trải ngang.'],
-      ['bag-and-numbers', 'Túi vải và bộ số', 'Trong bộ lô tô', 'Túi vải dây rút và các cục số vuông nhiều màu.'],
-      ['guide-booklets', 'Sổ đi kèm trong hộp', 'Trong bộ lô tô', 'Hai cuốn sổ nhỏ in minh họa Mùi Xuân, mở ra trên nền trắng.'],
-      ['lixi-with-note', 'Bao lì xì và tờ note', 'Trong set lì xì', 'Bao lì xì Xúc xắc xúc xẻ, mặt sau có thơ chúc Tết, cạnh tờ note Xuân Đinh Mùi 2027.']
+      ['bag-and-numbers-white', 'Túi vải và bộ số', 'Trong bộ lô tô', 'Túi vải dây rút và các cục số vuông nhiều màu.'],
+      ['combo-loi-ngo', 'Lời ngỏ combo', 'Trong combo', 'Thẻ lời ngỏ của combo: mặt trước đỏ in “Hội Chợ Mùi Xuân” với dê, gà và ngỗng quanh bàn trà, mặt sau là lời ngỏ của POET.'],
+      ['guide-booklets', 'Sổ đi kèm trong hộp', 'Trong bộ lô tô', 'Hai cuốn sổ nhỏ in minh họa Mùi Xuân, mở ra trên nền trắng.']
     ],
     comboNote: 'Mua lẻ 188k, lấy combo bớt 9k.'
   },
   // The campaign shoot in the Ig/ folder's order: posters 2–4, the two frames of 6, then IMG_6829 and IMG_6852. [image, alt]
   shootLabel: 'Ảnh chụp chiến dịch',
+  // Ig/1, the campaign cover: stays put while the rest of the shoot slides in beside it.
+  shootCover: ['poster-cover', 'Poster Hội Chợ Mùi Xuân: sáu bạn trẻ trước cửa nhà cầm vé lô tô, bao lì xì và đầu lân quanh hai két nước vàng, chữ “Pre-Order 29.11.2026”.'],
   shoot: [
     ['poster-li-xi-hoi', 'Poster Set Lì Xì Hội 39k: nhiều bàn tay cầm năm bao lì xì quanh hai két nước vàng, chữ “Hội” ở giữa.'],
     ['poster-lo-to', 'Poster Bộ Lô Tô 149k: hộp “Gọi Tết xưa về” mở trên két nước, mọi người đặt cục số lên vé dò.'],
@@ -79,10 +87,10 @@ export const merch = {
     ['photo-friends-lo-to', 'Năm bạn trẻ quanh bàn, cầm vé lô tô, sổ nhỏ và túi vải, cười rạng rỡ.'],
     ['photo-table-play', 'Một nhóm bạn bật cười quanh bàn lô tô, cục số bay lên giữa bàn đầy vé và bao lì xì.']
   ],
-  // The four ticket colours cut from MOCKUP/SET COMBO/VÉ LÔ TÔ.png (assets/merch/ve-lo-to-*), which burst out of the box.
+  // The four tickets cut from MOCKUP/SET COMBO/VÉ LÔ TÔ.png, inks repainted to the print values (assets/merch/ve-lo-to-*-print), which rise out of the box.
   tickets: ['blue', 'pink', 'green', 'yellow'],
   // Lô tô counters from MOCKUP/BO GÓC_CỜ LÔ TÔ.pdf (assets/merch/co-lo-to-N) for the closing playground.
   counters: [38, 52, 71, 21, 83, 22, 89, 5, 13, 7, 24, 90],
   // The closing words from the concept doc's "03. COMBO": its tagline, then its last line.
-  close: {tagline: 'Chơi một hội, thơm một mùa.', text: 'Bởi Tết không chỉ nằm trong những gì ta nhớ, mà còn nằm trong những niềm vui ta đang cùng nhau tạo ra.'}
+  close: {cta: 'Mua ngay!', tagline: 'Chơi một hội, thơm một mùa.', text: 'Bởi Tết không chỉ nằm trong những gì ta nhớ, mà còn nằm trong những niềm vui ta đang cùng nhau tạo ra.'}
 };

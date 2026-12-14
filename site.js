@@ -54,7 +54,7 @@ function revealHash(scroll=false){
 revealHash(Boolean(location.hash));addEventListener('hashchange',()=>revealHash(true));
 document.querySelectorAll('.story-card a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{const detail=byId(a.hash.slice(1));if(detail instanceof HTMLDetailsElement)detail.open=true;}));
 
-import './activity-carousel.js?v=home-005-5';
+import './activity-carousel.js?v=hero-poster-1';
 import './press-strip.js?v=poet-v3-1';
 
 // Góc nhìn truyền thông: arrows move the native scroller by one card; hidden until JS runs and only when cards overflow.

@@ -48,7 +48,9 @@ function item(kind,name,u,v,s,extra=''){
     const footprint=name==='school'?{du:GRID.cell*.4,dv:GRID.cell*1.43}:kind.includes('building')?{du:GRID.cell*.88,dv:GRID.cell*.35}:null;
     const supports=footprint?route.filter(t=>t.footprint.a<u+footprint.du&&t.footprint.b>u-footprint.du&&t.footprint.c<v+footprint.dv&&t.footprint.d>v-footprint.dv):onEdge?[route.reduce((a,b)=>Math.hypot(a.u-u,a.v-v)<Math.hypot(b.u-u,b.v-v)?a:b)]:[];
     const supportAttr=supports.length?` data-support-tiles="${supports.map(t=>'tile-'+(t.order+1)).join(' ')}"`:'';
-    objects.push({depth:u+v,s:group(`build-item ${kind} ${extra}`,name,[u,v,elevation],s,`data-build="${kind}" data-elevation="${elevation}" data-ground="${u} ${v}" data-depth="${n(u+v)}"${supportAttr}`)});
+    // Characters get a small depth boost so they always render on top of same-depth equipment.
+    const depthVal=kind==='character'?u+v+36:u+v;
+    objects.push({depth:depthVal,s:group(`build-item ${kind} ${extra}`,name,[u,v,elevation],s,`data-build="${kind}" data-elevation="${elevation}" data-ground="${u} ${v}" data-depth="${n(depthVal)}"${supportAttr}`)});
 }
 const paint=['coral','blue','yellow','green'];
 function icon(kind,u,v,z,r=14,direction=1){
