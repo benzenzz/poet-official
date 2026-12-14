@@ -1,6 +1,6 @@
 // Hội Chợ Mùi Xuân motion:
-// - the stage: the hero lifts, the combo's box turns once behind its cover line, its tray slides out, the five
-//   envelopes rise out of it and later leave, the tickets and the bag burst out and float; drag the bag and counters fall out;
+// - the stage: the hero lifts, the combo's box turns once behind its cover line, the five envelopes rise from
+//   behind it and later leave, then its tray slides out, the four tickets rise into a row and the bag pops out beside it; drag the bag and counters fall out;
 // - the scent strip, the shoot and the collection slide sideways as the page scrolls;
 // - the closing playground: the pieces fall, collide, get shoved by a passing mouse, and can be grabbed and thrown;
 // - a mouse wheel eases the page toward where it was sent (a short lag and glide); keyboard, touch and scrollbar stay native.
@@ -71,22 +71,15 @@ function smoothWheel(){
 
 // ---- Stage ---------------------------------------------------------------------------------
 // Box poses along the scroll: p, x and y as fractions of the frame, scale, rotations in degrees.
-// From the first pose to the third the box turns one full time (ry -30 → 330). It then opens to the
-// right of the lì xì and lô tô copy, and at the end slides to the middle with the lô tô set around it.
+// From the first pose the box turns two half turns (ry -30 → 150 → 330), one per set of words. It then opens to the
+// right of the lì xì and lô tô copy and stays shut until the envelopes have left.
 const POSES={
-  wide:[[0,0,1,.8,-72,-30,-14],[.08,0,.06,1,-34,40,-6],[.23,0,0,1.02,-18,330,4],[.32,.18,.2,.55,-50,360,0],[.72,.18,.2,.55,-50,360,0],[.8,0,.04,.6,-50,360,0],[1,0,.04,.6,-50,360,0]],
-  narrow:[[0,0,1.1,.8,-72,-30,-14],[.08,0,-.01,.9,-34,40,-6],[.23,0,-.02,.9,-18,330,4],[.32,0,.24,.55,-50,360,0],[.72,0,.24,.55,-50,360,0],[.8,0,.1,.6,-50,360,0],[1,0,.1,.6,-50,360,0]]
+  wide:[[0,0,1,.8,-72,-30,-14],[.08,0,.06,1,-34,40,-6],[.175,0,.03,1.01,-26,150,-1],[.25,0,0,1.02,-18,330,4],[.27,0,0,1.02,-18,330,4],[.32,.18,.2,.55,-50,360,0],[1,.18,.2,.55,-50,360,0]],
+  narrow:[[0,0,1.1,.8,-72,-30,-14],[.08,0,-.01,.9,-34,40,-6],[.175,0,-.015,.9,-26,150,-1],[.25,0,-.02,.9,-18,330,4],[.27,0,-.02,.9,-18,330,4],[.32,0,.24,.55,-50,360,0],[1,0,.24,.55,-50,360,0]]
 };
-// Where the tickets (then the bag) land, as fractions of the frame from the box's centre, and their tilt.
-// On a narrow screen they sit below the envelope row, then lift with the box once the envelopes have left.
-const LOOT={
-  wide:[[-.13,-.27,-12],[.27,-.33,12],[-.205,.2,8],[.295,.17,-8],[.18,.27,0]],
-  narrow:[[-.28,.06,-12],[.30,.06,10],[-.28,.4,8],[.30,.4,-8],[.14,.41,0]],
-  // While the envelopes stand in their row ("Bên trong hộp"), the blue ticket sits further out so they don't hide it;
-  // it glides back to its wide spot as they leave. {item index: [x, y]}
-  inside:{0:[-.235,-.29]}
-};
-const LIVE=.82;
+// Where the bag lands beside the open box, as fractions of the frame from the box's centre. The tickets line up above it.
+const BAG={wide:[.2,.27],narrow:[.14,.41]};
+const LIVE=.86;
 function pose(list,p){
   let i=1;while(i<list.length-1&&p>list[i][0])i++;
   const a=list[i-1],b=list[i],t=inOut(seg(p,a[0],b[0]));
@@ -97,14 +90,15 @@ function stage(page){
   if(!el)return null;
   el.classList.add('is-staged');
   const pin=el.querySelector('.mx-stage-pin'),hero=el.querySelector('.mx-hero'),box=el.querySelector('.mx-box'),tray=el.querySelector('.mx-tray');
-  const copies=['a','b','c','d'].map(k=>el.querySelector(`[data-layer="${k}"]`));
-  const envs=[...el.querySelectorAll('.mx-env')];
+  const copies=['a','b','c'].map(k=>el.querySelector(`[data-layer="${k}"]`));
+  const envs=[...el.querySelectorAll('.mx-env')],words=[...el.querySelectorAll('.mx-display')];
+  const brief=[...copies[0].querySelectorAll('.mx-copy-foot,.mx-price')];
   const loot=[...el.querySelectorAll('.mx-loot-item')].map(n=>({n,ox:0,oy:0}));
   const bag=loot[loot.length-1],spill=spiller(el.querySelector('[data-spill]'));
   const LEN=10; // the stage plays over ten screens of scroll
-  let dist=1,W=0,H=0,bw=0,ew=0,narrow=false,p=0,orig=[0,0],cx=0,live=false,looping=false,ptr=null;
+  let dist=1,W=0,H=0,bw=0,ew=0,tw=0,narrow=false,p=0,orig=[0,0],cx=0,ticketY=0,bs=1,live=false,looping=false,ptr=null;
   // Prices in the hero jump to the moment their product is on stage.
-  const at={'#combo':.17,'#li-xi':.52,'#lo-to':.94};
+  const at={'#combo':.22,'#li-xi':.53,'#lo-to':.9};
   const navOf=()=>parseFloat(getComputedStyle(page).getPropertyValue('--mx-nav'))||0;
   const topAt=q=>el.getBoundingClientRect().top+scrollY-navOf()+dist*q;
   page.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');const q=a&&at[a.getAttribute('href')];
@@ -114,14 +108,23 @@ function stage(page){
   // A copy layer fades and rises in over [a,b] and out over [c,d].
   const fade=(node,a,b,c,d)=>{const o=Math.min(seg(p,a,b),1-seg(p,c,d));const y=p<b?(1-out3(seg(p,a,b)))*40:-out3(seg(p,c,d))*40;
     node.style.opacity=o.toFixed(3);node.style.transform=`translate3d(0,${y.toFixed(1)}px,0)`;};
-  // The tickets and the bag: out of the tray with a pop, then floating; near the pointer the tickets lean away.
-  // The bag stays put and glows (CSS) so it reads as the thing to grab.
+  // The tickets rise out of the tray one by one and line up, like the envelopes before them; the bag pops out beside
+  // the box. Then they float; near the pointer the tickets lean away. The bag stays put and glows (CSS) so it reads
+  // as the thing to grab.
   const drawLoot=now=>{
-    const list=narrow?LOOT.narrow:LOOT.wide,z=bw*.3,m=inOut(seg(p,.72,.8));
+    const z=bw*.3,[ox,oy]=orig,th=tw*1.33;
     loot.forEach((it,i)=>{
-      const ins=!narrow&&LOOT.inside[i],lx=ins?lerp(ins[0],list[i][0],m):list[i][0],ly=ins?lerp(ins[1],list[i][1],m):list[i][1];
-      const sp=lerp(.82,.84,seg(p,.72,.8)),bxF=cx+lx*W*sp,byF=(ly-(narrow?.14*m:0))*H,fr=list[i][2],t=seg(p,.56+i*.025,.64+i*.025),k=back(t);
-      let x=lerp(orig[0],bxF,k),y=lerp(orig[1],byF,k),r=fr*k;
+      let bxF,byF,x,y,r,sc,o;
+      if(it===bag){
+        const [lx,ly]=narrow?BAG.narrow:BAG.wide,k=back(seg(p,.7,.765));
+        bxF=cx+lx*W;byF=ly*H;x=lerp(ox,bxF,k);y=lerp(oy,byF,k);r=0;sc=lerp(.25,1,Math.min(k,1.06));o=seg(p,.7,.72);
+      }else{
+        const k=i-1.5,rise=out3(seg(p,.68+i*.02,.77+i*.02)),spread=inOut(seg(p,.76,.84));
+        bxF=cx+k*tw*1.12;byF=ticketY;
+        x=lerp(lerp(ox+k*bw*bs*.14,ox+k*bw*bs*.17,rise),bxF,spread);
+        y=lerp(lerp(oy,oy-bw*bs*.28-th*.25,rise),byF,spread);
+        r=lerp(k*7*rise,k*2.5,spread);sc=lerp(.4,1,rise);o=seg(p,.68+i*.02,.71+i*.02);
+      }
       if(live){
         const bob=now/1000*1.3+i*1.7;x+=Math.cos(bob*.7)*4;y+=Math.sin(bob)*7;r+=Math.sin(bob*.8)*2;
         if(it.held){it.ox=ptr.x-it.gx-bxF;it.oy=ptr.y-it.gy-byF;}
@@ -130,8 +133,8 @@ function stage(page){
           it.ox=lerp(it.ox,tx,.12);it.oy=lerp(it.oy,ty,.12);}
       }else{it.ox=lerp(it.ox,0,.2);it.oy=lerp(it.oy,0,.2);}
       x+=it.ox;y+=it.oy;it.x=x;it.y=y;
-      it.n.style.opacity=seg(p,.56+i*.025,.58+i*.025).toFixed(3);
-      it.n.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) rotate(${r.toFixed(2)}deg) scale(${lerp(.25,1,Math.min(k,1.06)).toFixed(3)})`;
+      it.n.style.opacity=o.toFixed(3);
+      it.n.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) rotate(${r.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
     });
   };
   const loop=now=>{
@@ -152,46 +155,47 @@ function stage(page){
   const release=()=>{if(!bag.held)return;bag.held=false;bag.n.classList.remove('is-held');
     if(moved<6&&!spill.count())for(let i=0;i<4;i++)spill.drop(W/2+bag.x,H/2+bag.y,(Math.random()-.5)*500,-500-Math.random()*300);};
   bag.n.addEventListener('pointerup',release);bag.n.addEventListener('pointercancel',release);
-  // Hover: gently spill 2–3 counters whenever the bag is visible (p≥0.65), drag not required.
+  // Hover: gently spill 2–3 counters whenever the bag is visible (p≥0.75), drag not required.
   bag.n.addEventListener('pointerenter',()=>{
-    if(p<.65)return;
+    if(p<.75)return;
     for(let i=0;i<3;i++)spill.drop(W/2+bag.x,H/2+bag.y,(Math.random()-.5)*350,-280-Math.random()*200);
     wake();
   });
   return {
     size(){W=pin.clientWidth;H=pin.clientHeight;narrow=W<900;dist=H*LEN;el.style.height=`${H+dist}px`;
-      bw=box.querySelector('.mx-f-top').offsetWidth;ew=envs[0].offsetWidth;spill.size();},
+      bw=box.querySelector('.mx-f-top').offsetWidth;ew=envs[0].offsetWidth;tw=loot[0].n.offsetWidth;spill.size();},
     render(navH){
       p=clamp((navH-el.getBoundingClientRect().top)/dist);
       hero.style.transform=`translate3d(0,${(-out3(seg(p,0,.1))*H).toFixed(1)}px,0)`;
-      fade(copies[0],.07,.11,.21,.25); // the combo: the cover line around the turning box
-      fade(copies[2],.4,.46,.56,.6);   // lì xì, while the envelopes rise
-      fade(copies[1],.6,.65,.72,.76);  // inside the box, while the tickets and the bag come out
-      fade(copies[3],.8,.86,2,3);      // the lô tô set alone in the middle, once the envelopes have left
+      fade(copies[0],.07,.11,.26,.29); // the combo, around the turning box:
+      fade(words[0],-1,-.5,.16,.18);  // its cover line for the first half turn,
+      for(const n of [words[1],...brief])fade(n,.175,.2,2,3); // then what is in the combo, its brief and price, for the second
+      fade(copies[2],.4,.46,.56,.6);   // lì xì, while the envelopes rise; the box stays shut
+      fade(copies[1],.64,.68,2,3);     // the lô tô set, its price and what is inside, as the box opens
       const [,x,y,s,rx,ry,rz]=pose(narrow?POSES.narrow:POSES.wide,p);
       // The tray slides out along the box's own x; the box shifts back by half so the pair stays centred.
-      const slide=out3(seg(p,.31,.38))*bw*.82,tx=slide*s;
+      const slide=out3(seg(p,.63,.7))*bw*.82,tx=slide*s;
       const bx=x*W-tx/2,by=y*H;
       // scale3d, not scale: a 2D scale leaves depth full size and stretches the box front to back.
       box.style.transform=`translate3d(${bx.toFixed(1)}px,${by.toFixed(1)}px,0) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg) scale3d(${s.toFixed(3)},${s.toFixed(3)},${s.toFixed(3)})`;
       tray.style.transform=`translate3d(${slide.toFixed(1)}px,0,0)`;
-      // Envelopes: hidden in the tray, rise out of it in turn, fan into a row just above the box, then lift away
-      // as the lô tô pieces come out, leaving the lô tô set on its own.
+      // Envelopes: not part of the box. They rise in turn from behind it, fan into a row just above it and lift
+      // away before it opens, leaving the lô tô set on its own.
       const ox=bx+tx,eh=ew*2.28,sc=narrow?.8:.78,gap=ew*.12,rowX=narrow?0:ox-tx/2,rowY=narrow?-H*.12:by-bw*s*.3-eh*sc*.5-H*.06;
-      orig=[ox,by];cx=x*W;
-      const spread=inOut(seg(p,.45,.53)),gone=inOut(seg(p,.7,.8));
+      orig=[ox,by];cx=x*W;bs=s;ticketY=narrow?0:by-bw*s*.3-tw*1.33*.5-H*.06;
+      const spread=inOut(seg(p,.45,.53)),gone=inOut(seg(p,.56,.63));
       envs.forEach((n,i)=>{
         const k=i-2,rise=out3(seg(p,.37+i*.02,.46+i*.02));
-        const sx=ox+k*bw*s*.14,sy=by+eh*.3,rx2=ox+k*bw*s*.17,ry2=by-bw*s*.28-eh*.25;
+        const sx=ox+k*bw*s*.14,sy=by,rx2=ox+k*bw*s*.17,ry2=by-bw*s*.28-eh*.25;
         const px=lerp(lerp(sx,rx2,rise),rowX+k*(ew*sc+gap),spread),py=lerp(lerp(sy,ry2,rise),rowY,spread)-gone*H*(.7+Math.abs(k)*.06);
-        const es=lerp(.55,sc,spread),rot=lerp(k*7*rise,k*2.5,spread),pz=spread*bw*.5; // brought forward so the box stays behind the row
+        const es=lerp(.55,sc,spread),rot=lerp(k*7*rise,k*2.5,spread),pz=lerp(-bw*s*.7,bw*.5,spread); // behind the shut box on the way up, then forward into the row
         n.style.opacity=(seg(p,.37+i*.02,.4+i*.02)*(1-gone)).toFixed(3);
         n.style.transform=`translate3d(${px.toFixed(1)}px,${py.toFixed(1)}px,${pz.toFixed(1)}px) rotate(${rot.toFixed(2)}deg) scale(${es.toFixed(3)})`;
       });
       live=p>LIVE;
       el.classList.toggle('is-live',p>.5); // envelopes and bag take the pointer from here
       el.classList.toggle('is-bag-live',live); // bag glows only when drag actually works
-      el.classList.toggle('is-gone',p>.72);  // the envelopes have left
+      el.classList.toggle('is-gone',p>.6);   // the envelopes have left
       if(!live&&bag.held){bag.held=false;bag.n.classList.remove('is-held');}
       if(p<.5)spill.clear();
       drawLoot(performance.now());
@@ -240,17 +244,17 @@ function slogans(page){
 // native scroll position drives the slide. Without this the strip is a plain scroller.
 function strip(sec){
   const pin=sec.querySelector('.mx-hpin'),track=sec.querySelector('.mx-htrack'),bar=sec.querySelector('[data-bar]');
-  const frames=[...track.children];
+  const frames=[...track.children],view=track.parentElement; // the window the row slides in
   const lead=()=>parseFloat(getComputedStyle(sec,'::before').height)||0;
   let dist=0;
   sec.classList.add('is-pinned');
   track.removeAttribute('tabindex');
   // Tabbing to a tile scrolls the page to where the strip shows it.
   sec.addEventListener('focusin',e=>{const f=e.target.closest('.mx-frame');if(!f||!dist)return;
-    const q=clamp((f.offsetLeft+f.offsetWidth/2-pin.clientWidth/2)/dist),nav=parseFloat(getComputedStyle(sec).getPropertyValue('--mx-nav'))||0;
+    const q=clamp((f.offsetLeft+f.offsetWidth/2-view.clientWidth/2)/dist),nav=parseFloat(getComputedStyle(sec).getPropertyValue('--mx-nav'))||0;
     scrollTo({top:sec.getBoundingClientRect().top+scrollY+lead()-nav+q*dist,behavior:'auto'});});
   const api={
-    size(){dist=Math.max(0,track.scrollWidth-pin.clientWidth);
+    size(){dist=Math.max(0,track.scrollWidth-view.clientWidth);
       sec.style.height=`${lead()+pin.offsetHeight+dist+(parseFloat(getComputedStyle(sec).paddingBottom)||0)}px`;},
     render(navH){
       const top=sec.getBoundingClientRect().top+lead()-navH;

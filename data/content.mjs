@@ -112,7 +112,7 @@ export const journey = [
 export const activities = [
   {title:`POET ${season.year}`,tag:season.name,description:`Cùng xây ${season.title} cho ${season.beneficiaries} em học sinh tại Ea Kiết.`,art:'season',photo:'playground-joy',focus:'50% 42%',href:'du-an/#dang-thuc-hien',meta:season.timeframe},
   {title:'Big Joy Little Joy',tag:'Thương hiệu đồng hành',description:'Những đóng góp nhỏ, từ công việc mỗi ngày, cùng tạo nên niềm vui lớn.',art:'bjl-j',photo:'big-joy-little-joy',focus:'50% 55%',href:'dong-hanh/#doanh-nghiep',meta:'10 cột mốc đồng hành'},
-  {title:'Hội Chợ Mùi Xuân',tag:'Merch Collection',description:'Tết đôi khi bắt đầu từ một mùi hương. Bộ lô tô Mùi Xuân và set lì xì Hội, sản phẩm gây quỹ của POET.',art:'collection',photo:'hoi-cho-mui-xuan',focus:'50% 40%',href:'hoi-cho-mui-xuan/',meta:'Pre-order từ 29.11.2026'},
+  {title:'Hội Chợ Mùi Xuân',tag:'Merch Collection',description:'Tết đôi khi bắt đầu từ một mùi hương.',art:'collection',photo:'hoi-cho-mui-xuan-hero',focus:'50% 33%',href:'hoi-cho-mui-xuan/',meta:'Chính thức mở bán từ 18.12.2026',fair:true},
 ];
 // One project collection powers Home, the completed-project tab and detail routes.
 // Volunteer tab notice (UI-014). open=false: Mùa 6 đã đóng đơn, mời theo dõi Facebook.

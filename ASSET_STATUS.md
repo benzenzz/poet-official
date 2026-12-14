@@ -12,6 +12,10 @@ Source: `Merch Collection materials/` (kept untouched). Copies are resized WebP.
 | lixi-note | `MOCKUP/SET LÌ XÌ HỘI/BAO LÌ XÌ VÀ NOTE.png`, the note card cropped | Product mockup |
 | lixi-note-tall | `lixi-note` rotated 90° clockwise for the envelope hover (note slides straight up) | Product mockup |
 | box3d-{lid-top,tray-inside,bottom} | `MOCKUP/SET LÔ TÔ MÙI XUÂN/hộp all.png`, three flat faces (sleeve top, open tray, base) cropped square at 800×800 | Product mockup, textures for the 3D box (sleeve + sliding tray) |
+| box3d-side-{front,back} | `VỎ HỘP.pdf` (print file supplied by the user, 2026-12-15): the logo side panel and the “poet.npo” side panel, turned upright, 192px tall | Print design, the two sides of the 3D box sleeve |
+| box3d-year | `RUỘT HỘP.pdf` (same supply): the tray end wall with “Xuân Đinh Mùi 2027”, turned upright, 192px tall | Print design, tray end wall |
+| lixi-note-{red,green,yellow,pink,blue}-tall | `MOCKUP/A4_NOTE LÌ XÌ.pdf`, five of its six cards (matched to each envelope’s art), turned 90° clockwise. Supersedes `lixi-note-tall` on the page | Print design, envelope notes |
+| box3d-sleeve-bottom | `VỎ HỘP.pdf`, the “Thân mến POET” panel. Replaces the green `box3d-bottom` on the 3D sleeve | Print design, sleeve bottom |
 | hero-poster-wide-{1440,2400}, hero-poster-narrow | `Ig/1.png`, cropped below the baked-in title so the page sets the name in HTML; every face kept (wide: full width, y 4160–9177; narrow: 5800×4900 from x 1250) | Campaign photo, merch hero |
 | poster-li-xi-hoi, poster-lo-to, poster-combo | `Ig/2.png`, `Ig/3.png`, `Ig/4.png` scaled to 1200 wide, baked-in text kept | Campaign posters, sideways shoot section (no visible title) |
 | loi-ngo-text-square | `MOCKUP/A3_LỜI NGỎ.pdf` page 2 (the text side; page 1 is the “Hội Chợ Mùi Xuân” illustration), rendered with pdf.js at 4×, one card of the 4×3 print grid cut on its own deckle edge and centred on the sheet’s red at 1200×1200 | Product art, collection strip |
@@ -19,9 +23,16 @@ Source: `Merch Collection materials/` (kept untouched). Copies are resized WebP.
 | co-lo-to-{5,7,13,21,22,24,38,52,71,83,89,90} | `MOCKUP/BO GÓC_CỜ LÔ TÔ.pdf` (90 vector pages, one counter each), rendered with pdf.js, 220×220 with transparent corners | Product art, closing playground |
 | lo-to-bag | `MOCKUP/SET COMBO/TÚI VẢI & CỤC SỐ.png`, bag cropped and its grey backdrop keyed out (flood fill from the edges), counters beside it removed, 700 wide | Product art, stage: the bag you drag to spill counters |
 | ve-lo-to-{blue,pink,green,yellow} | `MOCKUP/SET COMBO/VÉ LÔ TÔ.png`, each ticket cropped inside its edge, 420×558 | Product art, stage: tickets bursting from the box |
+| ve-lo-to-{color}-print | `ve-lo-to-*` with the paper and tile inks repainted to the print values of `BO GÓC_CỜ LÔ TÔ.pdf` (the mockup photo dims them); no exposure or grade change | Product art, stage: supersedes `ve-lo-to-*` on the page |
+| lo-to-bag-clean | `túi rút.png` (supplied by the user, 2026-12-15): the bag alone, cropped, 800 wide | Product art, stage: supersedes `lo-to-bag` on the page |
+| poster-cover | `Merch Collection materials/Ig/1.png`, resized to 1200x1500, no colour change | Campaign poster: fixed cover of the photo strip |
+| bag-and-numbers-white, -square | `MOCKUP/SET COMBO/TÚI VẢI & CỤC SỐ.png`: product pixels unchanged, only the studio paper re-based to white (soft shadow kept) | Collection tile; supersedes the whitened `bag-and-numbers` |
+| combo-loi-ngo, -square | `MOCKUP/SET COMBO/MOCK 7.png`: cards unchanged, studio paper re-based to white (soft shadow kept). The card prints “Hội Chợ Mùa Xuân”, not “Mùi” | Collection tile after the box |
 | photo-street-table, photo-street-lion | `Ig/6.png`, its two frames split apart | Campaign photo |
 | photo-friends-lo-to, photo-table-play, photo-street-pair | `Ig/IMG_6829.jpg`, `Ig/IMG_6852.jpg`, `Ig/6.png` | Campaign photo |
-| `assets/editorial/hoi-cho-mui-xuan-{640,1280,1920}` | `Ig/IMG_6829.jpg`, 3:2 crop | Home carousel cover |
+| `assets/editorial/hoi-cho-mui-xuan-{640,1280,1920}` | `Ig/IMG_6829.jpg`, 3:2 crop | Former Home carousel cover |
+| `assets/editorial/hoi-cho-mui-xuan-hero-{1280,2560}` | `Ig/IMG_6852.jpg`, whole photo, resized only | Home carousel cover |
+| `assets/editorial/hoi-cho-mui-xuan-typo.webp` | `TYPO.png`, trimmed and resized | Home carousel and merch hero title |
 | el-* (9 Mùi elements), el-coins-kite, el-question | `KEY VISUAL/9 MÙI ELEMENT/PNG`, `KEY VISUAL/LÌ XÌ ELEMENTS` | Brand/campaign graphic |
 | kv-xuc-xac, kv-o-an-quan, kv-ca-ke, kv-dung-dang, kv-bit-mat, kv-cover-lo-to | `KEY VISUAL/Final KV` | Campaign illustration |
 

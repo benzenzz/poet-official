@@ -112,6 +112,18 @@ poet-nav.site-nav{display:block;position:sticky;top:0;z-index:50;height:80px;bac
 .activities-section.is-ready .activity-slide.is-active{pointer-events:auto}
 .activity-slide-inner{position:relative;z-index:3;min-height:calc(100svh - 80px);max-width:1456px;margin:auto;padding:60px var(--site-gutter) 110px;display:flex;align-items:center;justify-content:center;text-align:center}
 .activity-copy{width:100%;max-width:900px}
+/* Fair slide: same dimmed photo and centred column as the others, with the hand-drawn title. */
+.activity-slide--fair .activity-slide-inner{padding-top:20px;padding-bottom:76px}
+.site-content .activity-slide--fair .activity-copy h3{margin:0;line-height:0}
+.activity-slide--fair h3 img{display:block;width:auto;height:clamp(170px,calc((100svh - 80px)*.44),420px);margin-inline:auto}
+.activity-slide--fair .activity-meta{margin-top:16px}
+.activity-slide--fair .activity-copy .btn{margin-top:18px}
+/* Narrow screens: a full-height crop would cut faces off, so the photo keeps a band of its own on top. */
+@media(max-width:900px){
+ .activity-slide.activity-slide--fair .activity-cover{bottom:auto;height:clamp(240px,34svh,520px)}
+ .activity-slide--fair .activity-slide-inner{align-items:flex-start;padding-top:calc(clamp(240px,34svh,520px) + 8px);padding-bottom:84px}
+ .activity-slide--fair h3 img{height:155px}
+}
 .activity-copy .status{background:var(--poet-white);color:var(--poet-green-dark);border-color:var(--poet-white);padding:6px 14px}
 .site-content .activity-copy h3{font-size:clamp(42px,5.2vw,76px);line-height:1.08;margin-top:22px}
 .site-content .activity-copy p{font-size:clamp(17px,1.5vw,21px);line-height:1.6;max-width:54ch;margin:22px auto 0}
@@ -1060,7 +1072,7 @@ html.reveal-motion .mission-section.will-enter.is-in .mission-card{opacity:1;tra
 :is(.campaign-band--prototype,.campaign-side) .fundraising[data-fundraising]{background:var(--milestone-tint);border-color:var(--milestone-border);transition:background-color 550ms ease,border-color 550ms ease}
 :is(.campaign-band--prototype,.campaign-side) [data-fundraising] .fund-heading .eyebrow,
 :is(.campaign-band--prototype,.campaign-side) [data-fundraising] .supporter-stats .prototype-icon{color:var(--milestone-ink);transition:color 550ms ease}
-:is(.campaign-band--prototype,.campaign-side) [data-fundraising] .fund-status{background:var(--milestone-color);color:#162d25;transition:background-color 550ms ease}
+:is(.campaign-band--prototype,.campaign-side) [data-fundraising] .fund-status{background:var(--milestone-color);color:#fff;transition:background-color 550ms ease}
 :is(.campaign-band--prototype,.campaign-side) [data-fundraising] .fund-actions{border-color:var(--milestone-border);transition:border-color 550ms ease}
 :is(.campaign-band--prototype,.campaign-side) [data-fundraising] .fund-preview-note{color:var(--milestone-ink)}
 :is(.campaign-band--prototype,.campaign-side) .fund-target>[data-fund-raised]{font:inherit;letter-spacing:inherit;color:inherit}
@@ -1080,11 +1092,12 @@ html.reveal-motion .mission-section.will-enter.is-in .mission-card{opacity:1;tra
 @media(max-width:359px){.site-nav .site-brand-letters{font-size:30px}.site-nav .site-wordmark{gap:5px}.site-nav .site-wordmark .site-brand-symbol{height:28px}}
 
 /* Home card only: fixed full-width gradient, reserved numeric widths, no live frames. */
-:is(.campaign-band--prototype,.campaign-side) [data-fund-animate] .fund-status{background:var(--milestone-color);color:var(--poet-heading);opacity:1}
+:is(.campaign-band--prototype,.campaign-side) [data-fund-animate] .fund-status{background:var(--milestone-color);color:#fff;opacity:1}
 :is(.campaign-band--prototype,.campaign-side) [data-fund-animate]{--fund-cta-bg:#bf554a;--fund-cta-ink:#fff}
 :is(.campaign-band--prototype,.campaign-side) [data-fund-animate][data-milestone=yellow]{--fund-cta-bg:var(--yellow-bright);--fund-cta-ink:var(--poet-heading)}
 :is(.campaign-band--prototype,.campaign-side) [data-fund-animate][data-milestone=green]{--fund-cta-bg:#27815f}
 :is(.campaign-band--prototype,.campaign-side) [data-fund-animate][data-milestone=blue]{--fund-cta-bg:#317da8}
+:is(.campaign-band--prototype,.campaign-side) [data-fund-animate][data-milestone=blue] .fund-status{background:var(--fund-cta-bg)}
 :is(.campaign-band--prototype,.campaign-side) [data-fund-animate] .fund-actions [data-donate]{background:var(--fund-cta-bg);border-color:var(--fund-cta-bg);color:var(--fund-cta-ink)!important}
 @media(hover:hover) and (pointer:fine){:is(.campaign-band--prototype,.campaign-side) [data-fund-animate] .fund-actions [data-donate]:hover{background:color-mix(in srgb,var(--fund-cta-bg) 92%,#000);border-color:color-mix(in srgb,var(--fund-cta-bg) 92%,#000)}}
 :is(.campaign-band--prototype,.campaign-side) [data-fund-animate] .fund-actions [data-donate] .prototype-icon{color:currentColor}
