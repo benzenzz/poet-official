@@ -73,7 +73,7 @@ body:has(.mx-page) .site-nav{background:#fefceb}
 .mx-env{flex:1 1 0;min-width:0}
 .mx-env a{position:relative;display:block;color:inherit;text-decoration:none;transform-style:flat}
 .mx-env-art{position:relative;z-index:1;width:100%;height:auto;transition:translate .45s var(--mx-lift)}
-.mx-env-note{position:absolute;z-index:0;left:15%;top:20%;width:70%;height:auto;transition:translate .55s var(--mx-lift) .05s;filter:brightness(1.08) drop-shadow(0 0.25rem 0.625rem rgba(90,12,10,.28))} /* a shadow, not more brightness, lifts it off the cream without washing out the print */
+.mx-env-note{position:absolute;z-index:0;left:15%;top:20%;width:70%;height:auto;transition:translate .55s var(--mx-lift) .05s;filter:drop-shadow(0 0.25rem 0.625rem rgba(90,12,10,.28))} /* no brightness boost: it bleached the cream goats into the white paper */
 .mx-env a:hover .mx-env-art,.mx-env a:focus-visible .mx-env-art{translate:0 -0.75rem}
 .mx-env a:hover .mx-env-note,.mx-env a:focus-visible .mx-env-note{translate:0 -92%}
 .mx-env a:focus-visible{outline-color:var(--mx-ink)}
