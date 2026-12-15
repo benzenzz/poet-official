@@ -1878,7 +1878,8 @@ button.v-card{width:100%;padding:0;border:0;font:inherit;cursor:pointer}
 .pd-hero .pd-stat.is-yellow b{color:#ffd77a}
 .pd-hero .pd-stat.is-green b{color:#a6e3c9}
 .pd-hero .pd-stat.is-blue b{color:#b4e1f2}
-@media(max-width:640px){.pd-hero{height:640px}.pd-hero .pd-stats{gap:10px 20px}.pd-hero .pd-stat b{font-size:20px}}
+/* Phones: the hero grows with its text instead of pushing the title up under the breadcrumb. */
+@media(max-width:640px){.pd-hero{height:auto;min-height:40rem;display:flex;flex-direction:column;justify-content:flex-end}.pd-hero .story-open-text{position:relative;bottom:auto;padding-top:3.5rem}.pd-hero h1,.story-open-text h2{line-height:1.14}.pd-hero .pd-stats{gap:10px 20px}.pd-hero .pd-stat b{font-size:20px}}
 /* Home-only affiliation/press and truthful archive metrics. */
 .home-credibility{padding-block:22px;background:var(--poet-cream);border-bottom:1px solid var(--poet-border)}
 .home-credibility-inner{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:20px 56px;padding-block:0}
@@ -2279,6 +2280,7 @@ button.v-card{width:100%;padding:0;border:0;font:inherit;cursor:pointer}
 .merch-nudge-close{position:absolute;top:-30px;right:-6px;display:grid;place-items:center;width:28px;height:28px;padding:0;border:2px solid #fff;border-radius:50%;background:var(--poet-heading);color:#fff;cursor:pointer}
 .merch-nudge-close svg{width:14px;height:14px}
 body:has(.site-nav.is-open) .merch-nudge{display:none}
+.merch-nudge.is-in.is-tucked{translate:calc(100% + 1.75rem) 0;rotate:10deg;pointer-events:none}
 @media(max-width:600px){.merch-nudge{width:84px;right:max(16px,env(safe-area-inset-right))}.merch-nudge-close{top:-30px}}
 @media(prefers-reduced-motion:reduce){.merch-nudge,.merch-nudge-link{transition:opacity .2s ease;translate:none;scale:none;rotate:none}}
 @media print{.merch-nudge{display:none}}

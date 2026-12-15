@@ -47,7 +47,10 @@ function initMerchNudge(){
   const box=document.createElement('aside');box.className='merch-nudge';box.setAttribute('aria-label','Merch Hội Chợ Mùi Xuân');
   box.innerHTML=`<a class="merch-nudge-link" href="${url('hoi-cho-mui-xuan/')}"><img src="${url('assets/merch/merch-nudge-sticker.webp')}" width="471" height="522" alt="Rinh Tết về nhà! Merch Hội Chợ Mùi Xuân" decoding="async"></a><button type="button" class="merch-nudge-close" aria-label="Đóng gợi ý merch">${arrowSvg('x')}</button>`;
   box.querySelector('button').addEventListener('click',()=>{visit('closed');box.remove();});
-  const show=()=>{removeEventListener('scroll',onScroll);document.body.append(box);visit('shown');requestAnimationFrame(()=>requestAnimationFrame(()=>box.classList.add('is-in')));};
+  const show=()=>{removeEventListener('scroll',onScroll);document.body.append(box);visit('shown');requestAnimationFrame(()=>requestAnimationFrame(()=>box.classList.add('is-in')));
+    // Phones: slides away while reading down, back on scroll up, so it never sits on the text being read.
+    const narrow=matchMedia('(max-width:600px)'),t0=Date.now();let lastY=scrollY;
+    addEventListener('scroll',()=>{const dy=scrollY-lastY;if(Math.abs(dy)<8)return;lastY=scrollY;box.classList.toggle('is-tucked',narrow.matches&&dy>0&&Date.now()-t0>2500);},{passive:true});};
   // Home: never during the board intro, and only once the visitor scrolls.
   const world=document.querySelector('.hero--world'),ready=()=>!world||['alive','reduced','fallback'].includes(document.documentElement.dataset.worldState);
   const onScroll=()=>{if(ready()&&scrollY>Math.min(400,innerHeight*.4))show();};

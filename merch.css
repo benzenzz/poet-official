@@ -318,4 +318,5 @@ body:has(.mx-page) .site-nav{background:#fefceb}
  .mx-body--co,.mx-body--art{--d:clamp(3rem,13vw,3.75rem)}
  .mx-slogan img{width:clamp(2.5rem,11vw,3.5rem)}
  .mx-collection{--th:min(calc(100svh - var(--mx-nav) - 16rem),72vw)}
+ .mx-collection .mx-htrack{gap:2rem} /* the next tile's name never runs into this one's price */
 }
