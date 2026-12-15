@@ -233,7 +233,7 @@ function stage(page){
       // the same two elements the combo peek uses, so the peek sets them to 0 outside its own window.
       if(!peek){
         // The guide sits behind the four tickets (they are at z bw*.3), its top half showing above them.
-        const lo=inn(.7,.74)*(1-inn(.92,.96)),lift=(1-out3(inn(.7,.74)))*bw*.3;
+        const lo=inn(.8,.84)*(1-inn(.92,.96)),lift=(1-out3(inn(.8,.84)))*bw*.3; // rises once the tickets are in their row
         const bookY=ticketY-tw*.66-book.offsetHeight*.08;
         book.style.opacity=lo.toFixed(3);
         book.style.transform=`translate3d(${cx.toFixed(1)}px,${(bookY+lift).toFixed(1)}px,${(bw*.1).toFixed(1)}px) rotate(-2deg)`;
@@ -260,7 +260,7 @@ function stage(page){
       if(p<.2||(p>.33&&p<.5)){spill.clear();burst=false;}
       // The bag is the last thing out: once the hold has begun, a further scroll bursts it and the counters spill out.
       // Only inside the hold: past .33 the set is going back in, and a burst there would never be cleared.
-      if(peek&&p>.27&&p<=.33&&!burst){
+      if(peek&&!narrow&&p>.27&&p<=.33&&!burst){ // phones skip it: the counters would land on the label and price
         burst=true;const bx=W/2+peek.loot[0]+2*tw*peek.s*.62,by=H/2+peek.loot[1]+4*tw*.03;
         // A small pop that hops back down beside the set; they fade out after a second so they never settle on the price.
         for(let i=0;i<8;i++)spill.drop(bx+(Math.random()-.5)*tw*.6,by,(Math.random()-.5)*200,-300-Math.random()*90);
@@ -396,8 +396,8 @@ function playground(page){
     for(const b of bodies){b.r=b.el.offsetWidth/2;b.x=Math.min(Math.max(b.x,b.r),W-b.r);b.y=Math.min(b.y,H-b.r);}};
   // Drawn upright, never spun: they are lô tô counters, their faces should read.
   const draw=()=>{for(const b of bodies)b.el.style.transform=`translate3d(${(b.x-b.r).toFixed(1)}px,${(b.y-b.r).toFixed(1)}px,0)`;};
-  // When the button nearly spans the width (phones), pieces start under it, or they would pile on top of it over the words.
-  const drop=()=>{const k=rects[0],y0=k&&k.w>W*.5?k.y+k.h:0;
+  // On phones (narrow pile or a wide button) pieces start under the button, or they fall through the words and pile on it.
+  const drop=()=>{const k=rects[0],y0=k&&(k.w>W*.5||W<640)?k.y+k.h:0;
     bodies.forEach((b,i)=>{b.x=b.r+Math.random()*(W-2*b.r);b.y=y0?y0+b.r+Math.random()*(H-y0-2*b.r):-b.r-i*b.r*.9-Math.random()*H*.4;b.vx=(Math.random()-.5)*200;});};
   const frame=now=>{if(!running)return;
     acc+=Math.min((now-last)/1000,.05);last=now;
