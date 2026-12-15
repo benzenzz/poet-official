@@ -32,13 +32,11 @@ export function initMascotDrag(hero){
     const p=project(character.u,character.v);
     character.layer.setAttribute('transform',`translate(${p.x-character.origin.x} ${p.y-character.origin.y})`);
     character.el.dataset.position=`${character.u.toFixed(2)} ${character.v.toFixed(2)}`;
-    // Keep moved figures in ground-depth order without changing other objects.
-    const depth=character.u+character.v;
-    const next=[...world.children].find(el=>el!==character.el&&el.dataset.depth&&Number(el.dataset.depth)>depth);
-    // Reparent only after the gesture: moving a captured SVG node in the DOM
-    // would release pointer capture and interrupt the drag after its first step.
-    if(!active){if(next)world.insertBefore(character.el,next);else world.append(character.el);}
-    character.el.dataset.depth=String(depth);
+    character.el.dataset.depth=String(character.u+character.v);
+    // Figures are always drawn above the toys and ordered only among themselves, inside
+    // whichever layer they already sit in. Reparent only after the gesture: moving a
+    // captured SVG node would release pointer capture and interrupt the drag.
+    if(!active){const layer=character.el.parentNode;[...characters].sort((a,b)=>a.u+a.v-b.u-b.v).forEach(c=>layer.append(c.el));}
   }
   function pause(character,value){
     const tweens=window.POETWorld?.ambientTimelines||[];

@@ -45,7 +45,7 @@ html=html.replace(/  <script src="motion\/always-motion[^\n]*\r?\n/g,'');
 html=html.replace(/  <meta charset="utf-8">(\r?\n)/,(m,eol)=>`${m}  <script src="motion/always-motion.js?v=anim-2"></script>${eol}`);
 html=html.replace(/  <link rel="stylesheet" href="motion\/[^\n]*\r?\n/g,'');
 html=html.replace('  <script type="module" src="chrome.js','  '+motionHead('')+'\n  <script type="module" src="chrome.js');
-html=html.replace('</head>','  <script type="module" src="mascot-drag.mjs?v=home-finish-1"></script>\n</head>');
+html=html.replace('</head>','  <script type="module" src="mascot-drag.mjs?v=above-toys-1"></script>\n</head>');
 html=html.replace('</head>','  <script type="module" src="tile-piano.mjs?v=hero-rise-1"></script>\n</head>');
 fs.writeFileSync(homeFile,html);
 for(const[folder,title,key,content]of [['team','Về chúng tôi','team',about('../')],['du-an','Dự án','du-an',projects('../')],['dong-hanh','Đồng hành cùng POET','dong-hanh',partner('../')],['tinh-nguyen-vien','Tình nguyện viên','dong-hanh',partner('../','tinh-nguyen-vien')],['hoi-cho-mui-xuan','Hội Chợ Mùi Xuân','dong-hanh',merchPage('../')]]){
