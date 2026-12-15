@@ -83,7 +83,7 @@ body:has(.mx-page) .site-nav{background:#fefceb}
 @keyframes mx-confetti{
   0%{opacity:1;box-shadow:0 0 0 0 #f6c935,0 0 0 0 #fff6e2,0 0 0 0 #c92f2a,0 0 0 0 #f6c935,0 0 0 0 #4fb3e8,0 0 0 0 #fff6e2,0 0 0 0 #f08fb0,0 0 0 0 #f6c935,0 0 0 0 #c92f2a,0 0 0 0 #fff6e2}
   10%{opacity:1}
-  13%,100%{opacity:0;box-shadow:0 -5.5rem 0 0 #f6c935,3.75rem -4.5rem 0 -1px #fff6e2,6.25rem -1.5rem 0 1px #c92f2a,5rem 3.25rem 0 -1px #f6c935,1.75rem 5rem 0 0 #4fb3e8,-2.5rem 5.25rem 0 -2px #fff6e2,-5.75rem 2.75rem 0 1px #f08fb0,-6.5rem -1.25rem 0 -1px #f6c935,-4.25rem -4.75rem 0 0 #c92f2a,-1.5rem -3.5rem 0 -2px #fff6e2}
+  13%,100%{opacity:0;box-shadow:0 -5.5rem 0 0 #f6c935,3.75rem -4.5rem 0 -0.0625rem #fff6e2,6.25rem -1.5rem 0 0.0625rem #c92f2a,5rem 3.25rem 0 -0.0625rem #f6c935,1.75rem 5rem 0 0 #4fb3e8,-2.5rem 5.25rem 0 -0.125rem #fff6e2,-5.75rem 2.75rem 0 0.0625rem #f08fb0,-6.5rem -1.25rem 0 -0.0625rem #f6c935,-4.25rem -4.75rem 0 0 #c92f2a,-1.5rem -3.5rem 0 -0.125rem #fff6e2}
 }
 .m-js .mx-hero .mx-cta{transform-origin:50% 100%;animation:mx-fly 2.2s linear 2.4s both,mx-tilt 7s ease-out 8.8s infinite}
 @media(prefers-reduced-motion:reduce){.m-js .mx-prices li:nth-child(3),.m-js .mx-hero .mx-cta{animation:none}.m-js .mx-prices li:last-child::before,.m-js .mx-prices li:last-child::after{animation:none;opacity:0}}
@@ -119,7 +119,7 @@ body:has(.mx-page) .site-nav{background:#fefceb}
 .is-staged .mx-display>span:first-child{bottom:calc(50% + var(--w) * .38)}
 .is-staged .mx-display>span:last-child{top:50%;translate:0 -50%}
 .is-staged .mx-copy--a .mx-copy-foot{grid-row:2}
-.is-staged .mx-copy--a h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.is-staged .mx-copy--a h2{position:absolute;width:0.0625rem;height:0.0625rem;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .is-staged .mx-copy--a .mx-price{position:absolute;right:var(--site-gutter);bottom:clamp(1.5rem,4vh,3rem);margin:0!important;color:var(--mx-red)}
 .is-staged .mx-copy--a .mx-copy-text{max-width:46ch;margin-top:0.5rem!important;font-size:clamp(0.9375rem,1vw,1.0625rem)!important;line-height:1.5!important;opacity:.85}
 /* Copy B and C: a column on the left, the box or the envelopes on the right. */
@@ -132,11 +132,11 @@ body:has(.mx-page) .site-nav{background:#fefceb}
 .mx-face{--fw:var(--w);--fh:var(--w);position:absolute;left:calc(var(--fw) / -2);top:calc(var(--fh) / -2);width:var(--fw);height:var(--fh);background:center/cover no-repeat;backface-visibility:visible}
 /* Sleeve: red top, bottom, front and back at the box's outer size; both ends stay open. */
 /* Each sleeve face bleeds 1px past its edge so the anti-aliased seams between faces show red, not the page behind. */
-.mx-f-top{transform:rotateX(90deg) translateZ(calc(var(--h) / 2));box-shadow:0 0 0 1px #d83d3c}
-.mx-f-bottom{transform:rotateX(-90deg) translateZ(calc(var(--h) / 2));box-shadow:0 0 0 1px #d33630}
+.mx-f-top{transform:rotateX(90deg) translateZ(calc(var(--h) / 2));box-shadow:0 0 0 0.0625rem #d83d3c}
+.mx-f-bottom{transform:rotateX(-90deg) translateZ(calc(var(--h) / 2));box-shadow:0 0 0 0.0625rem #d33630}
 .mx-f-side{--fh:var(--h);background:var(--mx-red)}
-.mx-f-side.mx-f-front{transform:translateZ(calc(var(--w) / 2));background:url(assets/merch/box3d-side-front.webp) center/auto 100% no-repeat,#d33630;box-shadow:inset 0 0 0 100vmax rgba(60,0,0,.14),0 0 0 1px #b93029}
-.mx-f-side.mx-f-back{transform:rotateY(180deg) translateZ(calc(var(--w) / 2));background:url(assets/merch/box3d-side-back.webp) center/auto 100% no-repeat,#d33630;box-shadow:inset 0 0 0 100vmax rgba(0,0,0,.12),0 0 0 1px #ba302a}
+.mx-f-side.mx-f-front{transform:translateZ(calc(var(--w) / 2));background:url(assets/merch/box3d-side-front.webp) center/auto 100% no-repeat,#d33630;box-shadow:inset 0 0 0 100vmax rgba(60,0,0,.14),0 0 0 0.0625rem #b93029}
+.mx-f-side.mx-f-back{transform:rotateY(180deg) translateZ(calc(var(--w) / 2));background:url(assets/merch/box3d-side-back.webp) center/auto 100% no-repeat,#d33630;box-shadow:inset 0 0 0 100vmax rgba(0,0,0,.12),0 0 0 0.0625rem #ba302a}
 /* Tray: a green box a hair smaller than the sleeve, so it slides out without touching it. */
 .mx-f-tray-bottom{--fw:calc(var(--w) - 0.25rem);--fh:calc(var(--w) - 0.25rem);transform:rotateX(-90deg) translateZ(calc(var(--h) / 2 - 0.125rem));background:var(--mx-green-dark)}
 .mx-f-floor{--fw:calc(var(--w) - 0.25rem);--fh:calc(var(--w) - 0.25rem);transform:rotateX(90deg) translateZ(calc(var(--h) / -2 + 0.25rem));box-shadow:inset 0 0 0 100vmax rgba(0,20,12,.2)}
@@ -211,6 +211,22 @@ body:has(.mx-page) .site-nav{background:#fefceb}
 .mx-slogan .mx-slogan-name{color:var(--c)}
 .mx-slogan .mx-slogan-wish{max-width:34rem;margin-top:.25rem!important;font-size:clamp(1rem,1.4vw,1.25rem)!important;line-height:1.5!important;text-wrap:pretty}
 .mx-slogan:nth-child(even) .mx-slogan-wish{margin-left:auto}
+/* With a mouse the wish stays folded up under its phrase and slides down on hover; touch screens keep it open.
+   The row becomes a grid so the phrase and envelope hold still while the wish's row opens below them. */
+@media (hover:hover) and (pointer:fine){
+  .mx-slogan{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 0fr;row-gap:0;transition:grid-template-rows .45s var(--mx-lift)}
+  .mx-slogan:nth-child(even){grid-template-columns:minmax(0,1fr) auto}
+  .mx-slogan-copy{display:contents}
+  .mx-slogan-env{grid-row:1;grid-column:1}.mx-slogan .mx-slogan-name{grid-row:1;grid-column:2}
+  .mx-slogan:nth-child(even) .mx-slogan-env{grid-column:2}.mx-slogan:nth-child(even) .mx-slogan-name{grid-column:1}
+  .mx-slogan .mx-slogan-wish{grid-row:2;grid-column:2;align-self:stretch;min-height:0;overflow:hidden;
+    /* The envelope is taller than the phrase and centres it, leaving a gap under it; pull the wish up by half that gap (envelope = width x 2.284). */
+    margin-top:min(0rem,calc((min(7.8cqi,9rem) * 1.15 - 2.284 * clamp(3rem,6vw,6rem)) / 2 + 0.5rem))!important; /* clear of the dot under Ị / Ạ */opacity:0;translate:0 -0.75rem;transition:opacity .25s,translate .45s var(--mx-lift)}
+  .mx-slogan:nth-child(even) .mx-slogan-wish{grid-column:1}
+  .mx-slogan:hover{grid-template-rows:auto 1fr}
+  .mx-slogan:hover .mx-slogan-wish{opacity:1;translate:0 0}
+}
+@media (prefers-reduced-motion:reduce){.mx-slogan,.mx-slogan .mx-slogan-wish{transition:none}}
 .mx-slogan--red,.mx-kv--red{--c:#c42b2c;--k:#9e1f20}
 .mx-slogan--green,.mx-kv--green{--c:#2e9061;--k:#1f6e48}
 .mx-slogan--yellow,.mx-kv--yellow{--c:#f2d758;--k:#c9a227}
@@ -329,7 +345,7 @@ body:has(.mx-page) .site-nav{background:#fefceb}
  .mx-body--co,.mx-body--art{--d:clamp(3rem,13vw,3.75rem)}
  .mx-slogan-env{width:clamp(2.5rem,11vw,3.5rem)}
  .mx-collection{--th:min(calc(100svh - var(--mx-nav) - 16rem),72vw)}
- .is-staged .mx-inside{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} /* phones: the product row needs that room; the list stays for screen readers and in the collection below */
+ .is-staged .mx-inside{position:absolute;width:0.0625rem;height:0.0625rem;overflow:hidden;clip-path:inset(50%)} /* phones: the product row needs that room; the list stays for screen readers and in the collection below */
  .mx-collection .mx-htrack{gap:2rem} /* the next tile's name never runs into this one's price */
 }
 /* Phones: the shoot is a plain scroller under a bigger cover; photos run edge to edge and fill most of the screen. */

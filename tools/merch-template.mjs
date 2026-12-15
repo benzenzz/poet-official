@@ -112,5 +112,5 @@ function close(base){
 }
 
 export function merchPage(base){
-  return `<link rel="stylesheet" href="${base}merch.css?v=combo-peek-13"><div class="mx-page">${stage(base)}${story(base)}${slogans(base)}${shoot(base)}${collection(base)}${close(base)}</div>`;
+  return `<link rel="stylesheet" href="${base}merch.css?v=combo-peek-17"><div class="mx-page">${stage(base)}${story(base)}${slogans(base)}${shoot(base)}${collection(base)}${close(base)}</div>`;
 }
