@@ -96,7 +96,7 @@ body:has(.mx-page) .site-nav{background:#fefceb}
 /* Stage, pinned (motion/merch.mjs): every layer stacks in one sticky frame and the scroll plays them. */
 .mx-stage.is-staged{box-sizing:border-box}
 .is-staged .mx-stage-pin{position:sticky;top:var(--mx-nav);display:block;height:calc(100svh - var(--mx-nav));padding:0;overflow:hidden}
-.is-staged .mx-hero{position:absolute;inset:0;z-index:1;min-height:0;overflow:visible;will-change:transform;padding-bottom:clamp(4.5rem,10vh,7rem)}
+.is-staged .mx-hero{position:absolute;inset:0 0 auto;z-index:1;min-height:100%;overflow:visible;will-change:transform;padding-bottom:clamp(4.5rem,10vh,7rem)}
 /* Faded copy stays in the accessibility tree; only its opacity follows the scroll. */
 .is-staged .mx-copy{position:absolute;z-index:1;padding:0;opacity:0;pointer-events:none;will-change:transform,opacity}
 .is-staged .mx-scene{display:block;position:absolute;inset:0;z-index:2;perspective:100rem;pointer-events:none}
@@ -307,6 +307,7 @@ body:has(.mx-page) .site-nav{background:#fefceb}
  /* Pinned on a narrow screen: copy sits above, the box and envelopes below it. */
  .is-staged .mx-copy--b,.is-staged .mx-copy--c{top:clamp(1rem,3vh,2rem);right:var(--site-gutter);width:auto;translate:none}
  .is-staged .mx-inside span,.is-staged .mx-copy--a .mx-copy-text{display:none}
+ .mx-env a,.is-staged.is-live .mx-env a{pointer-events:none;cursor:default} /* phones: the envelopes are to look at, not a way to Facebook */
 }
 @media(max-width:35rem){
  .mx-envelopes{flex-wrap:wrap;row-gap:clamp(8rem,30vw,11rem);padding-top:clamp(7rem,28vw,10rem)}
@@ -318,5 +319,6 @@ body:has(.mx-page) .site-nav{background:#fefceb}
  .mx-body--co,.mx-body--art{--d:clamp(3rem,13vw,3.75rem)}
  .mx-slogan img{width:clamp(2.5rem,11vw,3.5rem)}
  .mx-collection{--th:min(calc(100svh - var(--mx-nav) - 16rem),72vw)}
+ .is-staged .mx-inside{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} /* phones: the product row needs that room; the list stays for screen readers and in the collection below */
  .mx-collection .mx-htrack{gap:2rem} /* the next tile's name never runs into this one's price */
 }

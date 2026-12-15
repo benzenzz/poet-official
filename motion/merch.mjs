@@ -96,7 +96,7 @@ function stage(page){
   const loot=[...el.querySelectorAll('.mx-loot-item')].map(n=>({n,ox:0,oy:0}));
   const bag=loot[loot.length-1],spill=spiller(el.querySelector('[data-spill]'));
   const LEN=10; // the stage plays over ten screens of scroll
-  let dist=1,W=0,H=0,bw=0,ew=0,tw=0,narrow=false,p=0,orig=[0,0],cx=0,ticketY=0,bs=1,live=false,looping=false,ptr=null;
+  let dist=1,W=0,H=0,HH=0,bw=0,ew=0,tw=0,narrow=false,p=0,orig=[0,0],cx=0,ticketY=0,bs=1,live=false,looping=false,ptr=null;
   // Prices in the hero jump to the moment their product is on stage.
   const at={'#combo':.22,'#li-xi':.53,'#lo-to':.9};
   const navOf=()=>parseFloat(getComputedStyle(page).getPropertyValue('--mx-nav'))||0;
@@ -162,11 +162,11 @@ function stage(page){
     wake();
   });
   return {
-    size(){W=pin.clientWidth;H=pin.clientHeight;narrow=W<900;dist=H*LEN;el.style.height=`${H+dist}px`;
+    size(){W=pin.clientWidth;H=pin.clientHeight;narrow=W<900;dist=H*LEN;el.style.height=`${H+dist}px`;HH=Math.max(H,hero.offsetHeight);
       bw=box.querySelector('.mx-f-top').offsetWidth;ew=envs[0].offsetWidth;tw=loot[0].n.offsetWidth;spill.size();},
     render(navH){
       p=clamp((navH-el.getBoundingClientRect().top)/dist);
-      hero.style.transform=`translate3d(0,${(-out3(seg(p,0,.1))*H).toFixed(1)}px,0)`;
+      hero.style.transform=`translate3d(0,${(-(narrow?seg(p,0,.1):out3(seg(p,0,.1)))*HH).toFixed(1)}px,0)`; // phones: moves with the finger, so the prices are readable on the way out
       fade(copies[0],.07,.11,.26,.29); // the combo, around the turning box:
       fade(words[0],-1,-.5,.16,.18);  // its cover line for the first half turn,
       for(const n of [words[1],...brief])fade(n,.175,.2,2,3); // then what is in the combo, its brief and price, for the second
