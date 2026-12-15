@@ -19,7 +19,7 @@ export function initMerch({full}){
   page.classList.add('m-merch');
   const nav=document.querySelector('.site-nav');
   let navH=0;
-  const parts=[stage(page),...[...page.querySelectorAll('[data-strip]')].map(strip),slogans(page)].filter(Boolean);
+  const parts=[stage(page),...[...page.querySelectorAll('[data-strip]')].filter(s=>!(s.classList.contains('mx-shoot')&&matchMedia('(max-width:56.25rem)').matches)).map(strip),slogans(page)].filter(Boolean);
   const size=()=>{navH=nav?.offsetHeight||0;page.style.setProperty('--mx-nav',`${navH}px`);for(const p of parts)p.size();};
   let queued=false;
   const tick=()=>{queued=false;for(const p of parts)p.render(navH);};
@@ -241,7 +241,7 @@ function slogans(page){
 
 // ---- Strips --------------------------------------------------------------------------------
 // The section is as tall as the sideways distance, its inner pin sticks under the nav and the
-// native scroll position drives the slide. Without this the strip is a plain scroller.
+// native scroll position drives the slide. Without this the strip is a plain scroller (phones keep the shoot as one).
 function strip(sec){
   const pin=sec.querySelector('.mx-hpin'),track=sec.querySelector('.mx-htrack'),bar=sec.querySelector('[data-bar]');
   const frames=[...track.children],view=track.parentElement; // the window the row slides in
