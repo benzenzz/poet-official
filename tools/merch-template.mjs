@@ -27,7 +27,7 @@ function stage(base){
   return `<section class="mx-stage" data-stage aria-labelledby="mx-title">
   <div class="mx-stage-pin">
     <header class="mx-hero" data-layer="hero">
-      <picture class="mx-hero-bg"><source media="(orientation: portrait)" srcset="${src(base,'hero-poster-narrow')}" width="900" height="760"><img src="${src(base,'hero-poster-wide-2400')}" srcset="${src(base,'hero-poster-wide-1440')} 1440w, ${src(base,'hero-poster-wide-2400')} 2400w" sizes="100vw" width="2400" height="1445" alt="Sáu bạn trẻ trước cửa một căn nhà cũ cầm bao lì xì, vé lô tô và sổ nhỏ, một bạn đội đầu lân; hộp “Gọi Tết xưa về” đặt trên hai chồng két nước vàng." fetchpriority="high" decoding="async"></picture>
+      <picture class="mx-hero-bg"><source media="(orientation: portrait)" srcset="${src(base,'hero-poster-narrow')}" width="900" height="760"><source media="(min-aspect-ratio: 2/1)" srcset="${src(base,'hero-poster-stage-1440')} 1440w, ${src(base,'hero-poster-stage-2400')} 2400w" sizes="100vw" width="2400" height="945"><img src="${src(base,'hero-poster-room-2400')}" srcset="${src(base,'hero-poster-room-1440')} 1440w, ${src(base,'hero-poster-room-2400')} 2400w" sizes="100vw" width="2400" height="1287" alt="Sáu bạn trẻ trước cửa một căn nhà cũ cầm bao lì xì, vé lô tô và sổ nhỏ, một bạn đội đầu lân; hộp “Gọi Tết xưa về” đặt trên hai chồng két nước vàng." fetchpriority="high" decoding="async"></picture>
       <h1 id="mx-title"><img class="mx-t" src="${base}assets/editorial/hoi-cho-mui-xuan-typo.webp" width="800" height="968" alt="${m.title}" decoding="async"></h1>
       <div class="mx-hero-foot"><div><p class="mx-lead">${m.leadIntro}<br>${m.lead}</p><p class="mx-sub">${m.sub}</p></div>
         <ul class="mx-prices" aria-label="Giá các món">${m.prices.map(([n,p,id])=>`<li><a href="#${id}"><span>${n}</span><strong>${p}</strong></a></li>`).join('')}</ul>
@@ -112,5 +112,5 @@ function close(base){
 }
 
 export function merchPage(base){
-  return `<link rel="stylesheet" href="${base}merch.css?v=note-colour-1"><div class="mx-page">${stage(base)}${story(base)}${slogans(base)}${shoot(base)}${collection(base)}${close(base)}</div>`;
+  return `<link rel="stylesheet" href="${base}merch.css?v=combo-burst-1"><div class="mx-page">${stage(base)}${story(base)}${slogans(base)}${shoot(base)}${collection(base)}${close(base)}</div>`;
 }

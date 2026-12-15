@@ -6,7 +6,7 @@ import {contacts,socials,season,projectStories} from '../data/content.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const motionVersion='poet-v3-1';
 const heroVersion='fb-56';
-const styleVersion='tracking-1';
+const styleVersion='merch-nudge-1';
 const editorialVersion='fb-69';
 const homeVersion='fb-69';
 // Glue the last two words of a text block so no line ends with a single word.

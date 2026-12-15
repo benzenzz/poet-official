@@ -2268,3 +2268,17 @@ button.v-card{width:100%;padding:0;border:0;font:inherit;cursor:pointer}
 .way-merch-cta:hover{background:#a92420;border-color:#a92420}
 .way--merch p{margin-bottom:24px!important}
 .way--merch{--dot:#c92f2a}
+/* Merch nudge (chrome.js): a die-cut sticker (lettering over the key visual) in the bottom-right corner. */
+.merch-nudge{position:fixed;z-index:40;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));width:100px;opacity:0;translate:0 28px;scale:.8;rotate:-6deg;transform-origin:50% 100%;transition:opacity .25s ease,translate .55s cubic-bezier(.34,1.56,.64,1),scale .55s cubic-bezier(.34,1.56,.64,1),rotate .55s cubic-bezier(.34,1.56,.64,1)}
+.merch-nudge.is-in{opacity:1;translate:0 0;scale:1;rotate:0deg}
+.merch-nudge-link{display:block;border-radius:18px;filter:drop-shadow(0 10px 14px rgba(150,30,25,.3));transition:rotate .25s ease,translate .25s ease}
+.merch-nudge-link:hover,.merch-nudge-link:focus-visible{rotate:-3deg;translate:0 -5px}
+.merch-nudge-link:active{translate:0 -2px}
+.merch-nudge-link:focus-visible,.merch-nudge-close:focus-visible{outline:3px solid var(--poet-ink);outline-offset:3px}
+.merch-nudge img{display:block;width:100%;height:auto}
+.merch-nudge-close{position:absolute;top:-30px;right:-6px;display:grid;place-items:center;width:28px;height:28px;padding:0;border:2px solid #fff;border-radius:50%;background:var(--poet-heading);color:#fff;cursor:pointer}
+.merch-nudge-close svg{width:14px;height:14px}
+body:has(.site-nav.is-open) .merch-nudge{display:none}
+@media(max-width:600px){.merch-nudge{width:84px;right:max(16px,env(safe-area-inset-right))}.merch-nudge-close{top:-30px}}
+@media(prefers-reduced-motion:reduce){.merch-nudge,.merch-nudge-link{transition:opacity .2s ease;translate:none;scale:none;rotate:none}}
+@media print{.merch-nudge{display:none}}

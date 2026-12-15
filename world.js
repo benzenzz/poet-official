@@ -54,7 +54,7 @@
     const tileEnds=new Map();
     const tileRun={};let suppressTileNotes=false;
     const tileEvent=(name,detail={})=>hero.dispatchEvent(new CustomEvent('poet:tile-'+name,{detail:{run:tileRun,...detail}}));
-    const phase=name=>{root.dataset.worldState=name;phaseEvents.push({name,time:master?.time()||0});if(name==='tiles')trace('TILE_ASSEMBLY_STARTED',{element:debug?.elementState(tiles[0])});if(name==='playground')trace('WORLD_POP_STARTED');};
+    const phase=name=>{root.dataset.worldState=name;q('.stall-merch')?.classList.toggle('is-on-sale',name==='alive'||name==='reduced');phaseEvents.push({name,time:master?.time()||0});if(name==='tiles')trace('TILE_ASSEMBLY_STARTED',{element:debug?.elementState(tiles[0])});if(name==='playground')trace('WORLD_POP_STARTED');};
 
     function notifyIntroComplete(){
       if(introNotified)return;introNotified=true;

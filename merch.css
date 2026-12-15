@@ -40,6 +40,8 @@ body:has(.mx-page) .site-nav{background:#fefceb}
 .mx-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(30,10,2,.58),rgba(30,10,2,.32) 18%,transparent 34%),linear-gradient(180deg,var(--mx-scrim),transparent 18%,transparent 55%,var(--mx-shade))} /* taste-skill-ignore: neutral shade over the photo so the title reads */
 .mx-hero h1{grid-row:1;align-self:start;margin:0;line-height:0}
 .mx-hero h1 img{width:clamp(8rem,min(16vw,(100svh - var(--mx-nav)) * .42),22rem);height:auto}
+/* Wide screens: the title sits midway between the header and the lead line, not against the top. */
+@media(min-width:56.3125rem) and (orientation:landscape){.mx-hero h1{grid-row:1/-1;align-self:center;justify-self:start;margin-bottom:6rem}.mx-hero h1,.mx-hero .mx-hero-foot{grid-column:1}}
 .mx-t{display:block}
 .mx-hero-foot{grid-row:3;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"copy prices" "copy date";gap:1rem clamp(1.5rem,3vw,3rem);align-items:end}
 .mx-hero-foot>div{grid-area:copy}.mx-prices{grid-area:prices}.mx-hero .mx-cta{grid-area:date;justify-self:end;margin:0}
@@ -62,10 +64,22 @@ body:has(.mx-page) .site-nav{background:#fefceb}
 .m-js .mx-hero .mx-t:nth-child(4){animation-delay:.3s}
 .m-js .mx-hero .mx-lead{animation:mx-in .65s var(--mx-ease) .35s both}
 .m-js .mx-hero .mx-sub{animation:mx-in .65s var(--mx-ease) .44s both}
-.m-js .mx-prices li{animation:mx-in .6s var(--mx-lift) both}
-.m-js .mx-prices li:nth-child(1){animation-delay:.38s}
-.m-js .mx-prices li:nth-child(2){animation-delay:.44s}
-.m-js .mx-prices li:nth-child(3){animation-delay:.5s}
+/* Prices pop in one by one; the combo lands with a burst of rays and confetti so it reads as the offer. */
+@keyframes mx-pop{0%{opacity:0;scale:0}60%{opacity:1;scale:1.18}80%{scale:.94}100%{opacity:1;scale:1}}
+.mx-prices li{position:relative;z-index:1}.mx-prices li:last-child{z-index:0} /* the burst stays under the other two prices */
+.m-js .mx-prices li{animation:mx-pop .55s ease-out both}
+.m-js .mx-prices li:nth-child(1){animation-delay:.55s}
+.m-js .mx-prices li:nth-child(2){animation-delay:.75s}
+.m-js .mx-prices li:nth-child(3){animation-duration:.65s;animation-delay:1s}
+.m-js .mx-prices li:last-child::before,.m-js .mx-prices li:last-child::after{content:"";position:absolute;left:50%;top:50%;border-radius:50%;pointer-events:none;opacity:0}
+.m-js .mx-prices li:last-child::before{z-index:-1;width:15rem;height:15rem;margin:-7.5rem;background:repeating-conic-gradient(var(--mx-yellow) 0 7deg,transparent 7deg 30deg);-webkit-mask:radial-gradient(closest-side,transparent 55%,#000 56% 92%,transparent 93%);mask:radial-gradient(closest-side,transparent 55%,#000 56% 92%,transparent 93%);animation:mx-rays .7s ease-out 1.3s both}
+.m-js .mx-prices li:last-child::after{width:0.625rem;height:0.625rem;margin:-0.3125rem;animation:mx-confetti .9s cubic-bezier(.16,.84,.44,1) 1.3s both}
+@keyframes mx-rays{0%{opacity:0;scale:.4}15%{opacity:1}100%{opacity:0;scale:1.15}}
+@keyframes mx-confetti{
+  0%{opacity:1;box-shadow:0 0 0 0 #f6c935,0 0 0 0 #fff6e2,0 0 0 0 #c92f2a,0 0 0 0 #f6c935,0 0 0 0 #4fb3e8,0 0 0 0 #fff6e2,0 0 0 0 #f08fb0,0 0 0 0 #f6c935,0 0 0 0 #c92f2a,0 0 0 0 #fff6e2}
+  75%{opacity:1}
+  100%{opacity:0;box-shadow:0 -5.5rem 0 0 #f6c935,3.75rem -4.5rem 0 -1px #fff6e2,6.25rem -1.5rem 0 1px #c92f2a,5rem 3.25rem 0 -1px #f6c935,1.75rem 5rem 0 0 #4fb3e8,-2.5rem 5.25rem 0 -2px #fff6e2,-5.75rem 2.75rem 0 1px #f08fb0,-6.5rem -1.25rem 0 -1px #f6c935,-4.25rem -4.75rem 0 0 #c92f2a,-1.5rem -3.5rem 0 -2px #fff6e2}
+}
 .m-js .mx-hero .mx-cta{animation:mx-in .6s var(--mx-ease) .48s both}
 
 /* Envelopes: each lifts and its note slides straight up out of it. */

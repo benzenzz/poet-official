@@ -2,7 +2,7 @@ import {contacts,socials} from './data/site-data.js?v=contacts-2';
 const base=new URL('.',import.meta.url),asset=new URL('assets/brand/poet-logo.webp',base).href;
 const url=path=>new URL(path,base).href;
 // Lucide icons as inline SVG drawn with currentColor: text glyphs like ↗ become emoji on iOS.
-const LUCIDE={'arrow-up-right':'<path d="M7 7h10v10"/><path d="M7 17 17 7"/>'};
+const LUCIDE={'arrow-up-right':'<path d="M7 7h10v10"/><path d="M7 17 17 7"/>','x':'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>'};
 const arrowSvg=(name,cls='')=>`<svg${cls?` class="${cls}"`:''} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${LUCIDE[name]}</svg>`;
 const navIcon=name=>'<span class="prototype-icon" style="--icon:url('+new URL('assets/icons/lucide/'+name+'.svg',base).href+')" aria-hidden="true"></span>';
 const navItems=[['home','', 'Trang chủ'],['team','team/','Về chúng tôi'],['du-an','du-an/','Dự án']];
@@ -39,3 +39,19 @@ class PoetFooter extends HTMLElement {
   }
 }
 customElements.define('poet-nav',PoetNav);customElements.define('poet-footer',PoetFooter);
+// Merch nudge: after the first scroll a sticker for the collection sits in the corner of every page but the collection
+// itself (and the payment and admin pages). Once seen it greets the next pages at once; closing it ends it for the visit.
+const visit=value=>{try{return value?sessionStorage.setItem('merch-nudge',value):sessionStorage.getItem('merch-nudge');}catch{return null;}};
+function initMerchNudge(){
+  if(/\/(hoi-cho-mui-xuan|ung-ho|admin)\//.test(location.pathname)||visit()==='closed')return;
+  const box=document.createElement('aside');box.className='merch-nudge';box.setAttribute('aria-label','Merch Hội Chợ Mùi Xuân');
+  box.innerHTML=`<a class="merch-nudge-link" href="${url('hoi-cho-mui-xuan/')}"><img src="${url('assets/merch/merch-nudge-sticker.webp')}" width="471" height="522" alt="Rinh Tết về nhà! Merch Hội Chợ Mùi Xuân" decoding="async"></a><button type="button" class="merch-nudge-close" aria-label="Đóng gợi ý merch">${arrowSvg('x')}</button>`;
+  box.querySelector('button').addEventListener('click',()=>{visit('closed');box.remove();});
+  const show=()=>{removeEventListener('scroll',onScroll);document.body.append(box);visit('shown');requestAnimationFrame(()=>requestAnimationFrame(()=>box.classList.add('is-in')));};
+  // Home: never during the board intro, and only once the visitor scrolls.
+  const world=document.querySelector('.hero--world'),ready=()=>!world||['alive','reduced','fallback'].includes(document.documentElement.dataset.worldState);
+  const onScroll=()=>{if(ready()&&scrollY>Math.min(400,innerHeight*.4))show();};
+  world?.addEventListener('poet:hero-ready',onScroll);
+  if(visit()==='shown'&&!world)show();else addEventListener('scroll',onScroll,{passive:true});
+}
+initMerchNudge();

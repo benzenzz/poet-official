@@ -6,7 +6,7 @@
 export const merch = {
   title: 'Hội Chợ Mùi Xuân',
   leadIntro: 'Trước khi vào Hội, hãy hít một hơi thật sâu.',
-  lead: 'Tết đôi khi bắt đầu từ một mùi hương.',
+  lead: 'Bởi Tết đôi khi bắt đầu đâu đó từ một mùi hương.',
   sub: 'Bộ sưu tập gây quỹ của POET: Set Lì Xì Hội và Bộ Lô Tô Mùi Xuân.',
   preorder: 'Chính thức mở bán từ 18.12.2026',
   // POET's pre-order post on Facebook: every product tile and envelope opens it.

@@ -332,7 +332,12 @@ html[data-hero-transition] .hero--world .tile-piano-controls{visibility:hidden}
 .hero--world .stall-link:is(:hover, :focus-visible, :active) { --booth-yellow: #8fd4b5; --booth-color: #8fd4b5; }
 .hero--world .stall-link:focus-visible .object-art, .hero--world .stall-tease:focus-visible .object-art { filter: drop-shadow(0 0 0 #225c46) drop-shadow(0 0 3px #225c46); }
 .intro-pending :is(.stall-link, .stall-tease), .world-building :is(.stall-link, .stall-tease), html[data-hero-transition] :is(.stall-link, .stall-tease) { pointer-events: none; }
+/* Hội Chợ Mùi Xuân is on sale: once the board is built the booth hops, then its bubble stays up. No fill, so hover still lifts it. */
+.hero--world .stall-merch.is-on-sale .object-hover { animation: stall-on-sale 1s ease-out .35s; }
+.hero--world .stall-merch.is-on-sale .stall-bubble { opacity: 1; transform: none; transition-delay: 1s; }
+@keyframes stall-on-sale { 0%, 100% { transform: none; } 22% { transform: translateY(-20px) scale(1.07); } 44% { transform: translateY(0) scale(.98); } 64% { transform: translateY(-9px) scale(1.03); } 82% { transform: none; } }
 @media (prefers-reduced-motion: reduce) {
+  .hero--world .stall-merch.is-on-sale .object-hover { animation: none; }
   .hero--world .stall-pop .object-hover, .hero--world .stall-bubble { transition: opacity 120ms linear; }
   .hero--world :is(.stall-link, .stall-tease):is(:hover, :focus-visible, :active, :focus) :is(.object-hover, .stall-bubble) { transform: none; }
 }
