@@ -92,7 +92,7 @@ function collection(base){
   const c=m.collection;
   const tiles=c.items.map(([name,title,note,alt])=>{
     const price=/k$/.test(note)?`<strong class="mx-item-price"><span class="sr-only">Giá: </span>${note}</strong>`:note?`<span class="mx-item-note">${note}</span>`:'';
-    const extra=name==='combo-lineup'?`<span class="mx-item-sub">${c.comboNote}</span>`:'';
+    const extra='';
     return `<li class="mx-frame mx-item"><a ${ext}>
     <span class="mx-item-media">${img(base,`${name}-square`,alt)}</span>
     <span class="mx-item-cap"><span class="mx-item-name">${title}${extra}</span>${price}<span class="mx-item-go" aria-hidden="true">↗</span></span>${newTab}</a></li>`;}).join('');

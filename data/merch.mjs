@@ -58,7 +58,7 @@ export const merch = {
   },
   // The whole set opens the stage: name and price from the Ig/4 poster, the line from the concept doc's
   // "03. COMBO" (set names as on the page), the saving from the collection note.
-  combo: {words: ['Combo', 'Lô Tô', 'Lì Xì'], name: 'Combo Lô Tô + Lì Xì', price: '179k', note: 'Nếu Set Hội là lời mời cùng nhau vui chơi, Set Mùi Xuân là lời mời dừng lại để cảm nhận, thì Hội Chợ Mùi Xuân là nơi cả hai gặp nhau. Mua lẻ 188k, lấy combo bớt 9k.'},
+  combo: {words: ['Combo', 'Lô Tô', 'Lì Xì'], name: 'Combo Lô Tô + Lì Xì', price: '179k', note: 'Nếu Set Hội là lời mời cùng nhau vui chơi, Set Mùi Xuân là lời mời dừng lại để cảm nhận, thì Hội Chợ Mùi Xuân là nơi cả hai gặp nhau.'},
   collection: {
     title: 'Bộ sưu tập',
     // Product mockups only, shown as they are in MOCKUP/, from the whole combo down to the details. [image, name, price or note, alt]
@@ -71,8 +71,7 @@ export const merch = {
       ['bag-and-numbers-white', 'Túi vải và bộ số', 'Trong bộ lô tô', 'Túi vải dây rút và các cục số vuông nhiều màu.'],
       ['combo-loi-ngo', 'Lời ngỏ combo', 'Trong combo', 'Thẻ lời ngỏ của combo: mặt trước đỏ in “Hội Chợ Mùi Xuân” với dê, gà và ngỗng quanh bàn trà, mặt sau là lời ngỏ của POET.'],
       ['guide-booklets', 'Sổ đi kèm trong hộp', 'Trong bộ lô tô', 'Hai cuốn sổ nhỏ in minh họa Mùi Xuân, mở ra trên nền trắng.']
-    ],
-    comboNote: 'Mua lẻ 188k, lấy combo bớt 9k.'
+    ]
   },
   // The campaign shoot in the Ig/ folder's order: posters 2–4, the two frames of 6, then IMG_6829 and IMG_6852. [image, alt]
   shootLabel: 'Ảnh chụp chiến dịch',
