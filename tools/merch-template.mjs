@@ -1,7 +1,7 @@
 import {merch as m} from '../data/merch.mjs';
 import {esc} from './site-templates.mjs';
 
-const dims={'box-front':[1600,1195],'combo-lineup':[1200,1928],'lixi-with-note':[1800,1214],'lixi-five-flat':[1600,1195],'lo-to-tickets':[1800,1271],'bag-and-numbers-white':[1600,1127],'combo-loi-ngo':[1800,1333],'guide-booklets':[1800,1235],'photo-friends-lo-to':[1400,1750],'photo-table-play':[1400,1750],'photo-street-table':[1600,1066],'photo-street-lion':[1600,1064],'poster-cover':[1200,1500],'poster-li-xi-hoi':[1200,1500],'poster-lo-to':[1200,1499],'poster-combo':[1200,1500],'lixi-note-tall':[352,760],'lo-to-bag-clean':[800,378]};
+const dims={'loi-ngo-card-text':[410,250],'loi-ngo-card-red':[410,250],'lo-to-guide-cut':[640,481],'box-front':[1600,1195],'combo-lineup':[1200,1928],'lixi-with-note':[1800,1214],'lixi-five-flat':[1600,1195],'lo-to-tickets':[1800,1271],'bag-and-numbers-white':[1600,1127],'combo-loi-ngo':[1800,1333],'guide-booklets':[1800,1235],'photo-friends-lo-to':[1400,1750],'photo-table-play':[1400,1750],'photo-street-table':[1600,1066],'photo-street-lion':[1600,1064],'poster-cover':[1200,1500],'poster-li-xi-hoi':[1200,1500],'poster-lo-to':[1200,1499],'poster-combo':[1200,1500],'lixi-note-tall':[352,760],'lo-to-bag-clean':[800,378]};
 const src=(base,name)=>`${base}assets/merch/${name}.webp`;
 const img=(base,name,alt,cls='',eager=false)=>{const [w,h]=dims[name]||(name.startsWith('lixi-env-')?[440,1005]:name.startsWith('lixi-note-')?[339,761]:name.startsWith('ve-lo-to-')?[420,558]:name.endsWith('-square')?[1200,1200]:[640,640]);return `<img class="${cls}" src="${src(base,name)}" width="${w}" height="${h}" alt="${esc(alt)}" decoding="async"${eager?' fetchpriority="high"':' loading="lazy"'} draggable="false">`;};
 const ext=`href="${m.preorderUrl}" target="_blank" rel="noopener noreferrer"`;
@@ -23,21 +23,20 @@ function box(base){
 // turns behind its cover line; the five Hội envelopes rise from behind it and leave, then it opens on the lô tô set.
 // Without the pin (no script, reduced motion) each layer is a plain block in reading order and the box is its photo.
 function stage(base){
-  const l=m.loTo,x=m.liXi,c=m.combo,w=m.boxLine.split(' ');
+  const l=m.loTo,x=m.liXi,c=m.combo;
   return `<section class="mx-stage" data-stage aria-labelledby="mx-title">
   <div class="mx-stage-pin">
     <header class="mx-hero" data-layer="hero">
-      <picture class="mx-hero-bg"><source media="(orientation: portrait)" srcset="${src(base,'hero-poster-narrow')}" width="900" height="760"><source media="(min-aspect-ratio: 2/1)" srcset="${src(base,'hero-poster-stage-1440')} 1440w, ${src(base,'hero-poster-stage-2400')} 2400w" sizes="100vw" width="2400" height="945"><img src="${src(base,'hero-poster-room-2400')}" srcset="${src(base,'hero-poster-room-1440')} 1440w, ${src(base,'hero-poster-room-2400')} 2400w" sizes="100vw" width="2400" height="1287" alt="Sáu bạn trẻ trước cửa một căn nhà cũ cầm bao lì xì, vé lô tô và sổ nhỏ, một bạn đội đầu lân; hộp “Gọi Tết xưa về” đặt trên hai chồng két nước vàng." fetchpriority="high" decoding="async"></picture>
+      <picture class="mx-hero-bg"><source media="(orientation: portrait)" srcset="${src(base,'hero-expand-narrow')}" width="900" height="768"><source media="(min-aspect-ratio: 2/1)" srcset="${src(base,'hero-expand-stage-1440')} 1440w, ${src(base,'hero-expand-stage-2400')} 2400w" sizes="100vw" width="2400" height="952"><img src="${src(base,'hero-expand-room-2400')}" srcset="${src(base,'hero-expand-room-1440')} 1440w, ${src(base,'hero-expand-room-2400')} 2400w" sizes="100vw" width="2400" height="1438" alt="Sáu bạn trẻ trước cửa một căn nhà cũ cầm bao lì xì, vé lô tô và sổ nhỏ, một bạn đội đầu lân; hộp “Gọi Tết xưa về” đặt trên hai chồng két nước vàng." fetchpriority="high" decoding="async"></picture>
       <h1 id="mx-title"><img class="mx-t" src="${base}assets/editorial/hoi-cho-mui-xuan-typo.webp" width="800" height="968" alt="${m.title}" decoding="async"></h1>
       <div class="mx-hero-foot"><div><p class="mx-lead">${m.leadIntro}<br>${m.lead}</p><p class="mx-sub">${m.sub}</p></div>
-        <ul class="mx-prices" aria-label="Giá các món">${m.prices.map(([n,p,id])=>`<li><a href="#${id}"><span>${n}</span><strong>${p}</strong></a></li>`).join('')}</ul>
-        <a class="mx-cta" href="${m.preorderUrl}" target="_blank" rel="noopener noreferrer">${m.close.cta}<span class="sr-only"> (mở bài pre-order trên Facebook)</span></a></div>
+        <div class="mx-prices-wrap"><ul class="mx-prices" aria-label="Giá các món">${m.prices.map(([n,p,id])=>`<li><a href="#${id}"><span>${n}</span><strong>${p}</strong></a></li>`).join('')}</ul><a class="mx-cta" href="${m.preorderUrl}" target="_blank" rel="noopener noreferrer">${m.close.cta}<span class="sr-only"> (mở bài pre-order trên Facebook)</span></a></div></div>
     </header>
     <div class="mx-copy mx-copy--a" data-layer="a" id="combo">
-      <p class="mx-display" aria-hidden="true"><span>${w[0]} ${w[1]}</span> <span><span>${w[2]}</span> <span>${w[3]}</span></span></p>
       <p class="mx-display mx-display--combo" aria-hidden="true"><span>${c.words[0]}</span> <span><span>${c.words[1]}</span> <span>${c.words[2]}</span></span></p>
       <div class="mx-copy-foot"><h2>${c.name}</h2><p class="mx-copy-text">${c.note}</p></div>
       <p class="mx-price"><span class="sr-only">Giá: </span>${c.price}</p>
+      <p class="mx-parts">Gồm <span>${c.parts[0]}</span> + <span>${c.parts[1]}</span></p>
     </div>
     <div class="mx-copy mx-copy--b" data-layer="b" id="lo-to">
       <h2>${l.name.replace(/Mùi\sXuân$/,'<em>$&</em>')}</h2><p class="mx-price"><span class="sr-only">Giá: </span>${l.price}</p>
@@ -54,6 +53,7 @@ function stage(base){
         <ul class="mx-envelopes" aria-label="Năm bao lì xì trong Set Lì Xì Hội">${x.envelopes.map(e=>`<li class="mx-env"><a ${ext}>
           ${img(base,`lixi-note-${e.color}-tall`,'','mx-env-note')}${img(base,`lixi-env-${e.color}`,'','mx-env-art')}<span class="sr-only">${e.name}</span>${newTab}</a></li>`).join('')}</ul>
         <ul class="mx-loot" aria-hidden="true">${m.tickets.map(c=>`<li class="mx-loot-item mx-ticket">${img(base,`ve-lo-to-${c}-print`,'')}</li>`).join('')}<li class="mx-loot-item mx-bag" data-bag>${img(base,'lo-to-bag-clean','')}</li></ul>
+        <span class="mx-peek mx-peek-card" aria-hidden="true">${img(base,'loi-ngo-card-red','')}${img(base,'loi-ngo-card-text','','mx-peek-back')}</span><span class="mx-peek mx-peek-book" aria-hidden="true">${img(base,'lo-to-guide-cut','')}</span>
       </div>
     </div>
     <div class="mx-spill" aria-hidden="true" data-spill>${m.counters.concat(m.counters).map(n=>`<img src="${src(base,`co-lo-to-${n}`)}" alt="" draggable="false" decoding="async">`).join('')}</div>
@@ -78,7 +78,7 @@ function story(base){
 // The five phrases printed on the Hội envelopes, set large, each beside its envelope.
 function slogans(base){
   return `<section class="mx-slogans" aria-labelledby="nam-loi-chuc"><div class="mx-slogans-intro"><h2 id="nam-loi-chuc">${m.slogansTitle.replace(/^5 lì xì,/,'<em>$&</em>')}</h2><p>${m.slogansIntro}</p></div>
-  <ul>${m.liXi.envelopes.map(e=>`<li class="mx-slogan mx-slogan--${e.color}" data-reveal>${img(base,`lixi-env-${e.color}`,'')}<p><span class="sr-only">${e.name}</span><span aria-hidden="true">${e.name.split(' ').map(wd=>`<span class="mx-word">${[...wd].map(ch=>`<span class="mx-ch">${ch}</span>`).join('')}</span>`).join(' ')}</span></p></li>`).join('')}</ul>
+  <ul>${m.liXi.envelopes.map(e=>`<li class="mx-slogan mx-slogan--${e.color}" data-reveal><span class="mx-slogan-env">${img(base,`lixi-note-${e.color}-tall`,'').replace('class=""','class="mx-env-note"')}${img(base,`lixi-env-${e.color}`,'').replace('class=""','class="mx-env-art"')}</span><div class="mx-slogan-copy"><p class="mx-slogan-name"><span class="sr-only">${e.name}</span><span aria-hidden="true">${e.name.split(' ').map(wd=>`<span class="mx-word">${[...wd].map(ch=>`<span class="mx-ch">${ch}</span>`).join('')}</span>`).join(' ')}</span></p><p class="mx-slogan-wish">${e.wish}</p></div></li>`).join('')}</ul>
 </section>`;
 }
 
@@ -112,5 +112,5 @@ function close(base){
 }
 
 export function merchPage(base){
-  return `<link rel="stylesheet" href="${base}merch.css?v=mobile-fit-3"><div class="mx-page">${stage(base)}${story(base)}${slogans(base)}${shoot(base)}${collection(base)}${close(base)}</div>`;
+  return `<link rel="stylesheet" href="${base}merch.css?v=combo-peek-13"><div class="mx-page">${stage(base)}${story(base)}${slogans(base)}${shoot(base)}${collection(base)}${close(base)}</div>`;
 }

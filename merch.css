@@ -35,16 +35,17 @@ body:has(.mx-page) .site-nav{background:#fefceb}
 /* Hero: the shoot photo across the whole first screen, the name over it. */
 .mx-hero{grid-area:hero;display:grid;grid-template-rows:1fr auto auto;row-gap:clamp(1rem,2.4vh,2rem);background:var(--mx-deep);min-height:calc(100svh - var(--mx-nav));padding:clamp(1.5rem,3vw,3rem) var(--site-gutter) clamp(3rem,5vw,5rem);overflow:hidden;color:var(--mx-cream);isolation:isolate}
 .mx-hero-bg{position:absolute;inset:0;z-index:-1}
-.mx-hero-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.mx-hero-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 78%}
 /* Shadow layer between the photo and the type: fades in from the edges without tinting the photo. */
 .mx-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(30,10,2,.58),rgba(30,10,2,.32) 18%,transparent 34%),linear-gradient(180deg,var(--mx-scrim),transparent 18%,transparent 55%,var(--mx-shade))} /* taste-skill-ignore: neutral shade over the photo so the title reads */
 .mx-hero h1{grid-row:1;align-self:start;margin:0;line-height:0}
-.mx-hero h1 img{width:clamp(8rem,min(16vw,(100svh - var(--mx-nav)) * .42),22rem);height:auto}
+.mx-hero h1 img{width:clamp(10rem,min(25vw,(100svh - var(--mx-nav)) * .72),34rem);height:auto}
 /* Wide screens: the title sits midway between the header and the lead line, not against the top. */
 @media(min-width:56.3125rem) and (orientation:landscape){.mx-hero h1{grid-row:1/-1;align-self:center;justify-self:start;margin-bottom:6rem}.mx-hero h1,.mx-hero .mx-hero-foot{grid-column:1}}
 .mx-t{display:block}
-.mx-hero-foot{grid-row:3;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"copy prices" "copy date";gap:1rem clamp(1.5rem,3vw,3rem);align-items:end}
-.mx-hero-foot>div{grid-area:copy}.mx-prices{grid-area:prices}.mx-hero .mx-cta{grid-area:date;justify-self:end;margin:0}
+.mx-hero-foot{grid-row:3;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"copy prices";gap:1rem clamp(1.5rem,3vw,3rem);align-items:end}
+.mx-hero-foot>div:first-child{grid-area:copy}.mx-prices{grid-area:prices}
+ /* leans up-right to the combo edge; the top end tucks behind the badge */ /* long enough to run up behind the combo badge */
 .mx-lead{max-width:34em;font-size:clamp(1.125rem,1.7vw,1.75rem)!important;line-height:1.35!important;text-wrap:balance;font-weight:var(--font-weight-bold);letter-spacing:-.02em}
 .mx-sub{max-width:36ch;margin-top:0.5rem!important;font-size:1rem!important;display:none}
 .mx-prices{display:flex;gap:0.5rem;margin:0;padding:0;list-style:none}
@@ -66,21 +67,26 @@ body:has(.mx-page) .site-nav{background:#fefceb}
 .m-js .mx-hero .mx-sub{animation:mx-in .65s var(--mx-ease) .44s both}
 /* Prices pop in one by one; the combo lands with a burst of rays and confetti so it reads as the offer. */
 @keyframes mx-pop{0%{opacity:0;scale:0}60%{opacity:1;scale:1.18}80%{scale:.94}100%{opacity:1;scale:1}}
-.mx-prices li{position:relative;z-index:1}.mx-prices li:last-child{z-index:0} /* the burst stays under the other two prices */
+.mx-prices li{position:relative;z-index:2}.mx-prices li:last-child{z-index:1} /* the burst stays under the other two prices */
 .m-js .mx-prices li{animation:mx-pop .55s ease-out both}
-.m-js .mx-prices li:nth-child(1){animation-delay:.55s}
-.m-js .mx-prices li:nth-child(2){animation-delay:.75s}
-.m-js .mx-prices li:nth-child(3){animation-duration:.65s;animation-delay:1s}
+.m-js .mx-prices li:nth-child(1){animation-delay:1.1s}
+.m-js .mx-prices li:nth-child(2){animation-delay:1.4s}
+.m-js .mx-prices li:nth-child(3){animation:mx-pop .7s ease-out 1.8s both,mx-boom 7s ease-out 8.8s infinite}
+@keyframes mx-boom{0%,100%{scale:1}4%{scale:1.16}7%{scale:.95}10%{scale:1}}
 .m-js .mx-prices li:last-child::before,.m-js .mx-prices li:last-child::after{content:"";position:absolute;left:50%;top:50%;border-radius:50%;pointer-events:none;opacity:0}
-.m-js .mx-prices li:last-child::before{z-index:-1;width:15rem;height:15rem;margin:-7.5rem;background:repeating-conic-gradient(var(--mx-yellow) 0 7deg,transparent 7deg 30deg);-webkit-mask:radial-gradient(closest-side,transparent 55%,#000 56% 92%,transparent 93%);mask:radial-gradient(closest-side,transparent 55%,#000 56% 92%,transparent 93%);animation:mx-rays .7s ease-out 1.3s both}
-.m-js .mx-prices li:last-child::after{width:0.625rem;height:0.625rem;margin:-0.3125rem;animation:mx-confetti .9s cubic-bezier(.16,.84,.44,1) 1.3s both}
-@keyframes mx-rays{0%{opacity:0;scale:.4}15%{opacity:1}100%{opacity:0;scale:1.15}}
+.m-js .mx-prices li:last-child::before{z-index:-1;width:15rem;height:15rem;margin:-7.5rem;background:repeating-conic-gradient(var(--mx-yellow) 0 7deg,transparent 7deg 30deg);-webkit-mask:radial-gradient(closest-side,transparent 55%,#000 56% 92%,transparent 93%);mask:radial-gradient(closest-side,transparent 55%,#000 56% 92%,transparent 93%);animation:mx-rays 7s ease-out 2.1s infinite backwards}
+.m-js .mx-prices li:last-child::after{width:0.625rem;height:0.625rem;margin:-0.3125rem;animation:mx-confetti 7s cubic-bezier(.16,.84,.44,1) 2.1s infinite backwards}
+.m-js .mx-prices li:last-child:hover::before{animation:mx-rays-hover .7s ease-out both}
+@keyframes mx-rays-hover{0%{opacity:0;scale:.9}15%{opacity:1}100%{opacity:0;scale:1.04}}
+.m-js .mx-prices li:last-child:hover::after{animation:mx-confetti .9s cubic-bezier(.16,.84,.44,1) both}
+@keyframes mx-rays{0%{opacity:0;scale:.9}2%{opacity:1}11%,100%{opacity:0;scale:1.04}}
 @keyframes mx-confetti{
   0%{opacity:1;box-shadow:0 0 0 0 #f6c935,0 0 0 0 #fff6e2,0 0 0 0 #c92f2a,0 0 0 0 #f6c935,0 0 0 0 #4fb3e8,0 0 0 0 #fff6e2,0 0 0 0 #f08fb0,0 0 0 0 #f6c935,0 0 0 0 #c92f2a,0 0 0 0 #fff6e2}
-  75%{opacity:1}
-  100%{opacity:0;box-shadow:0 -5.5rem 0 0 #f6c935,3.75rem -4.5rem 0 -1px #fff6e2,6.25rem -1.5rem 0 1px #c92f2a,5rem 3.25rem 0 -1px #f6c935,1.75rem 5rem 0 0 #4fb3e8,-2.5rem 5.25rem 0 -2px #fff6e2,-5.75rem 2.75rem 0 1px #f08fb0,-6.5rem -1.25rem 0 -1px #f6c935,-4.25rem -4.75rem 0 0 #c92f2a,-1.5rem -3.5rem 0 -2px #fff6e2}
+  10%{opacity:1}
+  13%,100%{opacity:0;box-shadow:0 -5.5rem 0 0 #f6c935,3.75rem -4.5rem 0 -1px #fff6e2,6.25rem -1.5rem 0 1px #c92f2a,5rem 3.25rem 0 -1px #f6c935,1.75rem 5rem 0 0 #4fb3e8,-2.5rem 5.25rem 0 -2px #fff6e2,-5.75rem 2.75rem 0 1px #f08fb0,-6.5rem -1.25rem 0 -1px #f6c935,-4.25rem -4.75rem 0 0 #c92f2a,-1.5rem -3.5rem 0 -2px #fff6e2}
 }
-.m-js .mx-hero .mx-cta{animation:mx-in .6s var(--mx-ease) .48s both}
+.m-js .mx-hero .mx-cta{transform-origin:50% 100%;animation:mx-fly 2.2s linear 2.4s both,mx-tilt 7s ease-out 8.8s infinite}
+@media(prefers-reduced-motion:reduce){.m-js .mx-prices li:nth-child(3),.m-js .mx-hero .mx-cta{animation:none}.m-js .mx-prices li:last-child::before,.m-js .mx-prices li:last-child::after{animation:none;opacity:0}}
 
 /* Envelopes: each lifts and its note slides straight up out of it. */
 .mx-envelopes{grid-area:env;display:flex;gap:clamp(0.5rem,1.4vw,1.25rem);margin:0;padding:clamp(9rem,13vw,13rem) var(--site-gutter) 0;list-style:none}
@@ -109,7 +115,7 @@ body:has(.mx-page) .site-nav{background:#fefceb}
 /* Two equal halves around the box, so the longer word "xưa" cannot drift into it. */
 .is-staged .mx-display>span:last-child{display:grid;grid-template-columns:1fr 1fr;column-gap:min(calc(var(--w) * 1.7),calc(100% - 4.4em))}.is-staged .mx-display>span:last-child>span:first-child{justify-self:end}.is-staged .mx-display>span:last-child>span:last-child{justify-self:start}
 /* The second set: longer words, so a size down and a tighter floor for the gap. */
-.is-staged .mx-display--combo{color:#1c9664;font-size:clamp(2.5rem,7.5vw,9rem)!important}.is-staged .mx-display--combo>span:last-child{column-gap:min(calc(var(--w) * 1.7),calc(100% - 6.8em))}
+.is-staged .mx-display--combo{color:#1c9664;font-size:clamp(2.25rem,5.8vw,7.5rem)!important}.is-staged .mx-display--combo>span:last-child{column-gap:min(calc(var(--w) * 1.7),calc(100% - 9.6em))}
 .is-staged .mx-display>span:first-child{bottom:calc(50% + var(--w) * .38)}
 .is-staged .mx-display>span:last-child{top:50%;translate:0 -50%}
 .is-staged .mx-copy--a .mx-copy-foot{grid-row:2}
@@ -125,14 +131,15 @@ body:has(.mx-page) .site-nav{background:#fefceb}
 .mx-tray{position:absolute;transform-style:preserve-3d;will-change:transform}
 .mx-face{--fw:var(--w);--fh:var(--w);position:absolute;left:calc(var(--fw) / -2);top:calc(var(--fh) / -2);width:var(--fw);height:var(--fh);background:center/cover no-repeat;backface-visibility:visible}
 /* Sleeve: red top, bottom, front and back at the box's outer size; both ends stay open. */
-.mx-f-top{transform:rotateX(90deg) translateZ(calc(var(--h) / 2))}
-.mx-f-bottom{transform:rotateX(-90deg) translateZ(calc(var(--h) / 2))}
+/* Each sleeve face bleeds 1px past its edge so the anti-aliased seams between faces show red, not the page behind. */
+.mx-f-top{transform:rotateX(90deg) translateZ(calc(var(--h) / 2));box-shadow:0 0 0 1px #d83d3c}
+.mx-f-bottom{transform:rotateX(-90deg) translateZ(calc(var(--h) / 2));box-shadow:0 0 0 1px #d33630}
 .mx-f-side{--fh:var(--h);background:var(--mx-red)}
-.mx-f-side.mx-f-front{transform:translateZ(calc(var(--w) / 2));background:url(assets/merch/box3d-side-front.webp) center/auto 100% no-repeat,#d33630}
-.mx-f-side.mx-f-back{transform:rotateY(180deg) translateZ(calc(var(--w) / 2));background:url(assets/merch/box3d-side-back.webp) center/auto 100% no-repeat,#d33630;box-shadow:inset 0 0 0 100vmax rgba(0,0,0,.12)}
+.mx-f-side.mx-f-front{transform:translateZ(calc(var(--w) / 2));background:url(assets/merch/box3d-side-front.webp) center/auto 100% no-repeat,#d33630;box-shadow:inset 0 0 0 100vmax rgba(60,0,0,.14),0 0 0 1px #b93029}
+.mx-f-side.mx-f-back{transform:rotateY(180deg) translateZ(calc(var(--w) / 2));background:url(assets/merch/box3d-side-back.webp) center/auto 100% no-repeat,#d33630;box-shadow:inset 0 0 0 100vmax rgba(0,0,0,.12),0 0 0 1px #ba302a}
 /* Tray: a green box a hair smaller than the sleeve, so it slides out without touching it. */
 .mx-f-tray-bottom{--fw:calc(var(--w) - 0.25rem);--fh:calc(var(--w) - 0.25rem);transform:rotateX(-90deg) translateZ(calc(var(--h) / 2 - 0.125rem));background:var(--mx-green-dark)}
-.mx-f-floor{--fw:calc(var(--w) - 0.25rem);--fh:calc(var(--w) - 0.25rem);transform:rotateX(90deg) translateZ(calc(var(--h) / -2 + 0.25rem))}
+.mx-f-floor{--fw:calc(var(--w) - 0.25rem);--fh:calc(var(--w) - 0.25rem);transform:rotateX(90deg) translateZ(calc(var(--h) / -2 + 0.25rem));box-shadow:inset 0 0 0 100vmax rgba(0,20,12,.2)}
 .mx-f-wall{--fh:calc(var(--h) - 0.25rem);--fw:calc(var(--w) - 0.25rem);background:#1d9966}
 .mx-f-wall.mx-f-front{transform:translateZ(calc(var(--w) / 2 - 0.125rem))}
 .mx-f-wall.mx-f-back{transform:rotateY(180deg) translateZ(calc(var(--w) / 2 - 0.125rem))}
@@ -158,7 +165,7 @@ body:has(.mx-page) .site-nav{background:#fefceb}
 .is-staged.is-live .mx-bag.is-held{cursor:grabbing}
 @keyframes mx-glow{0%,100%{filter:drop-shadow(0 0.75rem 1rem rgba(90,12,10,.3)) drop-shadow(0 0 0.25rem rgba(255,214,90,.45))}50%{filter:drop-shadow(0 0 0.375rem #ffe27a) drop-shadow(0 0 1.5rem rgba(255,214,90,.9))}}
 .is-staged .mx-spill{display:block;position:absolute;inset:0;z-index:3;pointer-events:none}
-.mx-spill img{--d:clamp(2.25rem,3.4vw,3.25rem);position:absolute;left:0;top:0;width:var(--d);height:var(--d);border-radius:16%;opacity:0;will-change:transform}
+.mx-spill img{--d:clamp(2.25rem,3.4vw,3.25rem);position:absolute;left:0;top:0;width:var(--d);height:var(--d);border-radius:16%;opacity:0;will-change:transform;transition:opacity .35s ease-out}
 
 /* Sideways chapters (scents, shoot, collection). A plain horizontal scroller by default; motion/merch.mjs pins each one (.is-pinned) and the page scroll slides it. */
 .mx-h{--fh:min(clamp(16rem,calc(100svh - var(--mx-nav) - 10rem),40rem),115vw);padding-top:var(--mx-gap);background:var(--poet-white)}
@@ -192,15 +199,18 @@ body:has(.mx-page) .site-nav{background:#fefceb}
 /* The five envelope phrases: one per line, large, in the envelope's own colour, the envelope tipped beside it. */
 .mx-slogans{padding:var(--mx-gap) var(--site-gutter)}
 .mx-story-intro h2 em,.mx-slogans-intro h2 em{font-style:normal;color:var(--mx-red)}
-.mx-slogans-intro{max-width:34rem;margin-bottom:clamp(2rem,5vw,4rem)}.mx-slogans-intro p{margin-top:1.5rem!important}
+.mx-slogans-intro{max-width:34rem;margin-bottom:clamp(4.5rem,9vw,8rem)}.mx-slogans-intro p{margin-top:1.5rem!important}
 .mx-slogans ul{display:grid;gap:clamp(1rem,2.4vw,2rem);margin:0;padding:0;list-style:none}
 .mx-slogan{container-type:inline-size;display:flex;align-items:center;gap:clamp(1rem,2.4vw,2.5rem)}
 .mx-slogan:nth-child(even){flex-direction:row-reverse;text-align:right}
-.mx-slogan img{flex:none;width:clamp(3rem,6vw,6rem);height:auto;rotate:-8deg;transition:rotate .5s var(--mx-lift),translate .5s var(--mx-lift)}
-.mx-slogan:nth-child(even) img{rotate:8deg}
-.mx-slogan:hover img{rotate:0deg;translate:0 -0.5rem}
-.mx-slogan p{font-size:min(7.8cqi,9rem)!important;font-weight:var(--font-weight-bold);line-height:1.15!important;letter-spacing:-.045em;text-transform:uppercase;white-space:nowrap}
-.mx-slogan p{color:var(--c)}
+.mx-slogan-env{position:relative;flex:none;width:clamp(3rem,6vw,6rem);rotate:-8deg;transition:rotate .5s var(--mx-lift),translate .5s var(--mx-lift)}.mx-slogan-env img{display:block;width:100%;height:auto}.mx-slogan-env .mx-env-art{position:relative;z-index:1}.mx-slogan-env .mx-env-note{position:absolute;z-index:0;left:15%;top:20%;width:70%}.mx-slogan:hover .mx-env-note{translate:0 -92%}
+.mx-slogan:nth-child(even) .mx-slogan-env{rotate:8deg}
+.mx-slogan:hover .mx-slogan-env{rotate:0deg;translate:0 -0.5rem}
+.mx-slogan-copy{min-width:0}
+.mx-slogan .mx-slogan-name{font-size:min(7.8cqi,9rem)!important;font-weight:var(--font-weight-bold);line-height:1.15!important;letter-spacing:-.045em;text-transform:uppercase;white-space:nowrap}
+.mx-slogan .mx-slogan-name{color:var(--c)}
+.mx-slogan .mx-slogan-wish{max-width:34rem;margin-top:.25rem!important;font-size:clamp(1rem,1.4vw,1.25rem)!important;line-height:1.5!important;text-wrap:pretty}
+.mx-slogan:nth-child(even) .mx-slogan-wish{margin-left:auto}
 .mx-slogan--red,.mx-kv--red{--c:#c42b2c;--k:#9e1f20}
 .mx-slogan--green,.mx-kv--green{--c:#2e9061;--k:#1f6e48}
 .mx-slogan--yellow,.mx-kv--yellow{--c:#f2d758;--k:#c9a227}
@@ -253,8 +263,8 @@ body:has(.mx-page) .site-nav{background:#fefceb}
 .mx-lightbox p{max-width:none!important;margin:0.75rem 0 0!important;text-align:center;color:var(--mx-cream);font-weight:var(--font-weight-bold)}
 .mx-lightbox-close{position:absolute;top:-1rem;right:-1rem;display:grid;place-items:center;width:2.75rem;height:2.75rem;border:0;border-radius:50%;background:var(--mx-cream);color:var(--mx-ink);font-size:1.5rem;line-height:1;cursor:pointer}
 .mx-lightbox-close:focus-visible{outline:0.1875rem solid var(--mx-yellow);outline-offset:0.1875rem}
-.mx-lightbox[open]{animation:mx-pop .3s var(--mx-lift)}
-@keyframes mx-pop{from{opacity:0;scale:.92}}
+.mx-lightbox[open]{animation:mx-zoom .3s var(--mx-lift)}
+@keyframes mx-zoom{from{opacity:0;scale:.92}}
 @media(prefers-reduced-motion:reduce){.mx-lightbox[open]{animation:none}}
 
 /* Close: the last line over a playground. With motion the pieces fall, and you can grab and throw them. */
@@ -292,18 +302,18 @@ body:has(.mx-page) .site-nav{background:#fefceb}
  .mx-hero::after{background:linear-gradient(180deg,var(--mx-scrim),transparent 18%,transparent calc(100vw * .5),var(--mx-deep) calc(100vw * .845))} /* taste-skill-ignore: fades the photo into the hero's dark ground */
  .mx-hero{grid-template-rows:0 auto 1fr;padding-top:calc(100vw * .7)}
  .mx-hero h1{grid-row:2}
- .mx-hero h1 img{width:clamp(8rem,36vw,18rem)}
+ .mx-hero h1 img{width:clamp(10rem,52vw,22rem)}
 }
 @media(max-width:56.25rem){
  .mx-stage-pin{grid-template-columns:1fr;grid-template-areas:"hero" "a" "photo" "b" "c" "env"}
  .mx-box-photo{margin:2rem var(--site-gutter) 0!important}
- .mx-hero-foot,.is-staged .mx-hero-foot{grid-template-columns:1fr;grid-template-areas:"copy" "prices" "date";gap:1rem}
+ .mx-hero-foot,.is-staged .mx-hero-foot{grid-template-columns:1fr;grid-template-areas:"copy" "prices";gap:1rem}
  .mx-stage{--w:min(60vw,32vh)}
  .is-staged .mx-display>span:first-child{bottom:calc(50% + var(--w) * .5)}
  .is-staged .mx-display>span:last-child{top:calc(50% + var(--w) * .5);translate:none;display:flex;gap:.25em}
  .is-staged .mx-display--combo>span:last-child{gap:.8em}
  .mx-ticket{--lw:min(20vw,5.5rem)}
- .mx-hero .mx-cta{justify-self:start}
+ .mx-prices span{white-space:nowrap}
  /* Pinned on a narrow screen: copy sits above, the box and envelopes below it. */
  .is-staged .mx-copy--b,.is-staged .mx-copy--c{top:clamp(1rem,3vh,2rem);right:var(--site-gutter);width:auto;translate:none}
  .is-staged .mx-inside span,.is-staged .mx-copy--a .mx-copy-text{display:none}
@@ -317,7 +327,7 @@ body:has(.mx-page) .site-nav{background:#fefceb}
  .mx-item-go{display:none}
  .mx-body{--d:clamp(4.5rem,21vw,6rem)}
  .mx-body--co,.mx-body--art{--d:clamp(3rem,13vw,3.75rem)}
- .mx-slogan img{width:clamp(2.5rem,11vw,3.5rem)}
+ .mx-slogan-env{width:clamp(2.5rem,11vw,3.5rem)}
  .mx-collection{--th:min(calc(100svh - var(--mx-nav) - 16rem),72vw)}
  .is-staged .mx-inside{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} /* phones: the product row needs that room; the list stays for screen readers and in the collection below */
  .mx-collection .mx-htrack{gap:2rem} /* the next tile's name never runs into this one's price */
@@ -329,3 +339,22 @@ body:has(.mx-page) .site-nav{background:#fefceb}
  .mx-shoot .mx-cover{height:min(60svh,96vw);margin:0 var(--site-gutter);align-self:center}
  .mx-shoot .mx-htrack{padding-left:var(--site-gutter);scroll-padding-inline:var(--site-gutter)}
 }
+@media(max-width:24rem){.mx-prices{gap:0.375rem}.mx-prices a{padding:0.625rem 0.75rem}.mx-prices li:last-child a{padding:0.75rem 1rem}}
+.mx-prices-wrap{grid-area:prices;position:relative}
+.mx-hero .mx-cta{position:absolute;left:0;right:0;bottom:calc(100% + 0.5rem);z-index:2;margin:0 auto;width:max-content;display:inline-flex;align-items:center;gap:0.625rem;padding:1rem 1.75rem;border:0;border-radius:62.4375rem;background:var(--mx-red);color:var(--mx-cream);font-size:clamp(1.0625rem,1.3vw,1.25rem);font-weight:var(--font-weight-bold);line-height:1.2;white-space:nowrap;text-decoration:none;box-shadow:0 0.75rem 1.5rem rgba(90,12,10,.35)}
+.mx-hero .mx-cta:hover,.mx-hero .mx-cta:focus-visible{background:var(--mx-cream);color:var(--mx-red)}
+@keyframes mx-fly{0%{opacity:0;translate:4rem 7rem;scale:.3;animation-timing-function:cubic-bezier(.33,.66,.66,1)}8%{opacity:1}36%{translate:0 -6rem;scale:1;animation-timing-function:cubic-bezier(.33,0,.66,.33)}56%{translate:0 0;scale:1.1 .86;animation-timing-function:cubic-bezier(.33,.66,.66,1)}68%{translate:0 -2.2rem;scale:1;animation-timing-function:cubic-bezier(.33,0,.66,.33)}79%{translate:0 0;scale:1.06 .92;animation-timing-function:cubic-bezier(.33,.66,.66,1)}86%{translate:0 -0.8rem;scale:1;animation-timing-function:cubic-bezier(.33,0,.66,.33)}92%{translate:0 0;scale:1.03 .96;animation-timing-function:cubic-bezier(.33,.66,.66,1)}96%{translate:0 -0.2rem;scale:1;animation-timing-function:cubic-bezier(.33,0,.66,.33)}100%{opacity:1;translate:0 0;scale:1}}
+@keyframes mx-tilt{0%,100%{rotate:0deg}3%{rotate:-7deg}7%{rotate:1.5deg}10%{rotate:0deg}}
+@media(max-width:56.25rem){.mx-hero-foot .mx-prices-wrap{margin-top:3.5rem}.mx-hero .mx-cta{padding:0.75rem 1.25rem;font-size:0.9375rem}}
+/* What the combo holds: a plain line without the stage; on the stage each name sits under its set as the box peeks open (motion/merch.mjs places them). */
+.mx-parts{margin-top:0.5rem;font-weight:var(--font-weight-bold)}
+.is-staged .mx-parts{position:absolute;inset:0;font-size:0;margin:0;pointer-events:none}
+.is-staged .mx-parts span{position:absolute;left:0;top:0;translate:-50% 0;opacity:0;font-size:clamp(0.9375rem,1.25vw,1.25rem);line-height:1.2;white-space:nowrap;color:var(--mx-ink);pointer-events:none}
+/* The combo peek (motion/merch.mjs): the combo's red lời ngỏ card and the lô tô guide booklet, and the tray floor gone empty once the lô tô set is out. */
+.mx-peek{display:none}
+.is-staged .mx-peek{display:block;position:absolute;left:calc(var(--pw) / -2);top:calc(var(--pw) * var(--pr) / -2);width:var(--pw);opacity:0;pointer-events:none;will-change:transform,opacity}
+.mx-peek img{display:block;width:100%;height:auto}
+.mx-peek-card{--pw:clamp(5.5rem,min(13vw,24vh),12rem);--pr:.61}.mx-peek-card img{box-shadow:0 0.625rem 1.25rem rgba(90,12,10,.3)}.mx-peek-card .mx-peek-back{position:absolute;inset:0;visibility:hidden}.mx-peek-card.is-flipped .mx-peek-back{visibility:visible} /* two sides: red front, lời ngỏ text back */
+.mx-peek-book{--pw:clamp(7rem,min(17vw,32vh),16rem);--pr:.75;filter:drop-shadow(0 0.625rem 1rem rgba(90,12,10,.22))}
+.mx-f-floor::after{content:"";position:absolute;inset:0;background:url(assets/merch/box3d-tray-empty.webp) center/cover no-repeat;opacity:0;transition:opacity .2s;box-shadow:inset 0 0 0 100vmax rgba(0,20,12,.2)}
+.is-emptied .mx-f-floor::after{opacity:1}

@@ -29,8 +29,6 @@ export const merch = {
   // Heads the envelope slogans; wording from the concept doc's "01. SET HỘI".
   slogansTitle: '5 lì xì, 5 lời chúc',
   slogansIntro: 'Mỗi bao lì xì là một trò chơi tuổi thơ, gửi một lời chúc đầu năm. Lì xì không chỉ là món quà trao may mắn, mà còn là lời nhắn để người nhận bước vào năm mới vui vẻ, cởi mở và tự tin hơn.',
-  // The box's own cover line (MOCKUP/SET LÔ TÔ MÙI XUÂN/hộp all.png), set large while the 3D box spins.
-  boxLine: 'Gọi Tết xưa về',
   loTo: {
     name: 'Bộ Lô Tô Mùi Xuân',
     price: '149k',
@@ -48,22 +46,25 @@ export const merch = {
       ['5 tờ note', 'Mỗi bao kèm một tờ, cùng hình với bao.']
     ],
     // The phrase printed on each envelope (Ig posters); the slogan band below the scent strip sets them large.
+    // wish: each envelope's "Thông điệp" from the concept doc's "01. SET HỘI", shown under its phrase.
     envelopes: [
-      {name: 'Xúc xắc xúc xẻ', color: 'red'},
-      {name: 'Cà kê dê ngỗng', color: 'green'},
-      {name: 'Oh i want', color: 'yellow'},
-      {name: 'Dung dăng dung dẻ', color: 'pink'},
-      {name: 'Bịt mắt bắt Yeah', color: 'blue'}
+      {name: 'Xúc xắc xúc xẻ', color: 'red', wish: 'Chúc bạn luôn “rủng rỉnh” trong việc xin lộc đầu năm.'},
+      {name: 'Cà kê dê ngỗng', color: 'green', wish: 'Tết đến, bỏ lại những giờ làm việc bận rộn và tất bật, chúc bạn sẽ có những khoảng thời gian quý giá để trò chuyện, tán gẫu, hỏi han gia đình và những người thân yêu.'},
+      {name: 'Oh i want', color: 'yellow', wish: 'Chơi chữ từ “ô ăn quan”: chúc bạn luôn đạt được những điều mình muốn.'},
+      {name: 'Dung dăng dung dẻ', color: 'pink', wish: 'Chúc bạn luôn bước đi thong thả, tự tin, vững vàng trên con đường riêng của mình.'},
+      {name: 'Bịt mắt bắt Yeah', color: 'blue', wish: 'Vì tương lai là những ẩn số, nên mình cứ chọn bắt lấy niềm vui.'}
     ]
   },
   // The whole set opens the stage: name and price from the Ig/4 poster, the line from the concept doc's
   // "03. COMBO" (set names as on the page), the saving from the collection note.
-  combo: {words: ['Combo', 'Lô Tô', 'Lì Xì'], name: 'Combo Lô Tô + Lì Xì', price: '179k', note: 'Nếu Set Hội là lời mời cùng nhau vui chơi, Set Mùi Xuân là lời mời dừng lại để cảm nhận, thì Hội Chợ Mùi Xuân là nơi cả hai gặp nhau.'},
+  // The combo is named after the collection (concept doc "03. COMBO HỘI CHỢ MÙI XUÂN"); "Gọi Tết xưa về" is the lô tô box's
+  // own line (the box also sells alone), so it is not the combo's headline. parts: what the box shows when it peeks open.
+  combo: {words: ['Combo', 'Hội Chợ', 'Mùi Xuân'], name: 'Combo Hội Chợ Mùi Xuân', parts: ['Set Lì Xì Hội', 'Bộ Lô Tô Mùi Xuân'], price: '179k', note: 'Nếu Set Hội là lời mời cùng nhau vui chơi, Set Mùi Xuân là lời mời dừng lại để cảm nhận, thì Hội Chợ Mùi Xuân là nơi cả hai gặp nhau.'},
   collection: {
     title: 'Bộ sưu tập',
     // Product mockups only, shown as they are in MOCKUP/, from the whole combo down to the details. [image, name, price or note, alt]
     items: [
-      ['combo-lineup', 'Combo Lô Tô + Lì Xì', '179k', 'Trọn bộ combo: hộp lô tô, túi vải, vé dò số và năm bao lì xì.'],
+      ['combo-lineup', 'Combo Hội Chợ Mùi Xuân', '179k', 'Trọn bộ combo: hộp lô tô, túi vải, vé dò số và năm bao lì xì.'],
       ['box-front', 'Bộ Lô Tô Mùi Xuân', '149k', 'Hộp lô tô đỏ “Gọi Tết xưa về” cạnh hộp mở có túi vải và sổ nhỏ.'],
       ['lixi-five-flat', 'Set Lì Xì Hội', '39k', 'Năm bao lì xì Hội: đỏ, vàng, xanh lá, hồng và xanh dương.'],
       ['lixi-with-note', 'Bao lì xì và tờ note', 'Trong set lì xì', 'Bao lì xì Xúc xắc xúc xẻ, mặt sau có thơ chúc Tết, cạnh tờ note Xuân Đinh Mùi 2027.'],

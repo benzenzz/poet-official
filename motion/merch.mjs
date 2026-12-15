@@ -71,11 +71,12 @@ function smoothWheel(){
 
 // ---- Stage ---------------------------------------------------------------------------------
 // Box poses along the scroll: p, x and y as fractions of the frame, scale, rotations in degrees.
-// From the first pose the box turns two half turns (ry -30 → 150 → 330), one per set of words. It then opens to the
-// right of the lì xì and lô tô copy and stays shut until the envelopes have left.
+// From the first pose the box turns two half turns (ry -30 → 150 → 330) while the combo shows what it holds, stops once
+// that set is out and holds still with it, then turns to face front (360) as it moves right of the lì xì and lô tô copy.
+// It stays shut until the envelopes have left.
 const POSES={
-  wide:[[0,0,1,.8,-72,-30,-14],[.08,0,.06,1,-34,40,-6],[.175,0,.03,1.01,-26,150,-1],[.25,0,0,1.02,-18,330,4],[.27,0,0,1.02,-18,330,4],[.32,.18,.2,.55,-50,360,0],[1,.18,.2,.55,-50,360,0]],
-  narrow:[[0,0,1.1,.8,-72,-30,-14],[.08,0,-.01,.9,-34,40,-6],[.175,0,-.015,.9,-26,150,-1],[.25,0,-.02,.9,-18,330,4],[.27,0,-.02,.9,-18,330,4],[.32,0,.24,.55,-50,360,0],[1,0,.24,.55,-50,360,0]]
+  wide:[[0,0,1,.8,-72,-30,-14],[.08,0,.06,1,-34,40,-6],[.175,0,.03,1.01,-26,150,-1],[.24,0,0,.86,-18,330,4],[.34,0,0,.86,-18,330,4],[.375,.18,.2,.55,-50,360,0],[1,.18,.2,.55,-50,360,0]],
+  narrow:[[0,0,1.1,.8,-72,-30,-14],[.08,0,-.01,.9,-34,40,-6],[.175,0,-.015,.9,-26,150,-1],[.24,0,-.02,.9,-18,330,4],[.34,0,-.02,.9,-18,330,4],[.375,0,.24,.55,-50,360,0],[1,0,.24,.55,-50,360,0]]
 };
 // Where the bag lands beside the open box, as fractions of the frame from the box's centre. The tickets line up above it.
 const BAG={wide:[.2,.27],narrow:[.14,.41]};
@@ -93,12 +94,14 @@ function stage(page){
   const copies=['a','b','c'].map(k=>el.querySelector(`[data-layer="${k}"]`));
   const envs=[...el.querySelectorAll('.mx-env')],words=[...el.querySelectorAll('.mx-display')];
   const brief=[...copies[0].querySelectorAll('.mx-copy-foot,.mx-price')];
+  const [comboWord,sideWords]=words[0].children,parts=[...copies[0].querySelectorAll('.mx-parts span')];
+  const card=el.querySelector('.mx-peek-card'),book=el.querySelector('.mx-peek-book');
   const loot=[...el.querySelectorAll('.mx-loot-item')].map(n=>({n,ox:0,oy:0}));
   const bag=loot[loot.length-1],spill=spiller(el.querySelector('[data-spill]'));
   const LEN=10; // the stage plays over ten screens of scroll
-  let dist=1,W=0,H=0,HH=0,bw=0,ew=0,tw=0,narrow=false,p=0,orig=[0,0],cx=0,ticketY=0,bs=1,live=false,looping=false,ptr=null;
+  let dist=1,W=0,H=0,HH=0,bw=0,ew=0,tw=0,narrow=false,p=0,orig=[0,0],cx=0,ticketY=0,bs=1,live=false,looping=false,ptr=null,peek=null,burst=false;
   // Prices in the hero jump to the moment their product is on stage.
-  const at={'#combo':.22,'#li-xi':.53,'#lo-to':.9};
+  const at={'#combo':.27,'#li-xi':.53,'#lo-to':.9};
   const navOf=()=>parseFloat(getComputedStyle(page).getPropertyValue('--mx-nav'))||0;
   const topAt=q=>el.getBoundingClientRect().top+scrollY-navOf()+dist*q;
   page.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');const q=a&&at[a.getAttribute('href')];
@@ -115,6 +118,13 @@ function stage(page){
     const z=bw*.3,[ox,oy]=orig,th=tw*1.33;
     loot.forEach((it,i)=>{
       let bxF,byF,x,y,r,sc,o;
+      if(peek){ // the combo peek: the lô tô set fans out of the tray, then goes back in
+        const k=i-2,t=peek.pop(i),[gx,gy]=peek.loot;
+        x=lerp(ox,gx+k*tw*peek.s*.62,t);y=lerp(oy,gy+k*k*tw*.03,t);r=k*7*t;sc=lerp(.3,peek.s,Math.min(t,1));o=peek.show(i);
+        it.n.style.opacity=o.toFixed(3);
+        it.n.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) rotate(${r.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+        return;
+      }
       if(it===bag){
         const [lx,ly]=narrow?BAG.narrow:BAG.wide,k=back(seg(p,.7,.765));
         bxF=cx+lx*W;byF=ly*H;x=lerp(ox,bxF,k);y=lerp(oy,byF,k);r=0;sc=lerp(.25,1,Math.min(k,1.06));o=seg(p,.7,.72);
@@ -167,24 +177,73 @@ function stage(page){
     render(navH){
       p=clamp((navH-el.getBoundingClientRect().top)/dist);
       hero.style.transform=`translate3d(0,${(-(narrow?seg(p,0,.1):out3(seg(p,0,.1)))*HH).toFixed(1)}px,0)`; // phones: moves with the finger, so the prices are readable on the way out
-      fade(copies[0],.07,.11,.26,.29); // the combo, around the turning box:
-      fade(words[0],-1,-.5,.16,.18);  // its cover line for the first half turn,
-      for(const n of [words[1],...brief])fade(n,.175,.2,2,3); // then what is in the combo, its brief and price, for the second
+      fade(copies[0],.07,.11,.34,.36); // the combo, around the turning box:
+      for(const n of [words[0],...brief])fade(n,-1,-.5,2,3); // its name, brief and price
+      // On its second half turn the combo shows what it holds, each set under its name: the five envelopes and the
+      // combo's red lời ngỏ card (turning to its text side) fly in from the left (they are not in the box), then the box opens and the lô tô set
+      // (tickets, bag, guide booklet) pops out of the tray; the tray floor goes empty. The box stops turning and holds
+      // with the set for a stretch of scroll; then the lô tô set goes back in, the lì xì leave, the box closes, and only
+      // then does it move on to the lì xì chapter.
+      const inn=(a,b)=>seg(p,a,b),envIn=i=>out3(inn(.183+i*.004,.203+i*.004)),envOut=inOut(inn(.31,.328));
+      const lotT=i=>back(inn(.21+i*.004,.232+i*.004))*(1-inOut(inn(.31,.324))),lotO=i=>inn(.21+i*.004,.216+i*.004)*(1-inn(.318,.326));
+      const open=inOut(inn(.203,.218))*(1-inOut(inn(.322,.336)));
+      sideWords.style.opacity=(1-inn(.183,.195)*(1-inn(.338,.348))).toFixed(3);
+      comboWord.style.opacity=narrow?(1-inn(.183,.195)*(1-inn(.338,.348))).toFixed(3):'';
+      el.classList.toggle('is-emptied',(p>.224&&p<.316)||p>.72); // the lô tô set is out of the tray
       fade(copies[2],.4,.46,.56,.6);   // lì xì, while the envelopes rise; the box stays shut
       fade(copies[1],.64,.68,2,3);     // the lô tô set, its price and what is inside, as the box opens
       const [,x,y,s,rx,ry,rz]=pose(narrow?POSES.narrow:POSES.wide,p);
       // The tray slides out along the box's own x; the box shifts back by half so the pair stays centred.
-      const slide=out3(seg(p,.63,.7))*bw*.82,tx=slide*s;
-      const bx=x*W-tx/2,by=y*H;
+      const slide=Math.max(out3(seg(p,.63,.7))*bw*.82,open*bw*.32),tx=slide*s;
+      const bx=x*W-tx/2*Math.cos(ry*Math.PI/180),by=y*H; // the tray points the way the box faces: turned round, it slides out left
       // scale3d, not scale: a 2D scale leaves depth full size and stretches the box front to back.
-      box.style.transform=`translate3d(${bx.toFixed(1)}px,${by.toFixed(1)}px,0) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg) scale3d(${s.toFixed(3)},${s.toFixed(3)},${s.toFixed(3)})`;
+      box.style.transform=`translate3d(${(bx+(narrow?0:x*W*.08)).toFixed(1)}px,${by.toFixed(1)}px,0) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg) scale3d(${s.toFixed(3)},${s.toFixed(3)},${s.toFixed(3)})`;
       tray.style.transform=`translate3d(${slide.toFixed(1)}px,0,0)`;
       // Envelopes: not part of the box. They rise in turn from behind it, fan into a row just above it and lift
       // away before it opens, leaving the lô tô set on its own.
-      const ox=bx+tx,eh=ew*2.28,sc=narrow?.8:.78,gap=ew*.12,rowX=narrow?0:ox-tx/2,rowY=narrow?-H*.12:by-bw*s*.3-eh*sc*.5-H*.06;
+      const ox=bx+tx*Math.cos(ry*Math.PI/180),eh=ew*2.28,sc=narrow?.8:.78,gap=ew*.12,rowX=narrow?0:ox-tx/2,rowY=narrow?-H*.12:by-bw*s*.3-eh*sc*.5-H*.06;
       orig=[ox,by];cx=x*W;bs=s;ticketY=narrow?0:by-bw*s*.3-tw*1.33*.5-H*.06;
       const spread=inOut(seg(p,.45,.53)),gone=inOut(seg(p,.56,.63));
+      if(p>.18&&p<.35){
+        // Wide: lì xì left of the box, lô tô right, clear of the open box as it turns (box plus slid-out tray reach about
+        // .88 of its width from the centre; the box is a little smaller here); items shrink when the frame is too narrow for that. Narrow: lì xì above, lô tô below.
+        const reach=bw*s*.88+16,ps=narrow?.72:Math.min(.7,(W/2-24-reach)/Math.max(3.4*ew,4.2*tw)); // whole group widths: fan plus card, fan plus bag
+        const th=tw*1.33,cw=card.offsetWidth*ps,kw=book.offsetWidth*ps,up=bw*s*.5+eh*ps*.5,down=bw*s*.5+th*ps*.5;
+        const mid=x*W; // the pair's centre: the box shifts back by half the tray's slide
+        const env=narrow?[mid,by-up]:[mid-reach-ew*ps*1.75,by],lot=narrow?[mid,by+down]:[mid+reach+tw*ps*1.8,by];
+        const away=-W*.6; // the lì xì enter and leave on the left
+        peek={s:ps,env,loot:lot,pop:i=>lotT(i+1),show:i=>lotO(i+1)};
+        // the combo's red card in front of the envelope fan, the guide booklet in front of the tickets
+        const cx0=env[0]-ew*ps*.75,cy0=env[1]+eh*ps*.36,kx0=lot[0]+tw*ps*.25,ky0=lot[1]+th*ps*.4;
+        const ci=envIn(5),ct=ci*(1-envOut),turn=inOut(inn(.222,.24))*Math.PI; // a flip read as a squash: the text side shows past halfway
+        card.classList.toggle('is-flipped',turn>Math.PI/2);
+        card.style.opacity=(Math.min(1,ci*3)*(1-envOut)).toFixed(3);
+        card.style.transform=`translate3d(${(cx0+away*(1-ci)+away*envOut).toFixed(1)}px,${cy0.toFixed(1)}px,${(bw*.55).toFixed(1)}px) rotate(${(-8*ct-20*(1-ct)).toFixed(2)}deg) scale(${(ps*Math.max(.02,Math.abs(Math.cos(turn)))).toFixed(3)},${ps})`;
+        const bt=lotT(0);
+        book.style.opacity=lotO(0).toFixed(3);
+        book.style.transform=`translate3d(${lerp(ox,kx0,bt).toFixed(1)}px,${lerp(by,ky0,bt).toFixed(1)}px,${(bw*.35).toFixed(1)}px) rotate(${(5*bt).toFixed(2)}deg) scale(${lerp(.3,ps,Math.min(bt,1)).toFixed(3)})`;
+        const envBottom=Math.max(env[1]+eh*ps*.5,cy0+cw*.61*.5),lotBottom=Math.max(lot[1]+th*ps*.5,ky0+kw*.82*.5);
+        const labelY=narrow?[env[1]-eh*ps*.5-36,lotBottom+14]:[Math.max(envBottom,lotBottom)+14,Math.max(envBottom,lotBottom)+14];
+        const show=[inn(.195,.205)*(1-inn(.31,.318)),inn(.222,.232)*(1-inn(.31,.318))];
+        parts.forEach((n,j)=>{const g=j?lot:env;n.style.opacity=show[j].toFixed(3);
+          n.style.transform=`translate3d(${(W/2+g[0]).toFixed(1)}px,${(H/2+labelY[j]).toFixed(1)}px,0)`;});
+        peek.envX=i=>away*(1-envIn(i))+away*envOut;
+      }else{peek=null;for(const n of [...parts,card,book])n.style.opacity=0;}
+      // The lô tô chapter: the combo's lời ngỏ card and the how-to-play booklet lie in front of the tickets. They are
+      // the same two elements the combo peek uses, so the peek sets them to 0 outside its own window.
+      if(!peek){
+        // The guide sits behind the four tickets (they are at z bw*.3), its top half showing above them.
+        const lo=inn(.7,.74)*(1-inn(.92,.96)),lift=(1-out3(inn(.7,.74)))*bw*.3;
+        const bookY=ticketY-tw*.66-book.offsetHeight*.08;
+        book.style.opacity=lo.toFixed(3);
+        book.style.transform=`translate3d(${cx.toFixed(1)}px,${(bookY+lift).toFixed(1)}px,${(bw*.1).toFixed(1)}px) rotate(-2deg)`;
+      }
       envs.forEach((n,i)=>{
+        if(peek){const k=i-2,t=envIn(i)*(1-envOut),[gx,gy]=peek.env;
+          const px=gx+k*ew*peek.s*.6+peek.envX(i),py=gy+k*k*ew*.04;
+          n.style.opacity=(Math.min(1,envIn(i)*3)*(1-envOut)).toFixed(3);
+          n.style.transform=`translate3d(${px.toFixed(1)}px,${py.toFixed(1)}px,${(bw*.5).toFixed(1)}px) rotate(${(k*7*t-20*(1-t)).toFixed(2)}deg) scale(${peek.s})`;
+          return;}
         const k=i-2,rise=out3(seg(p,.37+i*.02,.46+i*.02));
         const sx=ox+k*bw*s*.14,sy=by,rx2=ox+k*bw*s*.17,ry2=by-bw*s*.28-eh*.25;
         const px=lerp(lerp(sx,rx2,rise),rowX+k*(ew*sc+gap),spread),py=lerp(lerp(sy,ry2,rise),rowY,spread)-gone*H*(.7+Math.abs(k)*.06);
@@ -197,7 +256,17 @@ function stage(page){
       el.classList.toggle('is-bag-live',live); // bag glows only when drag actually works
       el.classList.toggle('is-gone',p>.6);   // the envelopes have left
       if(!live&&bag.held){bag.held=false;bag.n.classList.remove('is-held');}
-      if(p<.5)spill.clear();
+      // Counters are cleared when the stage scrolls back past the peek, and while the lì xì chapter is on screen.
+      if(p<.2||(p>.33&&p<.5)){spill.clear();burst=false;}
+      // The bag is the last thing out: once the hold has begun, a further scroll bursts it and the counters spill out.
+      // Only inside the hold: past .33 the set is going back in, and a burst there would never be cleared.
+      if(peek&&p>.27&&p<=.33&&!burst){
+        burst=true;const bx=W/2+peek.loot[0]+2*tw*peek.s*.62,by=H/2+peek.loot[1]+4*tw*.03;
+        // A small pop that hops back down beside the set; they fade out after a second so they never settle on the price.
+        for(let i=0;i<8;i++)spill.drop(bx+(Math.random()-.5)*tw*.6,by,(Math.random()-.5)*200,-300-Math.random()*90);
+        wake();
+        setTimeout(()=>{if(burst)spill.clear();},1000); // clear() fades them out (CSS transition), so they vanish beside the set
+      }
       drawLoot(performance.now());
       if(live||spill.busy())wake();
     }

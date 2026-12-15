@@ -45,7 +45,7 @@ const visit=value=>{try{return value?sessionStorage.setItem('merch-nudge',value)
 function initMerchNudge(){
   if(/\/(hoi-cho-mui-xuan|ung-ho|admin)\//.test(location.pathname)||visit()==='closed')return;
   const box=document.createElement('aside');box.className='merch-nudge';box.setAttribute('aria-label','Merch Hội Chợ Mùi Xuân');
-  box.innerHTML=`<a class="merch-nudge-link" href="${url('hoi-cho-mui-xuan/')}"><img src="${url('assets/merch/merch-nudge-sticker.webp')}" width="471" height="522" alt="Rinh Tết về nhà! Merch Hội Chợ Mùi Xuân" decoding="async"></a><button type="button" class="merch-nudge-close" aria-label="Đóng gợi ý merch">${arrowSvg('x')}</button>`;
+  box.innerHTML=`<a class="merch-nudge-link" href="${url('hoi-cho-mui-xuan/')}"><img src="${url('assets/merch/merch-nudge-sticker-yellow.webp')}" width="479" height="530" alt="Rinh Tết về nhà! Merch Hội Chợ Mùi Xuân" decoding="async"></a><button type="button" class="merch-nudge-close" aria-label="Đóng gợi ý merch">${arrowSvg('x')}</button>`;
   box.querySelector('button').addEventListener('click',()=>{visit('closed');box.remove();});
   const show=()=>{removeEventListener('scroll',onScroll);document.body.append(box);visit('shown');requestAnimationFrame(()=>requestAnimationFrame(()=>box.classList.add('is-in')));
     // Phones: slides away while reading down, back on scroll up, so it never sits on the text being read.
