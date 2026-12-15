@@ -22,6 +22,8 @@ export function initMascotDrag(hero){
     const p=project(u,v);
     return characters.every(other=>other===character||Math.hypot(p.x-project(other.u,other.v).x,p.y-project(other.u,other.v).y)>=92);
   }
+  const stack=()=>[...characters].sort((a,b)=>a.u+a.v-b.u-b.v).forEach(c=>c.el.parentNode.append(c.el));
+  stack(); // on load too, so a first drag never passes under the seesaw
   function place(character,u,v){
     const from={u:character.u,v:character.v},steps=Math.min(200,Math.max(1,Math.ceil(Math.hypot(u-from.u,v-from.v)/6)));
     for(let i=1;i<=steps;i++){
@@ -36,7 +38,7 @@ export function initMascotDrag(hero){
     // Figures are always drawn above the toys and ordered only among themselves, inside
     // whichever layer they already sit in. Reparent only after the gesture: moving a
     // captured SVG node would release pointer capture and interrupt the drag.
-    if(!active){const layer=character.el.parentNode;[...characters].sort((a,b)=>a.u+a.v-b.u-b.v).forEach(c=>layer.append(c.el));}
+    if(!active)stack();
   }
   function pause(character,value){
     const tweens=window.POETWorld?.ambientTimelines||[];

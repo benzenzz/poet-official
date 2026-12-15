@@ -437,7 +437,7 @@ export const individualWays = {
     note: 'Từ 10.000 đ'
   },
   soon: [
-    {id:'collection', icon:'shopping-bag', tone:'blue', status:'Đang pre-order', title:'Merch Collection: Hội Chợ Mùi Xuân', text:'Lì xì 39k, lô tô 149k, combo 179k. Sản phẩm gây quỹ của POET.', cta:'Xem bộ sưu tập', href:'hoi-cho-mui-xuan/', image:'merch/combo-lineup-square', imageW:1200, imageH:1200, imageAlt:'Hộp Lô Tô Mùi Xuân đặt trên hàng năm bao lì xì Hội Chợ Mùi Xuân.'}
+    {id:'collection', icon:'shopping-bag', tone:'blue', status:'Đang pre-order', title:'Merch Collection: Hội Chợ Mùi Xuân', text:'Lì xì 39k, lô tô 149k, combo 179k. Sản phẩm gây quỹ của POET.', cta:'Xem bộ sưu tập', href:'hoi-cho-mui-xuan/', image:'merch/combo-lineup-cutout', imageW:1200, imageH:1200, imageAlt:'Hộp Lô Tô Mùi Xuân đặt trên hàng năm bao lì xì Hội Chợ Mùi Xuân.'}
   ]
 };
 // Partner page, message wall (UI-009)

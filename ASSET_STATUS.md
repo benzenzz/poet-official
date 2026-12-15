@@ -8,6 +8,7 @@ Source: `Merch Collection materials/` (kept untouched). Copies are resized WebP.
 |---|---|---|
 | box-front, box-open-closed, lixi-five-flat, lixi-with-note, lixi-five-open, bag-and-numbers, lo-to-tickets, guide-booklets, combo-lineup | `MOCKUP/…` (HỘP LÔ TÔ_FRONT, hộp all, 5 BAO LÌ XÌ, BAO LÌ XÌ VÀ NOTE, SET 5 BAO LÌ XÌ, TÚI VẢI & CỤC SỐ, VÉ LÔ TÔ, MOCK 8, DÀN SET COMBO) | Product mockup |
 | {combo-lineup,box-front,lixi-five-flat,lo-to-tickets,bag-and-numbers,guide-booklets,lixi-with-note}-square | the mockups above made square at 1200×1200 for the collection strip: each photo’s own edge row stretched into the padding (no recolouring); combo-lineup keeps only its box (top) and envelope row (bottom), the middle bag/ticket band dropped | Product mockup, collection |
+| combo-lineup-cutout | `combo-lineup-square` with the white background made transparent: the box and five envelopes are masked by shape, no recolouring | Product mockup (cut-out), merch cards on Home, Dự án, Đồng hành and Tình nguyện viên |
 | lixi-env-{red,green,yellow,pink,blue} | `MOCKUP/SET LÌ XÌ HỘI/SET 5 BAO LÌ XÌ.png`, one front each with its flap, paper flood-filled to transparent, then the grey paper edge and shadow trimmed | Product mockup (cut-out) |
 | lixi-note | `MOCKUP/SET LÌ XÌ HỘI/BAO LÌ XÌ VÀ NOTE.png`, the note card cropped | Product mockup |
 | lixi-note-tall | `lixi-note` rotated 90° clockwise for the envelope hover (note slides straight up) | Product mockup |
