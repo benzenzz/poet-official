@@ -8,7 +8,7 @@ export const merch = {
   leadIntro: 'Trước khi vào Hội, hãy hít một hơi thật sâu.',
   lead: 'Tết đôi khi bắt đầu từ một mùi hương.',
   sub: 'Bộ sưu tập gây quỹ của POET: Set Lì Xì Hội và Bộ Lô Tô Mùi Xuân.',
-  preorder: 'Pre-order từ 29.11.2026',
+  preorder: 'Chính thức mở bán từ 18.12.2026',
   // POET's pre-order post on Facebook: every product tile and envelope opens it.
   preorderUrl: 'https://www.facebook.com/share/p/1JU8yZHN1T/',
   prices: [['Set lì xì', '39k', 'li-xi'], ['Bộ lô tô', '149k', 'lo-to'], ['Combo', '179k', 'combo']],
@@ -77,7 +77,7 @@ export const merch = {
   // The campaign shoot in the Ig/ folder's order: posters 2–4, the two frames of 6, then IMG_6829 and IMG_6852. [image, alt]
   shootLabel: 'Ảnh chụp chiến dịch',
   // Ig/1, the campaign cover: stays put while the rest of the shoot slides in beside it.
-  shootCover: ['poster-cover', 'Poster Hội Chợ Mùi Xuân: sáu bạn trẻ trước cửa nhà cầm vé lô tô, bao lì xì và đầu lân quanh hai két nước vàng, chữ “Pre-Order 29.11.2026”.'],
+  shootCover: ['poster-cover', 'Poster Hội Chợ Mùi Xuân: sáu bạn trẻ trước cửa nhà cầm vé lô tô, bao lì xì và đầu lân quanh hai két nước vàng, chữ “Mở bán 18.12.2026”.'],
   shoot: [
     ['poster-li-xi-hoi', 'Poster Set Lì Xì Hội 39k: nhiều bàn tay cầm năm bao lì xì quanh hai két nước vàng, chữ “Hội” ở giữa.'],
     ['poster-lo-to', 'Poster Bộ Lô Tô 149k: hộp “Gọi Tết xưa về” mở trên két nước, mọi người đặt cục số lên vé dò.'],

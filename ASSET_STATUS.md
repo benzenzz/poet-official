@@ -25,7 +25,7 @@ Source: `Merch Collection materials/` (kept untouched). Copies are resized WebP.
 | ve-lo-to-{blue,pink,green,yellow} | `MOCKUP/SET COMBO/VÉ LÔ TÔ.png`, each ticket cropped inside its edge, 420×558 | Product art, stage: tickets bursting from the box |
 | ve-lo-to-{color}-print | `ve-lo-to-*` with the paper and tile inks repainted to the print values of `BO GÓC_CỜ LÔ TÔ.pdf` (the mockup photo dims them); no exposure or grade change | Product art, stage: supersedes `ve-lo-to-*` on the page |
 | lo-to-bag-clean | `túi rút.png` (supplied by the user, 2026-12-15): the bag alone, cropped, 800 wide | Product art, stage: supersedes `lo-to-bag` on the page |
-| poster-cover | `Merch Collection materials/Ig/1.png`, resized to 1200x1500, no colour change | Campaign poster: fixed cover of the photo strip |
+| poster-cover | `Merch Collection materials/Ig/1.png`, resized to 1200x1500, no colour change | Campaign poster: fixed cover of the photo strip; printed “Pre-Order 29.11.2026” replaced with “Mở bán 18.12.2026” (design source still has the old date) |
 | bag-and-numbers-white, -square | `MOCKUP/SET COMBO/TÚI VẢI & CỤC SỐ.png`: product pixels unchanged, only the studio paper re-based to white (soft shadow kept) | Collection tile; supersedes the whitened `bag-and-numbers` |
 | combo-loi-ngo, -square | `MOCKUP/SET COMBO/MOCK 7.png`: cards unchanged, studio paper re-based to white (soft shadow kept). The card prints “Hội Chợ Mùa Xuân”, not “Mùi” | Collection tile after the box |
 | photo-street-table, photo-street-lion | `Ig/6.png`, its two frames split apart | Campaign photo |
