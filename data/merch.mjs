@@ -92,5 +92,5 @@ export const merch = {
   // Lô tô counters from MOCKUP/BO GÓC_CỜ LÔ TÔ.pdf (assets/merch/co-lo-to-N) for the closing playground.
   counters: [38, 52, 71, 21, 83, 22, 89, 5, 13, 7, 24, 90],
   // The closing words from the concept doc's "03. COMBO": its tagline, then its last line.
-  close: {cta: 'Mua ngay!', tagline: 'Chơi một hội, thơm một mùa.', text: 'Bởi Tết không chỉ nằm trong những gì ta nhớ, mà còn nằm trong những niềm vui ta đang cùng nhau tạo ra.'}
+  close: {cta: 'Mua ngay!', tagline: 'Bịt&nbsp;mắt bắt&nbsp;mùi,<br>mở&nbsp;hội là&nbsp;vui!', text: 'Bởi Tết không chỉ nằm trong những gì ta nhớ, mà còn nằm trong những niềm vui ta đang cùng nhau tạo ra.'}
 };

@@ -286,7 +286,7 @@ body:has(.mx-page) .site-nav{background:#fefceb}
 /* Close: the last line over a playground. With motion the pieces fall, and you can grab and throw them. */
 .mx-close{display:grid;min-height:calc(100svh - var(--mx-nav));padding:clamp(3rem,7vw,6rem) var(--site-gutter) clamp(2rem,4vw,3rem);background:var(--mx-green);color:var(--mx-cream);overflow:hidden}
 .mx-close-copy{position:relative;text-align:center}
-.mx-close-line{max-width:18ch!important;margin:0 auto!important;font-size:clamp(2.5rem,6.6vw,7rem)!important;font-weight:var(--font-weight-bold);line-height:1.3!important;letter-spacing:-.045em;text-transform:uppercase;color:var(--mx-yellow);text-wrap:balance}
+.mx-close-line{max-width:18ch!important;margin:0 auto!important;font-size:clamp(2.5rem,6.6vw,7rem)!important;font-weight:var(--font-weight-bold);line-height:1.3!important;letter-spacing:-.045em;word-spacing:.06em;text-transform:uppercase;color:var(--mx-yellow);text-wrap:balance}
 /* Above the falling pieces so it can always be clicked. */
 .mx-cta{position:relative;z-index:2;display:inline-flex;align-items:center;gap:0.625rem;margin-top:2rem;padding:1rem 1.75rem;border-radius:62.4375rem;background:var(--mx-yellow);color:var(--mx-ink);font-size:clamp(1.0625rem,1.3vw,1.25rem);font-weight:var(--font-weight-bold);text-decoration:none;box-shadow:0 0.75rem 1.5rem rgba(6,50,28,.3);transition:translate .35s var(--mx-lift),background-color .2s}
 .mx-cta:hover,.mx-cta:focus-visible{translate:0 -0.25rem;background:var(--mx-cream)}
