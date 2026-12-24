@@ -71,7 +71,7 @@ export const merch = {
       ['lo-to-tickets', 'Vé dò số', 'Trong bộ lô tô', 'Bốn tờ vé dò số Mùi Xuân nhiều màu, trải ngang.'],
       ['bag-and-numbers-white', 'Túi vải và bộ số', 'Trong bộ lô tô', 'Túi vải dây rút và các cục số vuông nhiều màu.'],
       ['combo-loi-ngo', 'Lời ngỏ combo', 'Trong combo', 'Thẻ lời ngỏ của combo: mặt trước đỏ in “Hội Chợ Mùi Xuân” với dê, gà và ngỗng quanh bàn trà, mặt sau là lời ngỏ của POET.'],
-      ['guide-booklets', 'Sổ đi kèm trong hộp', 'Trong bộ lô tô', 'Hai cuốn sổ nhỏ in minh họa Mùi Xuân, mở ra trên nền trắng.']
+      ['guide-trifold', 'Sổ đi kèm trong hộp', 'Trong bộ lô tô', 'Hai cuốn sổ nhỏ in minh họa Mùi Xuân, mở ra trên nền trắng.']
     ]
   },
   // The campaign shoot in the Ig/ folder's order: posters 2–4, the two frames of 6, then IMG_6829 and IMG_6852. [image, alt]

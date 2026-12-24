@@ -1,7 +1,7 @@
 import {merch as m} from '../data/merch.mjs';
 import {esc} from './site-templates.mjs';
 
-const dims={'loi-ngo-card-text':[410,250],'loi-ngo-card-red':[410,250],'lo-to-guide-cut':[640,481],'box-front':[1600,1195],'combo-lineup':[1200,1928],'lixi-with-note':[1800,1214],'lixi-five-flat':[1600,1195],'lo-to-tickets':[1800,1271],'bag-and-numbers-white':[1600,1127],'combo-loi-ngo':[1800,1333],'guide-booklets':[1800,1235],'photo-friends-lo-to':[1400,1750],'photo-table-play':[1400,1750],'photo-street-table':[1600,1066],'photo-street-lion':[1600,1064],'poster-cover':[1200,1500],'poster-li-xi-hoi':[1200,1500],'poster-lo-to':[1200,1499],'poster-combo':[1200,1500],'lixi-note-tall':[352,760],'lo-to-bag-clean':[800,378]};
+const dims={'loi-ngo-card-text':[410,250],'loi-ngo-card-red':[410,250],'guide-trifold-howto':[640,477],'box-front':[1600,1195],'combo-lineup':[1200,1928],'lixi-with-note':[1800,1214],'lixi-five-flat':[1600,1195],'lo-to-tickets':[1800,1271],'bag-and-numbers-white':[1600,1127],'combo-loi-ngo':[1800,1333],'guide-trifold':[1800,605],'photo-friends-lo-to':[1400,1750],'photo-table-play':[1400,1750],'photo-street-table':[1600,1066],'photo-street-lion':[1600,1064],'poster-cover':[1200,1500],'poster-li-xi-hoi':[1200,1500],'poster-lo-to':[1200,1499],'poster-combo':[1200,1500],'lixi-note-tall':[352,760],'lo-to-bag-clean':[800,378]};
 const src=(base,name)=>`${base}assets/merch/${name}.webp`;
 const img=(base,name,alt,cls='',eager=false)=>{const [w,h]=dims[name]||(name.startsWith('lixi-env-')?[440,1005]:name.startsWith('lixi-note-')?[339,761]:name.startsWith('ve-lo-to-')?[420,558]:name.endsWith('-square')?[1200,1200]:[640,640]);return `<img class="${cls}" src="${src(base,name)}" width="${w}" height="${h}" alt="${esc(alt)}" decoding="async"${eager?' fetchpriority="high"':' loading="lazy"'} draggable="false">`;};
 const ext=`href="${m.preorderUrl}" target="_blank" rel="noopener noreferrer"`;
@@ -53,7 +53,7 @@ function stage(base){
         <ul class="mx-envelopes" aria-label="Năm bao lì xì trong Set Lì Xì Hội">${x.envelopes.map(e=>`<li class="mx-env"><a ${ext}>
           ${img(base,`lixi-note-${e.color}-tall`,'','mx-env-note')}${img(base,`lixi-env-${e.color}`,'','mx-env-art')}<span class="sr-only">${e.name}</span>${newTab}</a></li>`).join('')}</ul>
         <ul class="mx-loot" aria-hidden="true">${m.tickets.map(c=>`<li class="mx-loot-item mx-ticket">${img(base,`ve-lo-to-${c}-print`,'')}</li>`).join('')}<li class="mx-loot-item mx-bag" data-bag>${img(base,'lo-to-bag-clean','')}</li></ul>
-        <span class="mx-peek mx-peek-card" aria-hidden="true">${img(base,'loi-ngo-card-red','')}${img(base,'loi-ngo-card-text','','mx-peek-back')}</span><span class="mx-peek mx-peek-book" aria-hidden="true">${img(base,'lo-to-guide-cut','')}</span>
+        <span class="mx-peek mx-peek-card" aria-hidden="true">${img(base,'loi-ngo-card-red','')}${img(base,'loi-ngo-card-text','','mx-peek-back')}</span><span class="mx-peek mx-peek-book" aria-hidden="true">${img(base,'guide-trifold-howto','')}</span>
       </div>
     </div>
     <div class="mx-spill" aria-hidden="true" data-spill>${m.counters.concat(m.counters).map(n=>`<img src="${src(base,`co-lo-to-${n}`)}" alt="" draggable="false" decoding="async">`).join('')}</div>
